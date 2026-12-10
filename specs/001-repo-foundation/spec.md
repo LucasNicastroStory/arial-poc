@@ -8,6 +8,15 @@
 
 **Input**: User description: "F0 Repository foundation. Sources: docs/spec-inputs/05-repository-and-engineering-standards.md sections 2, 4, 7 and 8; Constitution Article 10; and sections 3, 4, 5 and 7 of docs/spec-inputs/04-poc-scope-and-demo-data.md. Scope: the monorepo skeleton; a one-command demo start with the database, API, web app and local mail catcher running and healthy; the make targets; CI checks; pre-commit hooks; seed users; and the synthetic PDF generator for all sixteen loans. No business features. This feature is developer-facing, so the standards in 05 are its requirements."
 
+## Clarifications
+
+### Session 2026-12-10
+
+- Q: Must generated PDFs be byte-identical between runs, or is identical extracted text enough? → A: Identical extracted text is the requirement (FR-008, User Story 2 scenario 3). File metadata such as creation date is fixed so files are stable too, but tests compare text.
+- Q: Which components does the health view cover? → A: The data store, the service, the web app and the local mail catcher (FR-004).
+- Q: Does F0 include roles, the user switcher, audit or the as-of control? → A: No. F0 loads the five seed users only. Roles, the switcher, audit and the as-of control are F1 (FR-901 to FR-905).
+- Q: Which laptop operating systems must the start command support? → A: macOS and Linux natively, and Windows through WSL2, documented in the runbook. Pending confirmation of the presenter's own laptop.
+
 ## User Scenarios & Testing *(mandatory)*
 
 This feature has no banking functionality. Its users are the presenter who runs the demo, the
