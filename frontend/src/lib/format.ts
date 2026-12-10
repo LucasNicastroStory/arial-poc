@@ -118,3 +118,27 @@ export const TXN_LABELS: Record<string, string> = {
   INSTALLMENT_PAYMENT: "Installment payment",
   LATE_CHARGE_PAYMENT: "Late charge payment",
 };
+
+export const SEVERITY_LABELS: Record<string, string> = {
+  CRITICAL: "Critical",
+  HIGH: "High",
+  WARNING: "Warning",
+  INFO: "Info",
+};
+
+export const ALERT_STATUS_LABELS: Record<string, string> = {
+  OPEN: "Open",
+  SNOOZED: "Snoozed",
+  ACTIONED: "Actioned",
+  DISMISSED: "Dismissed",
+  SUPERSEDED: "Superseded",
+  RESOLVED: "Resolved",
+};
+
+export const OUTCOME_LABELS: Record<string, string> = {
+  REACHED: "Reached",
+  LEFT_VOICEMAIL: "Left voicemail",
+  NO_ANSWER: "No answer",
+  PROMISE_TO_PAY: "Promise to pay",
+  DISPUTE: "Dispute",
+};

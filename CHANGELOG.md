@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
+F3 Journey stages, alerts and outreach (`specs/004-alerts-outreach/`).
+
+### Added
+
+- Alert rules AL-01 to AL-10 evaluated as of the as-of date, matching the fixture for all sixteen
+  loans; one alert per rule, loan and anchor, with superseding, resolving and reopening by key
+  (BR-302, BR-303). Evaluated on activation, on any as-of change, at start-up and on request.
+- My Work for the RM and collections: open alerts sorted by severity then due date, each with why
+  it fired, the recommended action and the due date. Snooze and dismiss for the owner role, with
+  the critical-alert limits (BR-304).
+- Reach out by email from an alert: AG-04 drafts from the loan's facts, every amount and date is
+  checked and marked if unmatched, Send stays blocked until each is fixed or confirmed (audited),
+  and the email goes only to the local mail catcher and a `.example` contact on the loan.
+- Call logging with outcomes and promises to pay; a broken promise opens AL-09.
+- Timeline tab with the stage history and key events; the communications log; last contact on
+  Loan 360; real open-alert counts on the portfolio.
+- Seeded communications for Loans B, G, H, I and K.
+
 ## [0.3.0] - 2026-12-10
 
 F2 Loan 360 workspace (`specs/003-loan-360/`).

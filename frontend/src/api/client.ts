@@ -26,6 +26,12 @@ export type Brief = S["BriefOut"];
 export type Contact = S["ContactOut"];
 export type ContactIn = S["ContactIn"];
 export type ContactPatch = S["ContactPatch"];
+export type Alert = S["AlertOut"];
+export type Outreach = S["OutreachOut"];
+export type OutreachPatch = S["OutreachPatch"];
+export type CallIn = S["CallIn"];
+export type Communication = S["CommunicationOut"];
+export type Timeline = S["TimelineOut"];
 export type AuditEvent = S["AuditEventOut"];
 export type Resolution = S["ResolutionIn"];
 export type DocType = S["DocTypeIn"]["doc_type"];
@@ -116,6 +122,25 @@ export const api = {
   addContact: (id: string, body: ContactIn) => post<Contact>(`/loans/${id}/contacts`, body),
   editContact: (id: string, contactId: string, body: ContactPatch) =>
     request<Contact>("PATCH", `/loans/${id}/contacts/${contactId}`, body),
+
+  workQueue: () => get<Alert[]>("/alerts"),
+  loanAlerts: (id: string) => get<Alert[]>(`/loans/${id}/alerts`),
+  evaluate: () => post<{ as_of: string; loans: number }>("/alerts/evaluate"),
+  snooze: (alertId: string, until: string, reason: string) =>
+    post<Alert>(`/alerts/${alertId}/snooze`, { until, reason }),
+  dismiss: (alertId: string, reason: string) =>
+    post<Alert>(`/alerts/${alertId}/dismiss`, { reason }),
+  draft: (loanId: string, contactId: string, alertId: string | null) =>
+    post<Outreach>(`/loans/${loanId}/outreach/drafts`, {
+      contact_id: contactId,
+      alert_id: alertId,
+    }),
+  editOutreach: (id: string, body: OutreachPatch) =>
+    request<Outreach>("PATCH", `/outreach/${id}`, body),
+  send: (id: string) => post<Outreach>(`/outreach/${id}/send`),
+  logCall: (loanId: string, body: CallIn) => post<Communication>(`/loans/${loanId}/calls`, body),
+  communications: (id: string) => get<Communication[]>(`/loans/${id}/communications`),
+  timeline: (id: string) => get<Timeline>(`/loans/${id}/timeline`),
   audit: (id: string) => get<AuditEvent[]>(`/loans/${id}/audit`),
 };
 

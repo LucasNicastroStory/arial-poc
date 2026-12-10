@@ -2,8 +2,8 @@
 
 How to run the ARIAL demo, reset it between runs, and recover when something goes wrong. The demo
 script follows `docs/spec-inputs/04-poc-scope-and-demo-data.md` section 8. F1 covers steps 2 to 5
-(the Loan C intake) and the optional steps 18 and 19; F2 covers steps 1, 7 and 8. The other steps
-arrive with F3 and F4.
+(the Loan C intake) and the optional steps 18 and 19; F2 covers steps 1, 7 and 8; F3 covers
+steps 6, 9 to 11 and 16. Steps 12 to 15 arrive with F4.
 
 ## The day before
 
@@ -46,8 +46,13 @@ Then switch the header user to **Dana Whitfield** (relationship manager):
 
 | Step | Do | Expect |
 |---|---|---|
+| 6 | **My work** | The RM's alerts across the portfolio, including Loan C's AL-03 and AL-07 and Loan A's AL-08 |
 | 7 | **Portfolio** → **Verde Canyon Foods Co.** | Early delinquency, 14 DPD, total past due 9,785.64, payoff 1,092,849.63, balloon 1,079,183.97 in 76 days, and the loan brief with a source under each point. Click any source link to open the PDF page with the text highlighted |
 | 8 | **Schedule** tab | All 60 installments with the principal and interest split; the chart shows interest-heavy payments and the balloon; #50 **Paid late**, #57 **Past due**. **Export CSV** downloads the same rows |
+| 9 | Back to **My work**. On Loan C's AL-03, **Reach out** → recipient Hannah Okafor → **Draft email** | The draft cites 9,319.66 due 1 Dec 2026 and the 465.98 late charge. The fact check says every amount and date matches. **Send** |
+| 10 | Open the mail catcher tab (<http://localhost:8025>) | The email has arrived. Back in ARIAL, AL-03 is **Actioned** and the email is on Loan C's **Timeline** |
+| 11 | On Loan C's AL-07, **Log call** → Outcome **Reached**, notes "Wants to discuss renewal in January" → **Log call** | The call is on the timeline |
+| 16 (optional) | Header **Change** → 12 Jan 2027 → **Set**, open Loan C | Loan C is **Delinquent** with AL-04. Set the date back to 15 Dec 2026 afterwards |
 
 To show the audit trail, switch the header user to Samuel Achterberg (auditor) or Priya Raman
 (credit officer), open the loan and choose the **Audit** tab. The operations analyst has no Audit
@@ -73,6 +78,8 @@ catcher.
 | An intake seems stuck on **Classifying** or **Extracting** | Wait 10 seconds; the page refreshes itself. If a document shows as failed, press **Retry**. |
 | You started the wrong package | **Decline intake** with a reason; the package returns to the queue. Or run `make reset` before the audience arrives. |
 | A package shows **View loan** instead of **Start intake** | It was already activated in rehearsal. Run `make reset` (before the demo, never during). |
+| The mail catcher shows no email | Check you pressed **Send** and the alert shows **Actioned**. Mail goes to <http://localhost:8025> only. |
+| An alert you expect is missing after time travel | Set the as-of date back to 15 Dec 2026; alerts are re-evaluated for every loan whenever the date changes. |
 | Loan C is missing from the portfolio | It has not been activated yet: do steps 2 to 5 first, as the operations analyst. |
 | Loan C's figures look wrong | Check the header says 15 Dec 2026. If someone changed it, set it back with the as-of control in the header. |
 | Everything is stuck | Quit Docker Desktop, open it again, run `make reset`. This takes under a minute once images are cached. |

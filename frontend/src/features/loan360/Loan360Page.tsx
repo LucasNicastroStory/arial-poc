@@ -11,8 +11,9 @@ import { Overview } from "./Overview";
 import { PaymentsTab } from "./PaymentsTab";
 import { ScheduleTab } from "./ScheduleTab";
 import { SourceDrawer, type SourceView } from "./SourceDrawer";
+import { TimelineTab } from "./TimelineTab";
 
-type Tab = "overview" | "schedule" | "payments" | "contacts" | "documents" | "audit";
+type Tab = "overview" | "schedule" | "payments" | "timeline" | "contacts" | "documents" | "audit";
 
 /** Loan 360 (US-07 to US-12, FR-202 to FR-212). */
 export function Loan360Page() {
@@ -29,6 +30,7 @@ export function Loan360Page() {
     ["overview", "Overview"],
     ["schedule", "Schedule"],
     ["payments", "Payments"],
+    ["timeline", "Timeline"],
     ["contacts", "Contacts"],
     ["documents", `Documents (${l.documents.length})`],
   ];
@@ -96,6 +98,7 @@ export function Loan360Page() {
         {tab === "overview" ? <Overview loan={l} onSource={setSource} /> : null}
         {tab === "schedule" ? <ScheduleTab loan={l} /> : null}
         {tab === "payments" ? <PaymentsTab loan={l} /> : null}
+        {tab === "timeline" ? <TimelineTab loan={l} /> : null}
         {tab === "contacts" ? <ContactsTab loan={l} onSource={setSource} /> : null}
         {tab === "documents" ? <Documents loan={l} onSource={setSource} /> : null}
         {tab === "audit" ? <AuditTimeline loanId={l.id} loanNumber={l.loan_number} /> : null}
