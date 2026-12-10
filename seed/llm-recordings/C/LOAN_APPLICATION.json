@@ -1,0 +1,153 @@
+{
+ "file": {
+  "filename": "VerdeCanyon_Loan_Application.pdf",
+  "bytes": 174704,
+  "sha256": "68cd9c5383f0fae2b362039e275a315dfdd09ac7754d75a2968e632abad00cd5"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "LOAN_APPLICATION",
+  "confidence": 0.96,
+  "rationale": "Title block and clause structure match a loan application."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Borrower legal name",
+    "type": "text",
+    "value": "Verde Canyon Foods Co.",
+    "confidence": 0.91,
+    "page": 1,
+    "source_text": "Legal name of applicant: Verde Canyon Foods Co."
+   },
+   {
+    "key": "trade_name",
+    "label": "Trade name",
+    "type": "text",
+    "value": "Verde Canyon Kitchens",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "Trade name (DBA): Verde Canyon Kitchens"
+   },
+   {
+    "key": "tax_id",
+    "label": "Tax ID",
+    "type": "text",
+    "value": "00-2468135",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Federal tax ID: 00-2468135"
+   },
+   {
+    "key": "entity_type",
+    "label": "Entity type",
+    "type": "text",
+    "value": "Corporation (Arizona)",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "Entity type: Corporation (Arizona)"
+   },
+   {
+    "key": "industry_code",
+    "label": "Industry (NAICS)",
+    "type": "text",
+    "value": "311991",
+    "confidence": 1,
+    "page": 1,
+    "source_text": "NAICS code: 311991"
+   },
+   {
+    "key": "business_address",
+    "label": "Business address",
+    "type": "text",
+    "value": "910 Mesquite Way, Tempe, AZ 85281",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Business address: 910 Mesquite Way, Tempe, AZ 85281"
+   },
+   {
+    "key": "primary_name",
+    "label": "Primary contact",
+    "type": "text",
+    "value": "Hannah Okafor",
+    "confidence": 0.92,
+    "page": 2,
+    "source_text": "Primary contact: Hannah Okafor"
+   },
+   {
+    "key": "primary_title",
+    "label": "Primary contact title",
+    "type": "text",
+    "value": "President",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Title: President"
+   },
+   {
+    "key": "primary_email",
+    "label": "Primary contact email",
+    "type": "text",
+    "value": "hannah.okafor@verdecanyon.example",
+    "confidence": 1,
+    "page": 2,
+    "source_text": "Email: hannah.okafor@verdecanyon.example"
+   },
+   {
+    "key": "primary_phone",
+    "label": "Primary contact phone",
+    "type": "text",
+    "value": "(480) 555-0161",
+    "confidence": 0.98,
+    "page": 2,
+    "source_text": "Phone: (480) 555-0161"
+   },
+   {
+    "key": "secondary_name",
+    "label": "Secondary contact",
+    "type": "text",
+    "value": "Luis Ortega",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Secondary contact: Luis Ortega"
+   },
+   {
+    "key": "secondary_title",
+    "label": "Secondary contact title",
+    "type": "text",
+    "value": "Controller",
+    "confidence": 0.91,
+    "page": 2,
+    "source_text": "Secondary title: Controller"
+   },
+   {
+    "key": "secondary_email",
+    "label": "Secondary contact email",
+    "type": "text",
+    "value": "luis.ortega@verdecanyon.example",
+    "confidence": 0.97,
+    "page": 2,
+    "source_text": "Secondary email: luis.ortega@verdecanyon.example"
+   },
+   {
+    "key": "secondary_phone",
+    "label": "Secondary contact phone",
+    "type": "text",
+    "value": "(480) 555-0162",
+    "confidence": 0.95,
+    "page": 2,
+    "source_text": "Secondary phone: (480) 555-0162"
+   },
+   {
+    "key": "rm_name",
+    "label": "Relationship manager",
+    "type": "text",
+    "value": "Dana Whitfield",
+    "confidence": 1,
+    "page": 2,
+    "source_text": "Relationship manager: Dana Whitfield"
+   }
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "4100-0561-T0001",
+    "loanNumber": "4100-0561",
+    "effectiveDate": "2026-12-20",
+    "type": "INSTALLMENT_PAYMENT",
+    "amount": "12854.72",
+    "installment": 1
+  },
+  {
+    "id": "4100-0561-T0002",
+    "loanNumber": "4100-0561",
+    "effectiveDate": "2027-01-20",
+    "type": "INSTALLMENT_PAYMENT",
+    "amount": "12854.72",
+    "installment": 2
+  },
+  {
+    "id": "4100-0561-T0003",
+    "loanNumber": "4100-0561",
+    "effectiveDate": "2027-02-20",
+    "type": "INSTALLMENT_PAYMENT",
+    "amount": "12854.72",
+    "installment": 3
+  },
+  {
+    "id": "4100-0561-T0004",
+    "loanNumber": "4100-0561",
+    "effectiveDate": "2027-03-20",
+    "type": "INSTALLMENT_PAYMENT",
+    "amount": "12854.72",
+    "installment": 4
+  },
+  {
+    "id": "4100-0561-T0005",
+    "loanNumber": "4100-0561",
+    "effectiveDate": "2027-04-20",
+    "type": "INSTALLMENT_PAYMENT",
+    "amount": "12854.72",
+    "installment": 5
+  },
+  {
+    "id": "4100-0561-T0006",
+    "loanNumber": "4100-0561",
+    "effectiveDate": "2027-05-20",
+    "type": "INSTALLMENT_PAYMENT",
+    "amount": "12854.72",
+    "installment": 6
+  },
+  {
+    "id": "4100-0561-T0007",
+    "loanNumber": "4100-0561",
+    "effectiveDate": "2027-06-20",
+    "type": "INSTALLMENT_PAYMENT",
+    "amount": "12854.72",
+    "installment": 7
+  }
+]

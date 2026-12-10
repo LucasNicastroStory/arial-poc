@@ -1,0 +1,153 @@
+{
+ "file": {
+  "filename": "AguaFriaPlastics_Loan_Application.pdf",
+  "bytes": 174704,
+  "sha256": "e07250c1352f742afb3066ac8106b0154a67f7fdb291a43226fcbe08d4aef2dd"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "LOAN_APPLICATION",
+  "confidence": 0.96,
+  "rationale": "Title block and clause structure match a loan application."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Borrower legal name",
+    "type": "text",
+    "value": "Agua Fria Plastics Inc.",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "Legal name of applicant: Agua Fria Plastics Inc."
+   },
+   {
+    "key": "trade_name",
+    "label": "Trade name",
+    "type": "text",
+    "value": "Agua Fria Plastics",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Trade name (DBA): Agua Fria Plastics"
+   },
+   {
+    "key": "tax_id",
+    "label": "Tax ID",
+    "type": "text",
+    "value": "00-2645751",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "Federal tax ID: 00-2645751"
+   },
+   {
+    "key": "entity_type",
+    "label": "Entity type",
+    "type": "text",
+    "value": "Corporation (Arizona)",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Entity type: Corporation (Arizona)"
+   },
+   {
+    "key": "industry_code",
+    "label": "Industry (NAICS)",
+    "type": "text",
+    "value": "326199",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "NAICS code: 326199"
+   },
+   {
+    "key": "business_address",
+    "label": "Business address",
+    "type": "text",
+    "value": "6400 Extrusion Ave, Glendale, AZ 85301",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "Business address: 6400 Extrusion Ave, Glendale, AZ 85301"
+   },
+   {
+    "key": "primary_name",
+    "label": "Primary contact",
+    "type": "text",
+    "value": "Gordon Haas",
+    "confidence": 0.98,
+    "page": 2,
+    "source_text": "Primary contact: Gordon Haas"
+   },
+   {
+    "key": "primary_title",
+    "label": "Primary contact title",
+    "type": "text",
+    "value": "CEO",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Title: CEO"
+   },
+   {
+    "key": "primary_email",
+    "label": "Primary contact email",
+    "type": "text",
+    "value": "gordon.haas@aguafriaplastics.example",
+    "confidence": 0.99,
+    "page": 2,
+    "source_text": "Email: gordon.haas@aguafriaplastics.example"
+   },
+   {
+    "key": "primary_phone",
+    "label": "Primary contact phone",
+    "type": "text",
+    "value": "(623) 555-0170",
+    "confidence": 0.97,
+    "page": 2,
+    "source_text": "Phone: (623) 555-0170"
+   },
+   {
+    "key": "secondary_name",
+    "label": "Secondary contact",
+    "type": "text",
+    "value": "Rita Kemp",
+    "confidence": 0.92,
+    "page": 2,
+    "source_text": "Secondary contact: Rita Kemp"
+   },
+   {
+    "key": "secondary_title",
+    "label": "Secondary contact title",
+    "type": "text",
+    "value": "CFO",
+    "confidence": 0.99,
+    "page": 2,
+    "source_text": "Secondary title: CFO"
+   },
+   {
+    "key": "secondary_email",
+    "label": "Secondary contact email",
+    "type": "text",
+    "value": "rita.kemp@aguafriaplastics.example",
+    "confidence": 0.96,
+    "page": 2,
+    "source_text": "Secondary email: rita.kemp@aguafriaplastics.example"
+   },
+   {
+    "key": "secondary_phone",
+    "label": "Secondary contact phone",
+    "type": "text",
+    "value": "(623) 555-0171",
+    "confidence": 0.93,
+    "page": 2,
+    "source_text": "Secondary phone: (623) 555-0171"
+   },
+   {
+    "key": "rm_name",
+    "label": "Relationship manager",
+    "type": "text",
+    "value": "Dana Whitfield",
+    "confidence": 0.91,
+    "page": 2,
+    "source_text": "Relationship manager: Dana Whitfield"
+   }
+  ]
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "file": {
+  "filename": "SaguaroRidge_Loan_Agreement.pdf",
+  "bytes": 158866,
+  "sha256": "606504f878ef2a9afd3b55f9bb48663d2a9bbdfc8ec0c032a077effd37a6e0f5"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "LOAN_AGREEMENT",
+  "confidence": 0.97,
+  "rationale": "Title block and clause structure match a loan agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "agreement_date",
+    "label": "Agreement date",
+    "type": "date",
+    "value": "2025-06-02",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "This Loan Agreement is entered into as of June 2, 2025"
+   },
+   {
+    "key": "borrower_name",
+    "label": "Borrower",
+    "type": "text",
+    "value": "Saguaro Ridge Logistics LLC",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "by and between Saguaro Ridge Logistics LLC (“Borrower”) and Lender"
+   },
+   {
+    "key": "loan_amount",
+    "label": "Loan amount",
+    "type": "money",
+    "value": "2400000.00",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Lender agrees to make a term loan to Borrower in the amount of $2,400,000.00"
+   },
+   {
+    "key": "guarantors_named",
+    "label": "Guarantors",
+    "type": "text",
+    "value": "Rafael Montoya",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "Guarantors: Rafael Montoya"
+   },
+   {
+    "key": "collateral_summary",
+    "label": "Collateral",
+    "type": "text",
+    "value": "the tractor and trailer fleet, with Lender noted on each title.",
+    "confidence": 0.99,
+    "page": 2,
+    "source_text": "Collateral. The Loan is secured by the tractor and trailer fleet, with Lender noted on each title."
+   },
+   {
+    "key": "covenants",
+    "label": "Financial covenants",
+    "type": "text",
+    "value": "Minimum debt service coverage ratio of 1.20x; maximum leverage of 4.0x, tested annually.",
+    "confidence": 1,
+    "page": 2,
+    "source_text": "Financial Covenants. Minimum debt service coverage ratio of 1.20x; maximum leverage of 4.0x, tested annually."
+   },
+   {
+    "key": "reporting_requirements",
+    "label": "Reporting requirements",
+    "type": "text",
+    "value": "reviewed annual statements within 120 days of fiscal year end.",
+    "confidence": 0.99,
+    "page": 2,
+    "source_text": "Reporting. Borrower shall deliver reviewed annual statements within 120 days of fiscal year end."
+   },
+   {
+    "key": "insurance_requirements",
+    "label": "Insurance requirements",
+    "type": "text",
+    "value": "auto liability and physical damage coverage naming Lender as loss payee.",
+    "confidence": 0.97,
+    "page": 3,
+    "source_text": "Insurance. Borrower shall maintain auto liability and physical damage coverage naming Lender as loss payee."
+   },
+   {
+    "key": "events_of_default",
+    "label": "Events of default",
+    "type": "text",
+    "value": "failure to pay any amount when due; breach of covenant; default under the Guaranty; insolvency.",
+    "confidence": 0.95,
+    "page": 3,
+    "source_text": "Events of Default include: failure to pay any amount when due; breach of covenant; default under the Guaranty; insolvency."
+   },
+   {
+    "key": "cure_days",
+    "label": "Payment-default cure period (days)",
+    "type": "int",
+    "value": "10",
+    "confidence": 0.92,
+    "page": 3,
+    "source_text": "Borrower shall have 10 days after written notice to cure a payment default."
+   },
+   {
+    "key": "notice_borrower",
+    "label": "Notice address: borrower",
+    "type": "text",
+    "value": "Attn: Managing Member, 2250 Freightway Dr, Phoenix, AZ 85043",
+    "confidence": 0.99,
+    "page": 4,
+    "source_text": "Notices to Borrower: Attn: Managing Member, 2250 Freightway Dr, Phoenix, AZ 85043"
+   },
+   {
+    "key": "notice_borrower_email",
+    "label": "Notice email: borrower",
+    "type": "text",
+    "value": "notices@saguaroridge.example",
+    "confidence": 0.97,
+    "page": 4,
+    "source_text": "with a copy by email to notices@saguaroridge.example"
+   },
+   {
+    "key": "notice_lender",
+    "label": "Notice address: lender",
+    "type": "text",
+    "value": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+    "confidence": 0.99,
+    "page": 4,
+    "source_text": "Notices to Lender: Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004"
+   },
+   {
+    "key": "governing_law",
+    "label": "Governing law",
+    "type": "text",
+    "value": "Arizona",
+    "confidence": 0.91,
+    "page": 4,
+    "source_text": "This Agreement is governed by the laws of the State of Arizona."
+   }
+  ]
+ }
+}

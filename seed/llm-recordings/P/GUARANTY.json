@@ -1,0 +1,90 @@
+{
+ "file": {
+  "filename": "SaltRiverPrint_Guaranty.pdf",
+  "bytes": 111352,
+  "sha256": "9f72af70aa5161a2f0983021b25cd0e5ae03c39c397e3dda9a363d25acf7e115"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "GUARANTY",
+  "confidence": 0.95,
+  "rationale": "Title block and clause structure match a guaranty agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "guarantor_name",
+    "label": "Guarantor",
+    "type": "text",
+    "value": "Gabriel Stone",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "The undersigned, Gabriel Stone (“Guarantor”), unconditionally guarantees"
+   },
+   {
+    "key": "borrower_name",
+    "label": "Borrower",
+    "type": "text",
+    "value": "Salt River Print Works Inc.",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "the payment of all obligations of Salt River Print Works Inc."
+   },
+   {
+    "key": "guarantor_type",
+    "label": "Guarantor type",
+    "type": "text",
+    "value": "Individual",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "Guarantor type: Individual"
+   },
+   {
+    "key": "guaranty_limit",
+    "label": "Guaranty limit",
+    "type": "text",
+    "value": "Unlimited",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "Guaranty limit: Unlimited"
+   },
+   {
+    "key": "guarantor_address",
+    "label": "Guarantor address",
+    "type": "text",
+    "value": "14 Rio Salado Ct, Tempe, AZ 85281",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Address for notices: 14 Rio Salado Ct, Tempe, AZ 85281"
+   },
+   {
+    "key": "guarantor_email",
+    "label": "Guarantor email",
+    "type": "text",
+    "value": "gabriel.stone@saltriverprint.example",
+    "confidence": 0.95,
+    "page": 2,
+    "source_text": "Email: gabriel.stone@saltriverprint.example"
+   },
+   {
+    "key": "guarantor_phone",
+    "label": "Guarantor phone",
+    "type": "text",
+    "value": "(480) 555-0230",
+    "confidence": 0.93,
+    "page": 2,
+    "source_text": "Phone: (480) 555-0230"
+   },
+   {
+    "key": "guaranty_date",
+    "label": "Guaranty date",
+    "type": "date",
+    "value": "2023-06-22",
+    "confidence": 0.96,
+    "page": 2,
+    "source_text": "Executed as of June 22, 2023"
+   }
+  ]
+ }
+}

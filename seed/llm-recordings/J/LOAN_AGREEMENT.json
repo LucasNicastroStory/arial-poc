@@ -1,0 +1,144 @@
+{
+ "file": {
+  "filename": "IronwoodVet_Loan_Agreement.pdf",
+  "bytes": 158866,
+  "sha256": "b03c25c00a3fd02aa6fdcfe1fb9d586db3baf12490d13162ae72a3d5fd2a7895"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "LOAN_AGREEMENT",
+  "confidence": 0.97,
+  "rationale": "Title block and clause structure match a loan agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "agreement_date",
+    "label": "Agreement date",
+    "type": "date",
+    "value": "2023-10-05",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "This Loan Agreement is entered into as of October 5, 2023"
+   },
+   {
+    "key": "borrower_name",
+    "label": "Borrower",
+    "type": "text",
+    "value": "Ironwood Veterinary Partners LLC",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "by and between Ironwood Veterinary Partners LLC (“Borrower”) and Lender"
+   },
+   {
+    "key": "loan_amount",
+    "label": "Loan amount",
+    "type": "money",
+    "value": "250000.00",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "Lender agrees to make a term loan to Borrower in the amount of $250,000.00"
+   },
+   {
+    "key": "guarantors_named",
+    "label": "Guarantors",
+    "type": "text",
+    "value": "None",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Guarantors: None"
+   },
+   {
+    "key": "collateral_summary",
+    "label": "Collateral",
+    "type": "text",
+    "value": "veterinary equipment.",
+    "confidence": 1,
+    "page": 2,
+    "source_text": "Collateral. The Loan is secured by veterinary equipment."
+   },
+   {
+    "key": "covenants",
+    "label": "Financial covenants",
+    "type": "text",
+    "value": "Minimum debt service coverage ratio of 1.25x, tested annually.",
+    "confidence": 0.97,
+    "page": 2,
+    "source_text": "Financial Covenants. Minimum debt service coverage ratio of 1.25x, tested annually."
+   },
+   {
+    "key": "reporting_requirements",
+    "label": "Reporting requirements",
+    "type": "text",
+    "value": "reviewed annual statements within 120 days of fiscal year end.",
+    "confidence": 0.96,
+    "page": 2,
+    "source_text": "Reporting. Borrower shall deliver reviewed annual statements within 120 days of fiscal year end."
+   },
+   {
+    "key": "insurance_requirements",
+    "label": "Insurance requirements",
+    "type": "text",
+    "value": "property and professional liability coverage naming Lender as loss payee.",
+    "confidence": 0.94,
+    "page": 3,
+    "source_text": "Insurance. Borrower shall maintain property and professional liability coverage naming Lender as loss payee."
+   },
+   {
+    "key": "events_of_default",
+    "label": "Events of default",
+    "type": "text",
+    "value": "failure to pay any amount when due; breach of covenant; insolvency.",
+    "confidence": 0.96,
+    "page": 3,
+    "source_text": "Events of Default include: failure to pay any amount when due; breach of covenant; insolvency."
+   },
+   {
+    "key": "cure_days",
+    "label": "Payment-default cure period (days)",
+    "type": "int",
+    "value": "10",
+    "confidence": 0.98,
+    "page": 3,
+    "source_text": "Borrower shall have 10 days after written notice to cure a payment default."
+   },
+   {
+    "key": "notice_borrower",
+    "label": "Notice address: borrower",
+    "type": "text",
+    "value": "Attn: Managing Partner, 230 Ironwood Dr, Scottsdale, AZ 85259",
+    "confidence": 0.95,
+    "page": 4,
+    "source_text": "Notices to Borrower: Attn: Managing Partner, 230 Ironwood Dr, Scottsdale, AZ 85259"
+   },
+   {
+    "key": "notice_borrower_email",
+    "label": "Notice email: borrower",
+    "type": "text",
+    "value": "notices@ironwoodvet.example",
+    "confidence": 0.97,
+    "page": 4,
+    "source_text": "with a copy by email to notices@ironwoodvet.example"
+   },
+   {
+    "key": "notice_lender",
+    "label": "Notice address: lender",
+    "type": "text",
+    "value": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+    "confidence": 0.99,
+    "page": 4,
+    "source_text": "Notices to Lender: Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004"
+   },
+   {
+    "key": "governing_law",
+    "label": "Governing law",
+    "type": "text",
+    "value": "Arizona",
+    "confidence": 1,
+    "page": 4,
+    "source_text": "This Agreement is governed by the laws of the State of Arizona."
+   }
+  ]
+ }
+}

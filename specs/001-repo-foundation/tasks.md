@@ -39,15 +39,15 @@ Web app layout: `backend/src/arial/`, `backend/tests/`, `frontend/src/`, `seed/`
 
 **Purpose**: Configuration, ports, database baseline, containers and seed sync. All stories depend on this.
 
-- [ ] T006 Implement settings in `backend/src/arial/config.py` with pydantic-settings: fail fast on invalid values (FR-014), and refuse `ARIAL_ENV` of `demo` or `dev` unless `SMTP_HOST` is `mailpit`, `localhost` or `127.0.0.1` (FR-013)
-- [ ] T007 [P] Define `Clock` and `Mailer` protocols in `backend/src/arial/application/ports.py`, and `ConfiguredClock` reading `ARIAL_AS_OF_DATE` in `backend/src/arial/adapters/clock/configured.py` (FR-005)
-- [ ] T008 Implement the database session in `backend/src/arial/adapters/db/session.py` and the `User` model in `backend/src/arial/adapters/db/models.py` per data-model.md `users`, including the `users.role` allowed-values check and the `users.email` `.example` check
-- [ ] T009 Create the Alembic environment and migration `backend/migrations/versions/0001_users.py`, with the data-model.md `users.role` and `users.email` check constraints, plus `backend/alembic.ini`
-- [ ] T010 Create `backend/Dockerfile` (`python:3.12-slim` pinned by digest, WeasyPrint system libraries, non-root user) and `backend/docker-entrypoint.sh` that runs `alembic upgrade head`, then `python -m arial.seed`, then uvicorn (FR-016)
-- [ ] T011 [P] Create `frontend/Dockerfile` (pnpm build stage, then `nginxinc/nginx-unprivileged` pinned by digest) and `frontend/nginx.conf` that serves the build and proxies `/api` to the `api` service (FR-016)
-- [ ] T012 Create `docker-compose.yml` with services `db` (postgres:16-alpine pinned, volume, health check, 127.0.0.1:55432), `api` (health check on `/api/v1/health`), `web` and `mailpit` (pinned, health check on `/readyz`), with ports from `contracts/make-targets.md`
-- [ ] T013 Create `tools/sync_seed.py` that copies `docs/spec-inputs/fixtures/seed/*` to `seed/` and `docs/spec-inputs/fixtures/recorded-agent-outputs/*` to `seed/llm-recordings/`, with `--check` to fail on drift; run it and commit `seed/` (FR-006)
-- [ ] T014 [P] Create `backend/tests/conftest.py` with a Postgres fixture on `ARIAL_TEST_DATABASE_URL` (fresh schema per session via Alembic), and a socket guard that fails any test opening a connection to a model host (FR-011)
+- [X] T006 Implement settings in `backend/src/arial/config.py` with pydantic-settings: fail fast on invalid values (FR-014), and refuse `ARIAL_ENV` of `demo` or `dev` unless `SMTP_HOST` is `mailpit`, `localhost` or `127.0.0.1` (FR-013)
+- [X] T007 [P] Define `Clock` and `Mailer` protocols in `backend/src/arial/application/ports.py`, and `ConfiguredClock` reading `ARIAL_AS_OF_DATE` in `backend/src/arial/adapters/clock/configured.py` (FR-005)
+- [X] T008 Implement the database session in `backend/src/arial/adapters/db/session.py` and the `User` model in `backend/src/arial/adapters/db/models.py` per data-model.md `users`, including the `users.role` allowed-values check and the `users.email` `.example` check
+- [X] T009 Create the Alembic environment and migration `backend/migrations/versions/0001_users.py`, with the data-model.md `users.role` and `users.email` check constraints, plus `backend/alembic.ini`
+- [X] T010 Create `backend/Dockerfile` (`python:3.12-slim` pinned by digest, WeasyPrint system libraries, non-root user) and `backend/docker-entrypoint.sh` that runs `alembic upgrade head`, then `python -m arial.seed`, then uvicorn (FR-016)
+- [X] T011 [P] Create `frontend/Dockerfile` (pnpm build stage, then `nginxinc/nginx-unprivileged` pinned by digest) and `frontend/nginx.conf` that serves the build and proxies `/api` to the `api` service (FR-016)
+- [X] T012 Create `docker-compose.yml` with services `db` (postgres:16-alpine pinned, volume, health check, 127.0.0.1:55432), `api` (health check on `/api/v1/health`), `web` and `mailpit` (pinned, health check on `/readyz`), with ports from `contracts/make-targets.md`
+- [X] T013 Create `tools/sync_seed.py` that copies `docs/spec-inputs/fixtures/seed/*` to `seed/` and `docs/spec-inputs/fixtures/recorded-agent-outputs/*` to `seed/llm-recordings/`, with `--check` to fail on drift; run it and commit `seed/` (FR-006)
+- [X] T014 [P] Create `backend/tests/conftest.py` with a Postgres fixture on `ARIAL_TEST_DATABASE_URL` (fresh schema per session via Alembic), and a socket guard that fails any test opening a connection to a model host (FR-011)
 
 **Checkpoint**: Configuration, ports, migrations, containers and seed data exist.
 

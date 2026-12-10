@@ -1,0 +1,145 @@
+{
+  "B": [
+    {
+      "date": "2026-09-14",
+      "channel": "EMAIL",
+      "by": "u-rm-01",
+      "contactRole": "Borrower primary",
+      "subject": "Late notice: installment due 1 Sep 2026",
+      "body": "Rafael,\n\nOur records show the installment of $37,526.60 due on 1 Sep 2026 for loan 4100-0388 has not been received, and a late charge of $1,876.33 now applies. Please call me to arrange payment.\n\nDana Whitfield"
+    },
+    {
+      "date": "2026-10-02",
+      "channel": "CALL",
+      "by": "u-col-01",
+      "contactRole": "Borrower primary",
+      "outcome": "NO_ANSWER",
+      "notes": "Called main line; no answer, no voicemail box."
+    },
+    {
+      "date": "2026-10-05",
+      "channel": "CALL",
+      "by": "u-col-01",
+      "contactRole": "Borrower primary",
+      "outcome": "REACHED",
+      "notes": "Borrower says the loss of a major contract has made cash tight. No commitment to pay."
+    },
+    {
+      "date": "2026-11-04",
+      "channel": "EMAIL",
+      "by": "u-col-01",
+      "contactRole": "Borrower primary",
+      "cc": "jenna.pike@saguaroridge.example",
+      "subject": "Demand for payment: loan 4100-0388",
+      "body": "Mr. Montoya,\n\nThree installments on loan 4100-0388 are now past due (1 Sep, 1 Oct and 1 Nov 2026), totalling $112,579.80 plus late charges. Please contact us within five business days to bring the account current.\n\nTomas Herrera, Collections"
+    }
+  ],
+  "G": [
+    {
+      "date": "2026-11-14",
+      "channel": "EMAIL",
+      "by": "u-rm-01",
+      "contactRole": "Borrower primary",
+      "subject": "Late notice: loan 4100-0264",
+      "body": "Victor,\n\nThe installment of $27,831.52 due 1 Nov 2026 on loan 4100-0264 has not been received, and a late charge of $1,391.58 now applies. Please let me know when to expect payment.\n\nDana Whitfield"
+    },
+    {
+      "date": "2026-12-03",
+      "channel": "CALL",
+      "by": "u-col-01",
+      "contactRole": "Borrower secondary",
+      "outcome": "REACHED",
+      "notes": "Controller says two large receivables are late; expects to catch up by mid-January."
+    }
+  ],
+  "H": [
+    {
+      "date": "2026-08-12",
+      "channel": "EMAIL",
+      "by": "u-rm-01",
+      "contactRole": "Borrower primary",
+      "subject": "Late notice: loan 4100-0197",
+      "body": "Marco,\n\nThe installment of $49,716.61 due 1 Aug 2026 on loan 4100-0197 has not been received. Please call me.\n\nDana Whitfield"
+    },
+    {
+      "date": "2026-09-03",
+      "channel": "EMAIL",
+      "by": "u-col-01",
+      "contactRole": "Borrower primary",
+      "subject": "Past-due notice: loan 4100-0197",
+      "body": "Mr. Villanueva,\n\nLoan 4100-0197 is now past due for the 1 Aug and 1 Sep 2026 installments. Please contact us within five business days.\n\nTomas Herrera, Collections"
+    },
+    {
+      "date": "2026-10-15",
+      "channel": "CALL",
+      "by": "u-col-01",
+      "contactRole": "Borrower primary",
+      "outcome": "REACHED",
+      "notes": "Occupancy down after the highway closure. Asked for a forbearance proposal; none received."
+    },
+    {
+      "date": "2026-11-04",
+      "channel": "EMAIL",
+      "by": "u-col-01",
+      "contactRole": "Borrower primary",
+      "subject": "Demand for payment: loan 4100-0197",
+      "body": "Mr. Villanueva,\n\nFour installments on loan 4100-0197 are past due. Please contact us immediately.\n\nTomas Herrera, Collections"
+    },
+    {
+      "date": "2026-12-02",
+      "channel": "CALL",
+      "by": "u-col-01",
+      "contactRole": "Borrower primary",
+      "outcome": "NO_ANSWER",
+      "notes": "Main line and mobile; no answer."
+    }
+  ],
+  "I": [
+    {
+      "date": "2026-05-14",
+      "channel": "EMAIL",
+      "by": "u-rm-01",
+      "contactRole": "Borrower primary",
+      "subject": "Late notice: loan 4100-0141",
+      "body": "Gordon,\n\nThe installment of $30,594.38 due 1 Apr 2026 on loan 4100-0141 has not been received. Please call me.\n\nDana Whitfield"
+    },
+    {
+      "date": "2026-07-07",
+      "channel": "CALL",
+      "by": "u-col-01",
+      "contactRole": "Borrower secondary",
+      "outcome": "DISPUTE",
+      "notes": "CFO disputes the late charges; no payment offered. Lost their largest customer in March."
+    }
+  ],
+  "K": [
+    {
+      "date": "2026-10-14",
+      "channel": "EMAIL",
+      "by": "u-rm-01",
+      "contactRole": "Borrower primary",
+      "subject": "Late notice: loan 4100-0333",
+      "body": "Ruth,\n\nThe installment of $14,384.53 due 1 Oct 2026 on loan 4100-0333 has not been received. Please call me to arrange payment.\n\nDana Whitfield"
+    },
+    {
+      "date": "2026-11-03",
+      "channel": "CALL",
+      "by": "u-col-01",
+      "contactRole": "Borrower primary",
+      "outcome": "REACHED",
+      "notes": "Drought cut the autumn yield. Borrower is selling equipment to raise cash."
+    },
+    {
+      "date": "2026-11-20",
+      "channel": "CALL",
+      "by": "u-col-01",
+      "contactRole": "Borrower primary",
+      "outcome": "PROMISE_TO_PAY",
+      "notes": "Promised two installments from the equipment sale.",
+      "promise": {
+        "date": "2026-12-05",
+        "amount": "28769.06"
+      }
+    }
+  ]
+}

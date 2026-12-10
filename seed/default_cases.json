@@ -1,0 +1,17 @@
+{
+  "H": {
+    "initiated": "2026-12-11",
+    "by": "u-col-01",
+    "reason": "136 days past due, five installments missed. Borrower asked for forbearance in October but sent no proposal, and has not answered since 2 Dec."
+  },
+  "I": {
+    "initiated": "2026-08-03",
+    "by": "u-col-01",
+    "reason": "124 days past due, four installments missed. Borrower disputes late charges and offered no repayment plan.",
+    "approved": "2026-08-05",
+    "approver": "u-co-01",
+    "approveReason": "Evidence complete. Guarantor notice address verified.",
+    "noticeSent": "2026-08-06",
+    "method": "Certified mail"
+  }
+}

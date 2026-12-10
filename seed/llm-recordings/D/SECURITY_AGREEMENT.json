@@ -1,0 +1,45 @@
+{
+ "file": {
+  "filename": "SonoranSolar_Security_Agreement.pdf",
+  "bytes": 190542,
+  "sha256": "65a7d1a6300549e20e9166ab5f724de903f62b0ecbbf4f0e7997b17bcef29325"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "SECURITY_AGREEMENT",
+  "confidence": 0.94,
+  "rationale": "Title block and clause structure match a security agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Debtor",
+    "type": "text",
+    "value": "Sonoran Solar Installers LLC",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Debtor: Sonoran Solar Installers LLC"
+   },
+   {
+    "key": "collateral_description",
+    "label": "Collateral",
+    "type": "text",
+    "value": "all vehicles, tools and installation equipment, and all other business assets.",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Debtor grants Secured Party a security interest in all vehicles, tools and installation equipment, and all other business assets."
+   },
+   {
+    "key": "ucc_filing",
+    "label": "UCC filing",
+    "type": "text",
+    "value": "AZ 2026-0091132",
+    "confidence": 0.98,
+    "page": 2,
+    "source_text": "UCC financing statement filed as AZ 2026-0091132"
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+  "key": "A",
+  "loanNumber": "4100-0231",
+  "borrower": "Copperline Fabrication, Inc.",
+  "seeded": true,
+  "queue": null,
+  "documents": {
+    "PROMISSORY_NOTE": {
+      "loan_number": "4100-0231",
+      "note_date": "2025-01-15",
+      "borrower_name": "Copperline Fabrication, Inc.",
+      "lender_name": "Demo Commercial Bank, N.A.",
+      "principal": "6000000.00",
+      "rate_type": "Fixed",
+      "annual_rate": "7.25",
+      "day_count": "30/360",
+      "payment_frequency": "Monthly",
+      "stated_installment": "119516.17",
+      "first_payment_date": "2025-03-01",
+      "payment_day": "1",
+      "installments": "60",
+      "amort_months": "60",
+      "maturity_date": "2030-02-01",
+      "balloon": "No",
+      "late_charge_pct": "5.00",
+      "grace_days": "10",
+      "default_rate_increment": "4.00",
+      "prepayment_terms": "2% of the amount prepaid in years 1 and 2, 1% in year 3, none thereafter.",
+      "signatories": "Mark Delgado, CEO"
+    },
+    "LOAN_AGREEMENT": {
+      "agreement_date": "2025-01-15",
+      "borrower_name": "Copperline Fabrication, Inc.",
+      "loan_amount": "6000000.00",
+      "guarantors_named": "None",
+      "collateral_summary": "all equipment, plus a blanket lien on business assets.",
+      "covenants": "Minimum debt service coverage ratio of 1.25x, tested annually.",
+      "reporting_requirements": "audited annual statements within 120 days of fiscal year end and a quarterly compliance certificate within 45 days of quarter end.",
+      "insurance_requirements": "property and equipment coverage naming Lender as loss payee.",
+      "events_of_default": "failure to pay any amount when due; breach of covenant; insolvency; material adverse change.",
+      "cure_days": "10",
+      "notice_borrower": "Attn: Chief Financial Officer, 4100 Foundry Row, Mesa, AZ 85210",
+      "notice_borrower_email": "notices@copperline.example",
+      "notice_lender": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+      "governing_law": "Arizona"
+    },
+    "LOAN_APPLICATION": {
+      "borrower_name": "Copperline Fabrication, Inc.",
+      "trade_name": "Copperline Fab",
+      "tax_id": "00-1234567",
+      "entity_type": "Corporation (Arizona)",
+      "industry_code": "332312",
+      "business_address": "4100 Foundry Row, Mesa, AZ 85210",
+      "primary_name": "Elena Vasquez",
+      "primary_title": "CFO",
+      "primary_email": "elena.vasquez@copperline.example",
+      "primary_phone": "(480) 555-0123",
+      "secondary_name": "Mark Delgado",
+      "secondary_title": "CEO",
+      "secondary_email": "mark.delgado@copperline.example",
+      "secondary_phone": "(480) 555-0124",
+      "rm_name": "Dana Whitfield"
+    },
+    "SECURITY_AGREEMENT": {
+      "borrower_name": "Copperline Fabrication, Inc.",
+      "collateral_description": "all equipment now owned or later acquired, and all other business assets.",
+      "ucc_filing": "AZ 2025-0012345"
+    },
+    "INSURANCE_CERTIFICATE": {
+      "insured_name": "Copperline Fabrication, Inc.",
+      "carrier": "Desert Mutual Insurance Co.",
+      "policy_number": "CP-778812",
+      "coverage_type": "Property and equipment",
+      "effective_date": "2026-01-10",
+      "expiry_date": "2027-01-10",
+      "loss_payee": "Yes",
+      "agent_name": "Kyle Brandt, Desert Mutual Agency",
+      "agent_email": "kbrandt@desertmutual.example",
+      "agent_phone": "(480) 555-0187"
+    },
+    "CLOSING_STATEMENT": {
+      "borrower_name": "Copperline Fabrication, Inc.",
+      "funding_date": "2025-01-15",
+      "amount_disbursed": "5970000.00",
+      "closing_fees": "30000.00"
+    }
+  },
+  "heldBackDocuments": [],
+  "forcedConfidence": {},
+  "note": "Synthetic data. Field values are exactly what the PDF generator prints and what recorded AG-02 extraction returns. forcedConfidence lists planted low-confidence fields. Every field's recorded confidence, page and source text is in fixtures/recorded-agent-outputs/<key>/<DOC_TYPE>.json."
+}

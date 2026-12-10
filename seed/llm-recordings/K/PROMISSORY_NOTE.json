@@ -1,0 +1,207 @@
+{
+ "file": {
+  "filename": "ChollaCreekFarms_Promissory_Note.pdf",
+  "bytes": 166785,
+  "sha256": "c87528447555f6686403e1bd176079750be0bbe8fa43df38776bffc1f6bc24cd"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "PROMISSORY_NOTE",
+  "confidence": 0.98,
+  "rationale": "Title block and clause structure match a promissory note."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "loan_number",
+    "label": "Loan number",
+    "type": "text",
+    "value": "4100-0333",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "PROMISSORY NOTE. Loan No. 4100-0333"
+   },
+   {
+    "key": "note_date",
+    "label": "Note date",
+    "type": "date",
+    "value": "2024-08-20",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "Dated: August 20, 2024, Phoenix, Arizona"
+   },
+   {
+    "key": "borrower_name",
+    "label": "Borrower",
+    "type": "text",
+    "value": "Cholla Creek Farms LLC",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "FOR VALUE RECEIVED, Cholla Creek Farms LLC (“Borrower”) promises to pay"
+   },
+   {
+    "key": "lender_name",
+    "label": "Lender",
+    "type": "text",
+    "value": "Demo Commercial Bank, N.A.",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "to the order of Demo Commercial Bank, N.A. (“Lender”)"
+   },
+   {
+    "key": "principal",
+    "label": "Principal",
+    "type": "money",
+    "value": "950000.00",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "the principal sum of $950,000.00, together with interest"
+   },
+   {
+    "key": "rate_type",
+    "label": "Rate type",
+    "type": "text",
+    "value": "Fixed",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Interest shall accrue at a Fixed rate"
+   },
+   {
+    "key": "annual_rate",
+    "label": "Interest rate",
+    "type": "pct",
+    "value": "7.10",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "of 7.10% per annum"
+   },
+   {
+    "key": "day_count",
+    "label": "Day count",
+    "type": "text",
+    "value": "30/360",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "computed on the basis of a 360-day year of twelve 30-day months (30/360)"
+   },
+   {
+    "key": "payment_frequency",
+    "label": "Payment frequency",
+    "type": "text",
+    "value": "Monthly",
+    "confidence": 0.98,
+    "page": 2,
+    "source_text": "Principal and interest are payable in Monthly installments"
+   },
+   {
+    "key": "stated_installment",
+    "label": "Stated installment",
+    "type": "money",
+    "value": "14384.53",
+    "confidence": 0.93,
+    "page": 2,
+    "source_text": "each installment in the amount of $14,384.53"
+   },
+   {
+    "key": "first_payment_date",
+    "label": "First payment date",
+    "type": "date",
+    "value": "2024-10-01",
+    "confidence": 0.96,
+    "page": 2,
+    "source_text": "commencing on October 1, 2024"
+   },
+   {
+    "key": "payment_day",
+    "label": "Payment day of month",
+    "type": "int",
+    "value": "1",
+    "confidence": 0.98,
+    "page": 2,
+    "source_text": "and continuing on day 1 of each month thereafter"
+   },
+   {
+    "key": "installments",
+    "label": "Number of installments",
+    "type": "int",
+    "value": "84",
+    "confidence": 0.99,
+    "page": 2,
+    "source_text": "for a total of 84 installments"
+   },
+   {
+    "key": "amort_months",
+    "label": "Amortization period (months)",
+    "type": "int",
+    "value": "84",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Installments are calculated on a 84-month amortization schedule."
+   },
+   {
+    "key": "maturity_date",
+    "label": "Maturity date",
+    "type": "date",
+    "value": "2031-09-01",
+    "confidence": 0.92,
+    "page": 2,
+    "source_text": "All unpaid principal and accrued interest are due on the Maturity Date of September 1, 2031."
+   },
+   {
+    "key": "balloon",
+    "label": "Balloon at maturity",
+    "type": "bool",
+    "value": "No",
+    "confidence": 0.93,
+    "page": 2,
+    "source_text": "Final balloon payment of remaining principal at maturity: No."
+   },
+   {
+    "key": "late_charge_pct",
+    "label": "Late charge",
+    "type": "pct",
+    "value": "5.00",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Borrower shall pay a late charge equal to 5.00% of the unpaid installment"
+   },
+   {
+    "key": "grace_days",
+    "label": "Grace period (days)",
+    "type": "int",
+    "value": "10",
+    "confidence": 0.92,
+    "page": 2,
+    "source_text": "if any installment is not received within 10 days after its due date"
+   },
+   {
+    "key": "default_rate_increment",
+    "label": "Default rate increment",
+    "type": "pct",
+    "value": "4.00",
+    "confidence": 0.99,
+    "page": 3,
+    "source_text": "Upon an Event of Default the interest rate shall increase by 4.00 percentage points"
+   },
+   {
+    "key": "prepayment_terms",
+    "label": "Prepayment",
+    "type": "text",
+    "value": "May be prepaid in whole or in part without penalty.",
+    "confidence": 0.99,
+    "page": 3,
+    "source_text": "Prepayment. May be prepaid in whole or in part without penalty."
+   },
+   {
+    "key": "signatories",
+    "label": "Signed by",
+    "type": "text",
+    "value": "Ruth Ellison, Managing Member",
+    "confidence": 0.98,
+    "page": 3,
+    "source_text": "BORROWER: By: Ruth Ellison, Managing Member"
+   }
+  ]
+ }
+}

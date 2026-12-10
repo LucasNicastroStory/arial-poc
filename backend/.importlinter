@@ -1,5 +1,6 @@
 [importlinter]
 root_package = arial
+include_external_packages = True
 
 [importlinter:contract:domain-is-pure]
 name = Domain imports no framework, adapter, agent or API code (Constitution II, III)

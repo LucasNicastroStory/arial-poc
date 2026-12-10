@@ -1,0 +1,95 @@
+{
+  "key": "O",
+  "loanNumber": "4100-0603",
+  "borrower": "Cave Creek Fitness Clubs Inc.",
+  "seeded": false,
+  "queue": {
+    "received": "2026-12-10",
+    "from": "Portfolio acquisition batch 7",
+    "note": ""
+  },
+  "documents": {
+    "PROMISSORY_NOTE": {
+      "loan_number": "4100-0603",
+      "note_date": "2024-05-10",
+      "borrower_name": "Cave Creek Fitness Clubs Inc.",
+      "lender_name": "Demo Commercial Bank, N.A.",
+      "principal": "1150000.00",
+      "rate_type": "Fixed",
+      "annual_rate": "7.35",
+      "day_count": "30/360",
+      "payment_frequency": "Monthly",
+      "stated_installment": "19800.20",
+      "first_payment_date": "2024-07-01",
+      "payment_day": "1",
+      "installments": "72",
+      "amort_months": "72",
+      "maturity_date": "2030-06-01",
+      "balloon": "No",
+      "late_charge_pct": "5.00",
+      "grace_days": "10",
+      "default_rate_increment": "4.00",
+      "prepayment_terms": "May be prepaid in whole or in part without penalty.",
+      "signatories": "Jordan Blake, President"
+    },
+    "LOAN_AGREEMENT": {
+      "agreement_date": "2024-05-10",
+      "borrower_name": "Cave Creek Fitness Clubs Inc.",
+      "loan_amount": "1250000.00",
+      "guarantors_named": "None",
+      "collateral_summary": "fitness equipment and leasehold improvements.",
+      "covenants": "Minimum debt service coverage ratio of 1.25x, tested annually.",
+      "reporting_requirements": "reviewed annual statements within 120 days of fiscal year end.",
+      "insurance_requirements": "property and general liability coverage naming Lender as loss payee.",
+      "events_of_default": "failure to pay any amount when due; breach of covenant; insolvency.",
+      "cure_days": "10",
+      "notice_borrower": "Attn: President, 6200 E Cave Creek Rd, Cave Creek, AZ 85331",
+      "notice_borrower_email": "notices@cavecreekfitness.example",
+      "notice_lender": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+      "governing_law": "Arizona"
+    },
+    "LOAN_APPLICATION": {
+      "borrower_name": "Cave Creek Fitness Clubs Inc.",
+      "trade_name": "Cave Creek Fitness",
+      "tax_id": "00-1442695",
+      "entity_type": "Corporation (Arizona)",
+      "industry_code": "713940",
+      "business_address": "6200 E Cave Creek Rd, Cave Creek, AZ 85331",
+      "primary_name": "Jordan Blake",
+      "primary_title": "President",
+      "primary_email": "jordan.blake@cavecreekfitness.example",
+      "primary_phone": "(480) 555-0220",
+      "secondary_name": "Nina Patel",
+      "secondary_title": "Finance Director",
+      "secondary_email": "nina.patel@cavecreekfitness.example",
+      "secondary_phone": "(480) 555-0221",
+      "rm_name": "Dana Whitfield"
+    },
+    "SECURITY_AGREEMENT": {
+      "borrower_name": "Cave Creek Fitness Clubs Inc.",
+      "collateral_description": "all fitness equipment, fixtures and leasehold improvements.",
+      "ucc_filing": "AZ 2024-0045903"
+    },
+    "INSURANCE_CERTIFICATE": {
+      "insured_name": "Cave Creek Fitness Clubs Inc.",
+      "carrier": "Copper State Insurance Group",
+      "policy_number": "FIT-77310",
+      "coverage_type": "Property and general liability",
+      "effective_date": "2025-12-01",
+      "expiry_date": "2026-12-01",
+      "loss_payee": "Yes",
+      "agent_name": "Lori Chen, Copper State Insurance Group",
+      "agent_email": "lchen@copperstate.example",
+      "agent_phone": "(602) 555-0190"
+    },
+    "CLOSING_STATEMENT": {
+      "borrower_name": "Cave Creek Fitness Clubs Inc.",
+      "funding_date": "2024-05-10",
+      "amount_disbursed": "1144250.00",
+      "closing_fees": "5750.00"
+    }
+  },
+  "heldBackDocuments": [],
+  "forcedConfidence": {},
+  "note": "Synthetic data. Field values are exactly what the PDF generator prints and what recorded AG-02 extraction returns. forcedConfidence lists planted low-confidence fields. Every field's recorded confidence, page and source text is in fixtures/recorded-agent-outputs/<key>/<DOC_TYPE>.json."
+}

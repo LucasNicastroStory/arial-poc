@@ -1,0 +1,90 @@
+{
+ "file": {
+  "filename": "VerdeCanyon_Guaranty.pdf",
+  "bytes": 111352,
+  "sha256": "e9ff7e9fbdfb1afe8ca4d43eced31d91edd41167cdb33c12282dafa68d607ba5"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "GUARANTY",
+  "confidence": 0.95,
+  "rationale": "Title block and clause structure match a guaranty agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "guarantor_name",
+    "label": "Guarantor",
+    "type": "text",
+    "value": "Okafor Family Holdings LLC",
+    "confidence": 1,
+    "page": 1,
+    "source_text": "The undersigned, Okafor Family Holdings LLC (“Guarantor”), unconditionally guarantees"
+   },
+   {
+    "key": "borrower_name",
+    "label": "Borrower",
+    "type": "text",
+    "value": "Verde Canyon Foods Co.",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "the payment of all obligations of Verde Canyon Foods Co."
+   },
+   {
+    "key": "guarantor_type",
+    "label": "Guarantor type",
+    "type": "text",
+    "value": "Entity",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "Guarantor type: Entity"
+   },
+   {
+    "key": "guaranty_limit",
+    "label": "Guaranty limit",
+    "type": "text",
+    "value": "Limited to $500,000.00",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "Guaranty limit: Limited to $500,000.00"
+   },
+   {
+    "key": "guarantor_address",
+    "label": "Guarantor address",
+    "type": "text",
+    "value": "15 Palo Verde Ct, Scottsdale, AZ 85251",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Address for notices: 15 Palo Verde Ct, Scottsdale, AZ 85251"
+   },
+   {
+    "key": "guarantor_email",
+    "label": "Guarantor email",
+    "type": "text",
+    "value": "holdings@okaforfamily.example",
+    "confidence": 0.96,
+    "page": 2,
+    "source_text": "Email: holdings@okaforfamily.example"
+   },
+   {
+    "key": "guarantor_phone",
+    "label": "Guarantor phone",
+    "type": "text",
+    "value": "(480) 555-0168",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Phone: (480) 555-0168"
+   },
+   {
+    "key": "guaranty_date",
+    "label": "Guaranty date",
+    "type": "date",
+    "value": "2022-02-15",
+    "confidence": 0.98,
+    "page": 2,
+    "source_text": "Executed as of February 15, 2022"
+   }
+  ]
+ }
+}
