@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 
 
 class Clock(Protocol):
@@ -34,3 +34,123 @@ class Mailer(Protocol):
 
     def send(self, message: OutboundEmail, idempotency_key: str) -> SentReceipt:
         """Send once per idempotency key and return the message ID."""
+
+
+# --- F1 ports ---------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class LLMResponse:
+    """A model's JSON answer and where it came from (Constitution IV)."""
+
+    payload: dict[str, Any]
+    model_id: str
+    model_version: str
+    source: str  # recording path, or "live"
+
+
+class NoRecording(LookupError):
+    """Recorded mode has no stored output for this input."""
+
+
+class LLM(Protocol):
+    """One structured call on one PDF. Agents build the prompt and validate the answer."""
+
+    def generate(
+        self, *, prompt_version: str, prompt: str, pdf: bytes, response_schema: dict[str, Any]
+    ) -> LLMResponse:
+        """Return the model's JSON answer for this PDF and prompt."""
+
+
+@dataclass(frozen=True)
+class StoredFile:
+    sha256: str
+    key: str
+    size: int
+
+
+class DocumentStore(Protocol):
+    def put(self, data: bytes) -> StoredFile:
+        """Store bytes by content; storing the same bytes twice returns the same key."""
+
+    def get(self, key: str) -> bytes:
+        """Return stored bytes."""
+
+    def cache_get(self, key: str, name: str) -> bytes | None:
+        """Return a derived artefact (such as a page image) if cached."""
+
+    def cache_put(self, key: str, name: str, data: bytes) -> None:
+        """Cache a derived artefact next to the stored file."""
+
+
+@dataclass(frozen=True)
+class Box:
+    x0: float
+    top: float
+    x1: float
+    bottom: float
+
+
+@dataclass(frozen=True)
+class Highlight:
+    page: int
+    width: float
+    height: float
+    boxes: tuple[Box, ...]
+
+
+class PageRenderer(Protocol):
+    def page_count(self, pdf: bytes) -> int:
+        """Number of pages; raises ValueError if the bytes are not a readable PDF."""
+
+    def render_png(self, pdf: bytes, page: int) -> bytes:
+        """One page as a PNG image."""
+
+    def locate(self, pdf: bytes, page: int, text: str) -> Highlight | None:
+        """Where `text` appears on `page`, or None if it does not."""
+
+
+@dataclass(frozen=True)
+class PackageFile:
+    filename: str
+    doc_type_hint: str
+
+
+@dataclass(frozen=True)
+class QueuePackage:
+    key: str
+    borrower: str
+    loan_number: str
+    principal: str
+    received: dt.date | None
+    source: str | None
+    note: str | None
+    files: tuple[PackageFile, ...]
+    held_back: tuple[PackageFile, ...]
+    in_queue: bool
+
+
+class IntakeQueue(Protocol):
+    def packages(self) -> list[QueuePackage]:
+        """Packages waiting for intake, newest first."""
+
+    def package(self, key: str) -> QueuePackage | None:
+        """Any package by key, including seeded ones."""
+
+    def read(self, key: str, filename: str) -> bytes:
+        """The bytes of one package file."""
+
+
+@dataclass(frozen=True)
+class LedgerTxn:
+    transaction_id: str
+    loan_number: str
+    effective_date: dt.date
+    type: str
+    amount: str
+    installment_number: int
+
+
+class ServicingLedger(Protocol):
+    def get_transactions(self, loan_number: str) -> list[LedgerTxn] | None:
+        """Read-only. None when the ledger has no record of the loan number."""

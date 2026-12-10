@@ -56,6 +56,7 @@ ignore = ["S101"]
 known-first-party = ["arial"]
 
 [tool.ruff.lint.per-file-ignores]
+"migrations/versions/*" = ["E501"]  # generated constraint lists
 "tests/**" = ["S105", "S106", "S108"]
 
 [tool.mypy]
@@ -66,7 +67,7 @@ packages = ["arial"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["weasyprint.*", "pdfplumber.*"]
+module = ["weasyprint.*", "pdfplumber.*", "pypdfium2.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
