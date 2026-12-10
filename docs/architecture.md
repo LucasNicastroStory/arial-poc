@@ -2,26 +2,33 @@
 
 This is the current state of the system, kept in step with the code. The full target design is
 in [spec-inputs/03-architecture.md](spec-inputs/03-architecture.md); decisions are recorded in
-[adr/](adr/). Last updated for **F0 Repository foundation** (2026-12-10).
+[adr/](adr/). Last updated for **F1 Document intake and loan activation** (2026-12-10).
 
 ## Shape
 
 Ports and adapters around a deterministic domain core (ADR-002):
 
 - **Domain core** (`backend/src/arial/domain/`): pure functions for every figure. No framework,
-  database, network or clock access. Empty in F0; F2 adds schedules, payments, delinquency and
-  payoff.
-- **Application layer** (`application/`): use cases and the ports they depend on. F0 defines the
-  `Clock` and `Mailer` ports.
-- **Agents** (`agents/`): text-only model work (classify, extract, draft). Arrive in F1.
-- **Adapters** (`adapters/`): Postgres, the configured clock, SMTP to Mailpit, health probes.
-- **API** (`api/`): FastAPI under `/api/v1`. The composition root (`api/deps.py`) is the only
+  database, network or clock access. F1 adds money and date rules, the amortization schedule
+  (BR-201), and the intake checks: completeness (BR-101), confidence thresholds (BR-102),
+  cross-document consistency (BR-103) and unsupported terms (BR-104). Coverage gate 95%.
+- **Application layer** (`application/`): use cases and the ports they depend on. Ports: `Clock`,
+  `Mailer`, `LLM`, `DocumentStore`, `PageRenderer`, `IntakeQueue`, `ServicingLedger`. Services:
+  `IntakeService`, `LoanService`, `SystemService`; one permission table (`permissions.py`) and the
+  audit writer (`audit.py`).
+- **Agents** (`agents/`): AG-01 classifies a PDF's document type, AG-02 extracts fields with the
+  source text and page for each. They only read and label; every decision after that is domain code.
+  Prompts are versioned files in `agents/prompts/`.
+- **Adapters** (`adapters/`): Postgres, the settings-backed clock, local document storage, PDF page
+  rendering and text location, the seed intake queue, the mock servicing ledger, the recorded and
+  live (Gemini) model clients, SMTP to Mailpit, health probes.
+- **API** (`api/`): FastAPI under `/api/v1`. `bootstrap.py` is the composition root, the only
   place adapters are wired to ports.
 
 import-linter enforces two contracts in CI: the domain imports nothing outside itself, and layers
 depend downwards only (`api` → `application` → `domain`).
 
-## Running system (F0)
+## Running system
 
 ```mermaid
 flowchart LR
@@ -54,21 +61,75 @@ All settings come from environment variables (`.env.example` documents each one)
 `arial.config.Settings`. Invalid values stop the API at start-up. In `demo` and `dev`, a mail host
 other than Mailpit or localhost is refused (ADR-007).
 
-## API (F0)
+## Intake flow (F1)
+
+```mermaid
+flowchart LR
+    Q["Queue package<br/>or upload"] --> U["UPLOADED"]
+    U -->|"AG-01 per PDF"| C["CLASSIFYING"]
+    C -->|"type below 0.80"| CR["CLASSIFICATION_REVIEW"]
+    CR -->|"user confirms type"| C
+    C -->|"required type missing"| I["INCOMPLETE"]
+    C -->|"types complete"| E["EXTRACTING"]
+    E -->|"named guarantor has no guaranty"| I
+    I -->|"late file added"| C
+    E -->|"AG-02, then BR-102 to BR-104"| R["DATA_REVIEW"]
+    R -->|"every flag resolved"| A["ACTIVE<br/>loan, schedule, contacts, ledger link"]
+    R -->|"reason required"| D["DECLINED"]
+```
+
+BR-101 is checked twice: required document types after classification, then one guaranty per
+guarantor named in the loan agreement after extraction (this is how Loan C's missing guaranty is
+caught). Agents run in a background task after Submit; the web app polls the intake. Each run writes an
+audit event naming the agent, model, model version and prompt version. In recorded mode (the demo
+default) the model client returns the output stored in `seed/llm-recordings/` for that prompt
+version and file hash, so every run is identical and needs no network.
+
+Flags carry a code (for example `LOW_CONFIDENCE`, `INSURED_NAME_MISMATCH`, `UNSUPPORTED`) and must be
+confirmed, corrected, or accepted with a reason of at least three characters. `UNSUPPORTED` terms
+can only be corrected, so a fixed-rate, 30/360, monthly loan is the only kind that activates.
+Activation locks the intake row, creates the loan and its schedule from the domain functions,
+copies contacts, and links the loan in the mock ledger.
+
+Seed loans A, B, D to K go through the same pipeline at start-up, as the `seed` system actor, so
+their audit trail matches a real intake. Packages C and L to P wait in the queue.
+
+## API
 
 | Endpoint | Returns |
 |---|---|
 | `GET /api/v1/health` | `status` (`ok` or `degraded`), database and mail `up`/`down`, version, as-of date. Always 200 while the API runs. |
-| `GET /api/v1/system/as-of` | The configured as-of date |
-| `GET /api/v1/users` | The seed users, for the shell page |
-| `GET /api/v1/docs` | Interactive OpenAPI documentation (`make docs` exports `docs/openapi.json`) |
+| `GET`, `PUT /api/v1/system/as-of` | The as-of date; changing it is demo-only |
+| `GET /api/v1/users`, `GET /api/v1/me` | Seed users; the acting user and their allowed actions |
+| `GET /api/v1/intake-queue`, `POST …/{key}/start` | The six waiting packages; start one as an intake |
+| `POST /api/v1/intakes`, `POST …/documents`, `…/submit`, `…/late-files`, `…/retry` | Upload path and processing |
+| `PATCH …/documents/{id}`, `GET …/fields`, `POST …/flags/{id}/resolve` | Classification review and Data Review |
+| `POST …/activate`, `POST …/decline` | End an intake |
+| `GET /api/v1/documents/{id}/file`, `…/pages/{n}` | The PDF and a rendered page image |
+| `GET /api/v1/loans`, `GET /api/v1/loans/{id}` | Portfolio and the loan summary with its schedule |
+| `GET /api/v1/loans/{id}/audit`, `…/audit/export` | Audit timeline (credit officer and auditor) |
 
-Contract: [specs/001-repo-foundation/contracts/api-f0.openapi.yaml](../specs/001-repo-foundation/contracts/api-f0.openapi.yaml).
+Every request names the acting user in `X-User-Id` (demo mode has no passwords): 401 if missing or
+unknown, 403 if the role lacks the action. POSTs accept an `Idempotency-Key`. Errors are RFC 9457
+problem details. `make docs` exports `docs/openapi.json` and regenerates the frontend types; CI
+fails if either is stale. Contracts:
+[specs/002-doc-intake-activation/contracts/](../specs/002-doc-intake-activation/contracts/).
 
-## Data (F0)
+## Data
 
-One table, `users` (migration `0001_users`), with check constraints that the role is one of the
-five known roles and the email ends in `.example`.
+| Table | Holds |
+|---|---|
+| `users` | Five seed users; role and `.example` email checked by constraints |
+| `intakes` | One per package; status, source, at most one live intake per queue package |
+| `documents` | Each PDF: hash, type, classification confidence, stored path |
+| `extracted_fields` | Each field: value, confidence, source text, page, highlight boxes |
+| `flags` | Open and resolved flags with the resolution, reason and who resolved it |
+| `loans`, `contacts` | Active loans (principal and rate as exact decimals) and their contacts |
+| `audit_events` | Insert-only; a database trigger rejects updates and deletes |
+| `idempotency_keys` | Replayed responses for repeated POSTs |
+| `system_settings` | The as-of date when changed from the default |
+
+Migrations: `0001_users`, `0002_intake`. PDFs are stored in the `documents` volume.
 
 Seed inputs are copied from `docs/spec-inputs/fixtures/` into `seed/` by `tools/sync_seed.py`; CI
 fails if they drift. `tools/generate_documents.py` renders the 94 synthetic loan PDFs in
@@ -84,3 +145,5 @@ through `make generate`.
 | React | 18 | 19 | Current stable; no API the spec relies on changed |
 | Users endpoint | Not listed for F0 | `GET /api/v1/users` | The F0 shell page lists the seed users |
 | `tools/reset_demo.py` | Listed in 05 section 2 | `make reset` | Compose already does it in one command |
+| Agent framework | ADK | `google-genai`, one call per agent run | Each agent is a single structured call (ADR-011) |
+| Schedule and stage | Computed at activation | Schedule at activation; stage and alerts in F3 | Build order in 04 section 9 |

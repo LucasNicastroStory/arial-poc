@@ -6,6 +6,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
+F1 Document intake and loan activation (`specs/002-doc-intake-activation/`).
+
+### Added
+
+- Intake queue with the six demo packages (C, L, M, N, O, P), and an upload path for new PDFs
+  (PDF only, 25 MB limit, duplicates refused).
+- AG-01 classifies each PDF and AG-02 extracts its fields with the source text and page. Recorded
+  mode replays stored outputs; live mode calls Gemini through `google-genai` (ADR-011).
+- Completeness (BR-101), confidence thresholds (BR-102), cross-document checks (BR-103) and
+  unsupported terms (BR-104), with flags that are confirmed, corrected or accepted with a reason.
+- Data Review screen with the PDF page and the source text highlighted.
+- Activation creates the loan, its amortization schedule (BR-201), contacts and the ledger link;
+  decline ends an intake with a reason and returns the package to the queue.
+- Ten seed loans (A, B, D to K) loaded through the same pipeline at start-up.
+- Loans list and loan summary (terms, schedule, contacts, documents, audit).
+- Insert-only audit trail with agent, model and prompt versions; audit timeline and JSON export for
+  the credit officer and auditor.
+- Header user switcher, one permission table for every route and role, idempotent POSTs,
+  RFC 9457 errors, and an editable as-of date in demo mode.
+- Playwright tests for the Loan C, M and N flows, role refusals and axe WCAG 2.1 AA checks.
+- CI fails if `docs/openapi.json` or the frontend API types are stale; 95% coverage gate for the
+  domain core.
+
+### Changed
+
+- The app opens on the intake queue; the health view moved to the System page.
+- Secondary text colour darkened to meet WCAG AA contrast.
+
 ## [0.1.0] - 2026-12-10
 
 F0 Repository foundation (`specs/001-repo-foundation/`).

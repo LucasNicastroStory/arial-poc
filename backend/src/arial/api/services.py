@@ -1,0 +1,33 @@
+"""Builds application services per request, and runs intake processing in the background."""
+
+from __future__ import annotations
+
+import logging
+import uuid
+
+from sqlalchemy import Engine
+from sqlalchemy.orm import Session
+
+from arial.application.audit import Actor, AuditWriter
+from arial.application.intake_service import Adapters, IntakeService
+from arial.bootstrap import Container
+
+log = logging.getLogger("arial.intake")
+
+
+def adapters(c: Container) -> Adapters:
+    return Adapters(documents=c.documents, pages=c.pages, queue=c.queue, ledger=c.ledger, llm=c.llm)
+
+
+def intake_service(session: Session, c: Container, request_id: str | None = None) -> IntakeService:
+    return IntakeService(session, adapters(c), AuditWriter(session, request_id))
+
+
+def run_processing(engine: Engine, c: Container, intake_id: uuid.UUID, actor_id: str) -> None:
+    """Background task: classify, extract and check. Leaves a Retry path on any failure."""
+    with Session(engine, expire_on_commit=False) as session:
+        try:
+            intake_service(session, c).process(intake_id, Actor.user(actor_id))
+        except Exception:  # keep the API alive; the intake shows Retry
+            session.rollback()
+            log.exception("intake processing failed", extra={"intake_id": str(intake_id)})
