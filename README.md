@@ -14,8 +14,8 @@ from an alert or starting a default for approval.
 | Feature | What it adds | State |
 |---|---|---|
 | F0 Repository foundation | One-command demo, health page, seed users, synthetic PDFs, CI | Done |
-| F1 Intake | Pick a package from the queue, classify and extract, review, activate | Next |
-| F2 Loan workspace | Schedule, payments, delinquency, payoff, journey stage | Planned |
+| F1 Intake | Pick a package from the queue, classify and extract, review, activate | Done |
+| F2 Loan workspace | Schedule, payments, delinquency, payoff, journey stage | Next |
 | F3 Alerts and outreach | Alerts by stage, drafted emails sent to the mail catcher | Planned |
 | F4 Default workflow | Initiate, approve (maker-checker), notice of default | Planned |
 
@@ -41,8 +41,9 @@ You need **Docker Desktop** and **git**. Nothing else.
    macOS may ask to install the command-line developer tools the first time you run `make` or
    `git`. Click **Install**, then run the command again.
 
-3. When it prints the addresses, open <http://localhost:8080>. The page should show four
-   components as **Up**, "As of 15 Dec 2026" and five users.
+3. When it prints the addresses, open <http://localhost:8080>. It opens on the intake queue with
+   six packages waiting. The **System** page should show four components as **Up**, "As of 15 Dec
+   2026" and five users, and **Loans** should list ten loans.
 
 The first run downloads and builds images, which takes a few minutes. Later starts take about
 20 seconds.
@@ -76,13 +77,14 @@ To change a port, copy `.env.example` to `.env` and edit it.
 | `make reset` | Wipe all data and start fresh. Use this before a demo. |
 | `make seed` | Reload the seed data into the running demo. |
 | `make help` | List every command. |
+| `make e2e` | Browser tests against the running demo (needs pnpm). |
 
 Developer commands (`make test`, `make lint`, `make fmt`, `make generate`) need uv and pnpm. See
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Demo users
 
-Demo mode has no passwords. From F1, a switcher in the header changes who you are acting as.
+Demo mode has no passwords. The switcher in the header changes who you are acting as.
 
 | Name | Role | Can |
 |---|---|---|
