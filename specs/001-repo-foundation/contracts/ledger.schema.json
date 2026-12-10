@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mock servicing ledger for one loan",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "loanNumber", "effectiveDate", "type", "amount", "installment"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string" },
+      "loanNumber": { "type": "string", "pattern": "^4100-\\d{4}$" },
+      "effectiveDate": { "type": "string", "format": "date" },
+      "type": { "enum": ["INSTALLMENT_PAYMENT", "LATE_CHARGE_PAYMENT"] },
+      "amount": { "type": "string", "pattern": "^\\d+\\.\\d{2}$" },
+      "installment": { "type": "integer", "minimum": 1 }
+    }
+  }
+}
