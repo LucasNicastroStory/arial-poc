@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { ApiError } from "../api/client";
 import {
+  ALERT_STATUS_LABELS,
   INSTALLMENT_LABELS,
+  SEVERITY_LABELS,
   STAGE_LABELS,
   STATUS_LABELS,
   formatIsoDate as formatAsOf,
@@ -102,5 +104,38 @@ export function AsOfNote({ asOf, children }: { asOf: string; children?: ReactNod
       Figures as of <strong>{formatAsOf(asOf)}</strong>
       {children}
     </p>
+  );
+}
+
+const SEVERITY_TONE: Record<string, string> = {
+  CRITICAL: "danger",
+  HIGH: "danger",
+  WARNING: "warn",
+  INFO: "info",
+};
+
+/** Severity always shows its word; colour only supports it. */
+export function SeverityChip({ severity }: { severity: string }) {
+  return (
+    <span className={`chip ${SEVERITY_TONE[severity] ?? "muted"}`} data-testid="severity">
+      {SEVERITY_LABELS[severity] ?? severity}
+    </span>
+  );
+}
+
+const ALERT_TONE: Record<string, string> = {
+  OPEN: "info",
+  SNOOZED: "muted",
+  ACTIONED: "ok",
+  DISMISSED: "muted",
+  SUPERSEDED: "muted",
+  RESOLVED: "ok",
+};
+
+export function AlertStatusChip({ status }: { status: string }) {
+  return (
+    <span className={`chip ${ALERT_TONE[status] ?? "muted"}`} data-testid="alert-status">
+      {ALERT_STATUS_LABELS[status] ?? status}
+    </span>
   );
 }

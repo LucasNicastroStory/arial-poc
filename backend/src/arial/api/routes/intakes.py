@@ -29,6 +29,7 @@ from arial.api.schemas import (
     ResolutionIn,
 )
 from arial.api.services import intake_service, loan_service, run_processing
+from arial.application.alert_service import AlertService
 from arial.application.audit import Actor
 from arial.application.errors import Invalid
 from arial.application.permissions import Action
@@ -207,8 +208,10 @@ def activate(
         return replay
     svc = intake_service(session, c, rid)
     loan = svc.activate(intake_id, Actor.user(user.id))
+    loan.activated_on = clock.today()  # the business date of activation (AL-01)
     session.flush()
     loans = loan_service(session, c, clock)
+    AlertService(session, loans).evaluate_loan(loan)  # FR-303: on activation
     response = idem.respond(201, loan_views.loan360(loans, loans.context(loan)))
     session.commit()
     return response

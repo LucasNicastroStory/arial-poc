@@ -11,8 +11,10 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from decimal import Decimal
 
-# 1,234.56 / 1,234 / $1,234.56 / 1234.56 - but not percentages, and not part of a longer number.
-_AMOUNT = re.compile(r"(?<![\d.,])\$?\s?(\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\d+\.\d{2})(?![\d%]|\s?%)")
+# Amounts: 1,234.56 / 1,234 / $1,234.56 / 1234.56, but not percentages and not part of a longer
+# number. A run of digits, commas and points is found with one linear pattern and then checked in
+# code, so user-edited text cannot make the scan backtrack (CodeQL py/polynomial-redos).
+_NUMBER_RUN = re.compile(r"\d[\d,.]*")
 _MONTHS = {
     m: i
     for i, names in enumerate(
@@ -60,11 +62,36 @@ class FoundDate(Found):
     value: dt.date
 
 
+def _is_amount(token: str) -> bool:
+    """Grouped thousands with optional cents, or ungrouped digits with cents."""
+    whole, point, cents = token.partition(".")
+    if point and (len(cents) != 2 or not cents.isdigit()):
+        return False
+    groups = whole.split(",")
+    if len(groups) == 1:
+        return bool(point) and whole.isdigit()
+    head, rest = groups[0], groups[1:]
+    return 1 <= len(head) <= 3 and head.isdigit() and all(len(g) == 3 and g.isdigit() for g in rest)
+
+
 def amounts_in(text: str) -> list[FoundAmount]:
-    return [
-        FoundAmount(m.group(0).strip(), m.start(), m.end(), Decimal(m.group(1).replace(",", "")))
-        for m in _AMOUNT.finditer(text)
-    ]
+    out = []
+    for m in _NUMBER_RUN.finditer(text):
+        token = m.group(0).rstrip(".,")  # sentence punctuation after the number
+        start, end = m.start(), m.start() + len(token)
+        if not _is_amount(token):
+            continue
+        after = text[end : end + 2]
+        if after.startswith("%") or (after[:1].isspace() and after[1:] == "%"):
+            continue  # a percentage
+        if text[start - 1 : start] == "$":
+            start -= 1
+        elif text[start - 2 : start - 1] == "$" and text[start - 1 : start].isspace():
+            start -= 2
+        if start > 0 and text[start - 1] in "0123456789.,":
+            continue  # part of a longer number
+        out.append(FoundAmount(text[start:end], start, end, Decimal(token.replace(",", ""))))
+    return out
 
 
 def _date(y: str, mo: int, d: str) -> dt.date | None:

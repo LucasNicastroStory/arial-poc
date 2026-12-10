@@ -16,8 +16,8 @@ from an alert or starting a default for approval.
 | F0 Repository foundation | One-command demo, health page, seed users, synthetic PDFs, CI | Done |
 | F1 Intake | Pick a package from the queue, classify and extract, review, activate | Done |
 | F2 Loan workspace | Portfolio, Loan 360, schedule and chart, payments, payoff, contacts, brief | Done |
-| F3 Alerts and outreach | Alerts by stage, drafted emails sent to the mail catcher | Next |
-| F4 Default workflow | Initiate, approve (maker-checker), notice of default | Planned |
+| F3 Alerts and outreach | Stage timeline, alerts and work queues, fact-checked emails to the mail catcher, calls and promises | Done |
+| F4 Default workflow | Initiate, approve (maker-checker), notice of default | Next |
 
 The specifications live in [`specs/`](specs/), one folder per feature. The original inputs are in
 [`docs/spec-inputs/`](docs/spec-inputs/).

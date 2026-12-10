@@ -169,8 +169,20 @@ class WrittenBrief:
     prompt_version: str
 
 
+@dataclass(frozen=True)
+class WrittenOutreach:
+    subject: str
+    body: str
+    model_id: str
+    model_version: str
+    prompt_version: str
+
+
 class Writer(Protocol):
     """Writes text from a facts payload only (AG-03 brief; AG-04 outreach in F3)."""
 
     def brief(self, facts: Facts) -> WrittenBrief:
         """Write 5 to 8 points, each naming the fact keys it relies on."""
+
+    def outreach(self, facts: Facts, rule: str | None) -> WrittenOutreach:
+        """Draft an email for an alert rule (or a general one) from the facts only."""

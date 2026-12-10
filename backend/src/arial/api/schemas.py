@@ -430,6 +430,140 @@ class BriefOut(BaseModel):
     dropped: int
 
 
+Severity = Literal["CRITICAL", "HIGH", "WARNING", "INFO"]
+AlertStatus = Literal["OPEN", "SNOOZED", "ACTIONED", "DISMISSED", "SUPERSEDED", "RESOLVED"]
+
+
+class AlertOut(BaseModel):
+    id: uuid.UUID
+    loan_id: uuid.UUID
+    loan_number: str
+    borrower: str
+    rule: str
+    name: str
+    anchor: str
+    severity: Severity
+    owner_role: str
+    status: AlertStatus
+    due_on: dt.date
+    reason: str
+    figures: dict[str, str]
+    recommended_action: str
+    opened_on: dt.date
+    closed_on: dt.date | None
+    snoozed_until: dt.date | None
+    status_reason: str | None
+    actioned_by: str | None
+    outreach_id: uuid.UUID | None
+    communication_id: uuid.UUID | None
+    stage: Stage | None = None
+
+
+class SnoozeIn(BaseModel):
+    until: dt.date
+    reason: str = Field(min_length=3, max_length=500)
+
+
+class DismissIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=500)
+
+
+class EvaluateOut(BaseModel):
+    as_of: dt.date
+    loans: int
+
+
+class DraftIn(BaseModel):
+    contact_id: uuid.UUID
+    alert_id: uuid.UUID | None = None
+
+
+class UnmatchedOut(BaseModel):
+    value: str
+    start: int
+    end: int
+    field: Literal["subject", "body"]
+
+
+class OutreachOut(BaseModel):
+    id: uuid.UUID
+    loan_id: uuid.UUID
+    alert_id: uuid.UUID | None
+    alert_rule: str | None
+    status: Literal["DRAFT", "SENT"]
+    to_name: str
+    to_address: str
+    subject: str
+    body: str
+    unmatched: list[UnmatchedOut]
+    confirmed: list[str]
+    can_send: bool
+    model_id: str
+    prompt_version: str
+    sent_at: dt.datetime | None
+    communication_id: uuid.UUID | None
+
+
+class OutreachPatch(BaseModel):
+    subject: str | None = Field(default=None, max_length=200)
+    body: str | None = Field(default=None, max_length=4000)
+    confirm: list[str] = Field(default_factory=list)
+
+
+CallOutcome = Literal["REACHED", "LEFT_VOICEMAIL", "NO_ANSWER", "PROMISE_TO_PAY", "DISPUTE"]
+
+
+class CallIn(BaseModel):
+    outcome: CallOutcome
+    notes: str = Field(default="", max_length=2000)
+    contact_id: uuid.UUID | None = None
+    alert_id: uuid.UUID | None = None
+    promise_date: dt.date | None = None
+    promise_amount: str | None = Field(default=None, max_length=20)
+
+
+class CommunicationOut(BaseModel):
+    id: uuid.UUID
+    channel: Literal["EMAIL", "CALL"]
+    occurred_on: dt.date
+    by_user: str
+    by_name: str
+    contact_id: uuid.UUID | None
+    contact_name: str | None
+    to_address: str | None
+    cc: str | None
+    subject: str | None
+    body: str | None
+    outcome: CallOutcome | None
+    notes: str | None
+    promise_date: dt.date | None
+    promise_amount: Money | None
+    alert_id: uuid.UUID | None
+
+
+class StagePeriodOut(BaseModel):
+    stage: Stage
+    start: dt.date
+    end: dt.date | None
+
+
+class TimelineEventOut(BaseModel):
+    date: dt.date
+    kind: Literal[
+        "FUNDED", "FIRST_PAYMENT", "LATE_PAYMENT", "PAST_DUE", "EMAIL", "CALL", "DEFAULT", "STAGE"
+    ]
+    title: str
+    detail: str | None
+    ref: dict[str, str]
+
+
+class TimelineOut(BaseModel):
+    as_of: dt.date
+    stage: Stage
+    stages: list[StagePeriodOut]
+    events: list[TimelineEventOut]
+
+
 class AuditEventOut(BaseModel):
     id: int
     occurred_at: dt.datetime

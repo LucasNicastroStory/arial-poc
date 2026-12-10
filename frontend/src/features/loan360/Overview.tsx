@@ -3,6 +3,7 @@ import { api, type Loan360, type Term } from "../../api/client";
 import { AsOfNote, ErrorNotice, Loading } from "../../components/ui";
 import { DOC_LABELS, formatIsoDate, formatMoney } from "../../lib/format";
 import type { SourceView } from "./SourceDrawer";
+import { AlertList } from "../alerts/AlertList";
 
 const MONEY_TYPES = new Set(["money"]);
 
@@ -106,6 +107,8 @@ export function Overview({ loan, onSource }: { loan: Loan360; onSource: (v: Sour
           </div>
         </dl>
       </section>
+
+      <AlertsPanel loanId={loan.id} />
 
       <div className="grid two">
         <BriefPanel loanId={loan.id} onSource={onSource} />
@@ -233,6 +236,35 @@ function BriefPanel({ loanId, onSource }: { loanId: string; onSource: (v: Source
             </li>
           ))}
         </ol>
+      ) : null}
+    </section>
+  );
+}
+
+function AlertsPanel({ loanId }: { loanId: string }) {
+  const alerts = useQuery({
+    queryKey: ["loan-alerts", loanId],
+    queryFn: () => api.loanAlerts(loanId),
+  });
+  const live = (alerts.data ?? []).filter((a) => a.status === "OPEN" || a.status === "SNOOZED");
+  const closed = (alerts.data ?? []).filter((a) => a.status !== "OPEN" && a.status !== "SNOOZED");
+  return (
+    <section className="panel" aria-labelledby="alerts-title">
+      <div className="panel-head">
+        <h2 id="alerts-title">Alerts</h2>
+        <p className="sub">
+          {live.length} open
+          {closed.length ? `, ${closed.length} closed` : ""}
+        </p>
+      </div>
+      {alerts.isPending ? <Loading what="alerts" /> : null}
+      <ErrorNotice error={alerts.error} />
+      {alerts.data ? <AlertList alerts={live} empty="No open alerts." /> : null}
+      {closed.length ? (
+        <details className="closed-alerts">
+          <summary>Closed alerts ({closed.length})</summary>
+          <AlertList alerts={closed} empty="" />
+        </details>
       ) : null}
     </section>
   );

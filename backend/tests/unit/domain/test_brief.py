@@ -52,7 +52,32 @@ def test_amounts_and_dates_are_found_in_any_format() -> None:
     assert [a.value for a in amounts_in(text)] == [Decimal("9785.64")] * 2
     assert {d.value for d in dates_in(text)} == {dt.date(2026, 12, 1)}
     assert len(dates_in(text)) == 3
+    first = amounts_in(text)[0]
+    assert text[first.start : first.end] == first.raw == "$9,785.64"
     assert display_date(dt.date(2027, 3, 1)) == "1 Mar 2027"
+
+
+@pytest.mark.parametrize(
+    ("text", "found"),
+    [
+        ("Due 1,234.56.", ["1,234.56"]),
+        ("Due $ 1,234.56, then 120,000", ["$ 1,234.56", "120,000"]),
+        ("Rates 13.10% and 6.50 % apply", []),
+        ("Not money: 1,234.567, 1,23,456, 12.5, 1234, v1.2.3", []),
+        ("Ref 01.12.2026 and 0.25", ["0.25"]),
+    ],
+)
+def test_amount_edges(text: str, found: list[str]) -> None:
+    assert [a.raw for a in amounts_in(text)] == found
+
+
+def test_amount_scan_is_linear_on_hostile_input() -> None:
+    import time
+
+    hostile = "0" * 200_000 + "!" + " 1" * 100_000 + "%"
+    t = time.perf_counter()
+    assert amounts_in(hostile) == []
+    assert time.perf_counter() - t < 1.0
 
 
 def test_unmatched_values_are_reported() -> None:

@@ -17,14 +17,15 @@ from arial.adapters.llm.recorded import RecordedLLM
 from arial.adapters.queue.seed import SeedIntakeQueue
 from arial.api.deps import container_dep, engine_dep
 from arial.api.main import create_app
+from arial.application.ports import OutboundEmail, SentReceipt
 from arial.bootstrap import Container
 from arial.seed.loader import load_users
 from tests.fixtures_support import SEED
 
 OPS, RM, COL, CO, AUD = "u-ops-01", "u-rm-01", "u-col-01", "u-co-01", "u-aud-01"
 TABLES = (
-    "loan_briefs, default_cases, flags, extracted_fields, contacts, documents, loans, intakes, "
-    "audit_events, idempotency_keys, system_settings"
+    "outreach, communications, alerts, loan_briefs, default_cases, flags, extracted_fields, "
+    "contacts, documents, loans, intakes, audit_events, idempotency_keys, system_settings"
 )
 
 
@@ -33,8 +34,24 @@ def recorded_llm() -> RecordedLLM:
     return RecordedLLM(SEED)
 
 
+class FakeMailer:
+    """Records what would have gone to the mail catcher."""
+
+    def __init__(self) -> None:
+        self.sent: list[tuple[OutboundEmail, str]] = []
+
+    def send(self, message: OutboundEmail, idempotency_key: str) -> SentReceipt:
+        self.sent.append((message, idempotency_key))
+        return SentReceipt(message_id=f"<{idempotency_key}@test>")
+
+
 @pytest.fixture
-def container(tmp_path: Path, recorded_llm: RecordedLLM) -> Container:
+def mailer() -> FakeMailer:
+    return FakeMailer()
+
+
+@pytest.fixture
+def container(tmp_path: Path, recorded_llm: RecordedLLM, mailer: FakeMailer) -> Container:
     return Container(
         seed_dir=SEED,
         documents=LocalDocumentStore(tmp_path / "documents"),
@@ -42,6 +59,7 @@ def container(tmp_path: Path, recorded_llm: RecordedLLM) -> Container:
         queue=SeedIntakeQueue(SEED),
         ledger=MockLedgerAdapter(SEED / "ledger"),
         llm=recorded_llm,
+        mailer=mailer,
     )
 
 

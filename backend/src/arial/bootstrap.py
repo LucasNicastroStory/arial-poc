@@ -10,11 +10,13 @@ from arial.adapters.documents.local import LocalDocumentStore
 from arial.adapters.documents.pages import PdfPages
 from arial.adapters.ledger.mock import MockLedgerAdapter
 from arial.adapters.llm.template import TemplateWriter
+from arial.adapters.mailer.smtp import SmtpMailer
 from arial.adapters.queue.seed import SeedIntakeQueue
 from arial.application.ports import (
     LLM,
     DocumentStore,
     IntakeQueue,
+    Mailer,
     PageRenderer,
     ServicingLedger,
     Writer,
@@ -34,6 +36,7 @@ class Container:
     ledger: ServicingLedger
     llm: LLM
     writer: Writer = field(default_factory=TemplateWriter)
+    mailer: Mailer | None = None
 
 
 def build_llm(settings: Settings, seed_dir: Path) -> LLM:
@@ -70,6 +73,7 @@ def build_container(settings: Settings, *, recorded: bool = False) -> Container:
         ledger=MockLedgerAdapter(seed_dir / "ledger"),
         llm=llm,
         writer=TemplateWriter() if recorded else build_writer(settings, llm),
+        mailer=SmtpMailer(settings),
     )
 
 

@@ -5,11 +5,14 @@ from __future__ import annotations
 import datetime as dt
 import json
 from dataclasses import dataclass, field
+from decimal import Decimal
+from typing import Any
 
 from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
-from arial.adapters.db.models import DefaultCase, Loan
+from arial.adapters.clock.settings import SettingsClock
+from arial.adapters.db.models import Communication, Contact, DefaultCase, Loan
 from arial.application.audit import SEED, AuditWriter
 from arial.application.intake_service import Adapters, IntakeService
 from arial.bootstrap import Container
@@ -22,6 +25,8 @@ class SeedResult:
     skipped: list[str]
     failed: list[tuple[str, str]]
     cases: list[str] = field(default_factory=list)
+    communications: int = 0
+    alerts: int = 0
 
 
 def seed_portfolio(engine: Engine, c: Container) -> SeedResult:
@@ -68,7 +73,10 @@ def seed_portfolio(engine: Engine, c: Container) -> SeedResult:
                 svc.activate(intake.id, SEED)
                 session.commit()
                 activated.append(package.key)
-    return SeedResult(activated, skipped, failed, seed_default_cases(engine, c))
+    cases = seed_default_cases(engine, c)
+    comms = seed_communications(engine, c)
+    alerts = seed_alerts(engine, c, activated)
+    return SeedResult(activated, skipped, failed, cases, comms, alerts)
 
 
 def seed_default_cases(engine: Engine, c: Container) -> list[str]:
@@ -126,3 +134,83 @@ def seed_default_cases(engine: Engine, c: Container) -> list[str]:
 
 def _all_keys(c: Container) -> list[str]:
     return sorted(p.name.removesuffix(".json") for p in (c.seed_dir / "loans").glob("*.json"))
+
+
+CONTACT_ROLES = {
+    "Borrower primary": "BORROWER_PRIMARY",
+    "Borrower secondary": "BORROWER_SECONDARY",
+}
+
+
+def seed_communications(engine: Engine, c: Container) -> int:
+    """Past emails and calls from seed/activity.json (04 section 6). Safe to repeat."""
+    path = c.seed_dir / "activity.json"
+    if not path.is_file():
+        return 0
+    raw: dict[str, list[dict[str, Any]]] = json.loads(path.read_text(encoding="utf-8"))
+    added = 0
+    with Session(engine) as session:
+        audit = AuditWriter(session)
+        for key, items in sorted(raw.items()):
+            loan_file = json.loads((c.seed_dir / "loans" / f"{key}.json").read_text("utf-8"))
+            loan = session.scalar(select(Loan).where(Loan.loan_number == loan_file["loanNumber"]))
+            if loan is None:
+                continue
+            if session.scalar(select(Communication.id).where(Communication.loan_id == loan.id)):
+                continue
+            contacts = list(session.scalars(select(Contact).where(Contact.loan_id == loan.id)))
+            for item in items:
+                role = CONTACT_ROLES.get(item.get("contactRole", ""), "BORROWER_PRIMARY")
+                contact = next((x for x in contacts if x.role == role), None)
+                promise = item.get("promise") or {}
+                comm = Communication(
+                    loan_id=loan.id,
+                    channel=item["channel"],
+                    occurred_on=dt.date.fromisoformat(item["date"]),
+                    by_user=item["by"],
+                    contact_id=contact.id if contact else None,
+                    to_address=contact.email if contact and item["channel"] == "EMAIL" else None,
+                    cc=item.get("cc"),
+                    subject=item.get("subject"),
+                    body=item.get("body"),
+                    outcome=item.get("outcome"),
+                    notes=item.get("notes"),
+                    promise_date=(
+                        dt.date.fromisoformat(promise["date"]) if promise.get("date") else None
+                    ),
+                    promise_amount=Decimal(promise["amount"]) if promise.get("amount") else None,
+                )
+                session.add(comm)
+                session.flush()
+                audit.record(
+                    SEED,
+                    "COMMUNICATION_SEEDED",
+                    entity="communication",
+                    entity_id=comm.id,
+                    loan_id=loan.id,
+                    after={"channel": comm.channel, "date": item["date"], "by": item["by"]},
+                )
+                added += 1
+        session.commit()
+    return added
+
+
+def seed_alerts(engine: Engine, c: Container, activated: list[str]) -> int:
+    """Set the activation date of newly seeded loans and evaluate every loan's alerts (FR-303)."""
+    from arial.application.alert_service import AlertService
+    from arial.application.loan_service import LoanService
+    from arial.config import get_settings
+
+    clock = SettingsClock(engine, get_settings().arial_as_of_date)
+    numbers = {
+        json.loads((c.seed_dir / "loans" / f"{k}.json").read_text("utf-8"))["loanNumber"]
+        for k in activated
+    }
+    with Session(engine) as session:
+        for loan in session.scalars(select(Loan).where(Loan.loan_number.in_(numbers))):
+            loan.activated_on = clock.today()
+        session.flush()
+        alerts = AlertService(session, LoanService(session, c.ledger, clock))
+        count = alerts.evaluate_all(SEED)
+        session.commit()
+    return count

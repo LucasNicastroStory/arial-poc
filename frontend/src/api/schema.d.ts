@@ -488,6 +488,218 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Work Queue
+         * @description The caller's role's open (and snoozed) alerts, severity then due date (FR-305).
+         */
+        get: operations["work_queue_api_v1_alerts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Loan Alerts */
+        get: operations["loan_alerts_api_v1_loans__loan_id__alerts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/evaluate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Evaluate
+         * @description Re-evaluate every loan as of the current as-of date (FR-303: on request).
+         */
+        post: operations["evaluate_api_v1_alerts_evaluate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/{alert_id}/snooze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Snooze */
+        post: operations["snooze_api_v1_alerts__alert_id__snooze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/{alert_id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dismiss */
+        post: operations["dismiss_api_v1_alerts__alert_id__dismiss_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/outreach/drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft
+         * @description AG-04 drafts an email to a loan contact from the facts payload (FR-306).
+         */
+        post: operations["draft_api_v1_loans__loan_id__outreach_drafts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/outreach/{outreach_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Outreach */
+        get: operations["get_outreach_api_v1_outreach__outreach_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Edit Outreach
+         * @description Edit the draft and confirm unmatched values; each confirmation is audited (BR-305).
+         */
+        patch: operations["edit_outreach_api_v1_outreach__outreach_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/outreach/{outreach_id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send
+         * @description Send through the mail port to the local mail catcher (FR-307); the alert is actioned.
+         */
+        post: operations["send_api_v1_outreach__outreach_id__send_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/calls": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Log Call
+         * @description Log a call and any promise to pay (US-17, FR-309).
+         */
+        post: operations["log_call_api_v1_loans__loan_id__calls_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/communications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Communications
+         * @description Every email sent and call logged, newest first (FR-308).
+         */
+        get: operations["communications_api_v1_loans__loan_id__communications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/timeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Timeline
+         * @description Stage periods (BR-301) and key events (US-14).
+         */
+        get: operations["timeline_api_v1_loans__loan_id__timeline_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/loans/{loan_id}/audit": {
         parameters: {
             query?: never;
@@ -526,6 +738,73 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AlertOut */
+        AlertOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Loan Id
+             * Format: uuid
+             */
+            loan_id: string;
+            /** Loan Number */
+            loan_number: string;
+            /** Borrower */
+            borrower: string;
+            /** Rule */
+            rule: string;
+            /** Name */
+            name: string;
+            /** Anchor */
+            anchor: string;
+            /**
+             * Severity
+             * @enum {string}
+             */
+            severity: "CRITICAL" | "HIGH" | "WARNING" | "INFO";
+            /** Owner Role */
+            owner_role: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "OPEN" | "SNOOZED" | "ACTIONED" | "DISMISSED" | "SUPERSEDED" | "RESOLVED";
+            /**
+             * Due On
+             * Format: date
+             */
+            due_on: string;
+            /** Reason */
+            reason: string;
+            /** Figures */
+            figures: {
+                [key: string]: string;
+            };
+            /** Recommended Action */
+            recommended_action: string;
+            /**
+             * Opened On
+             * Format: date
+             */
+            opened_on: string;
+            /** Closed On */
+            closed_on: string | null;
+            /** Snoozed Until */
+            snoozed_until: string | null;
+            /** Status Reason */
+            status_reason: string | null;
+            /** Actioned By */
+            actioned_by: string | null;
+            /** Outreach Id */
+            outreach_id: string | null;
+            /** Communication Id */
+            communication_id: string | null;
+            /** Stage */
+            stage?: ("PAID_OFF" | "IN_DEFAULT" | "DEFAULT_PENDING_APPROVAL" | "DEFAULT_REVIEW" | "DELINQUENT" | "EARLY_DELINQUENCY" | "MATURING" | "ONBOARDING" | "PERFORMING") | null;
+        };
         /** AsOf */
         AsOf: {
             /**
@@ -658,6 +937,71 @@ export interface components {
             /** Page */
             page?: number | null;
         };
+        /** CallIn */
+        CallIn: {
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "REACHED" | "LEFT_VOICEMAIL" | "NO_ANSWER" | "PROMISE_TO_PAY" | "DISPUTE";
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            /** Contact Id */
+            contact_id?: string | null;
+            /** Alert Id */
+            alert_id?: string | null;
+            /** Promise Date */
+            promise_date?: string | null;
+            /** Promise Amount */
+            promise_amount?: string | null;
+        };
+        /** CommunicationOut */
+        CommunicationOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "EMAIL" | "CALL";
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /** By User */
+            by_user: string;
+            /** By Name */
+            by_name: string;
+            /** Contact Id */
+            contact_id: string | null;
+            /** Contact Name */
+            contact_name: string | null;
+            /** To Address */
+            to_address: string | null;
+            /** Cc */
+            cc: string | null;
+            /** Subject */
+            subject: string | null;
+            /** Body */
+            body: string | null;
+            /** Outcome */
+            outcome: ("REACHED" | "LEFT_VOICEMAIL" | "NO_ANSWER" | "PROMISE_TO_PAY" | "DISPUTE") | null;
+            /** Notes */
+            notes: string | null;
+            /** Promise Date */
+            promise_date: string | null;
+            /** Promise Amount */
+            promise_amount: string | null;
+            /** Alert Id */
+            alert_id: string | null;
+        };
         /** CompletenessOut */
         CompletenessOut: {
             /** Found */
@@ -763,6 +1107,11 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** DismissIn */
+        DismissIn: {
+            /** Reason */
+            reason: string;
+        };
         /** DocTypeIn */
         DocTypeIn: {
             /**
@@ -801,6 +1150,26 @@ export interface components {
             failure_reason: string | null;
             /** Late Arrival */
             late_arrival: boolean;
+        };
+        /** DraftIn */
+        DraftIn: {
+            /**
+             * Contact Id
+             * Format: uuid
+             */
+            contact_id: string;
+            /** Alert Id */
+            alert_id?: string | null;
+        };
+        /** EvaluateOut */
+        EvaluateOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Loans */
+            loans: number;
         };
         /** FieldOut */
         FieldOut: {
@@ -1100,6 +1469,59 @@ export interface components {
             /** Principal Pct */
             principal_pct: string;
         };
+        /** OutreachOut */
+        OutreachOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Loan Id
+             * Format: uuid
+             */
+            loan_id: string;
+            /** Alert Id */
+            alert_id: string | null;
+            /** Alert Rule */
+            alert_rule: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "DRAFT" | "SENT";
+            /** To Name */
+            to_name: string;
+            /** To Address */
+            to_address: string;
+            /** Subject */
+            subject: string;
+            /** Body */
+            body: string;
+            /** Unmatched */
+            unmatched: components["schemas"]["UnmatchedOut"][];
+            /** Confirmed */
+            confirmed: string[];
+            /** Can Send */
+            can_send: boolean;
+            /** Model Id */
+            model_id: string;
+            /** Prompt Version */
+            prompt_version: string;
+            /** Sent At */
+            sent_at: string | null;
+            /** Communication Id */
+            communication_id: string | null;
+        };
+        /** OutreachPatch */
+        OutreachPatch: {
+            /** Subject */
+            subject?: string | null;
+            /** Body */
+            body?: string | null;
+            /** Confirm */
+            confirm?: string[];
+        };
         /** PanelOut */
         PanelOut: {
             /** Id */
@@ -1317,6 +1739,16 @@ export interface components {
             /** Payments */
             payments: string;
         };
+        /** SnoozeIn */
+        SnoozeIn: {
+            /**
+             * Until
+             * Format: date
+             */
+            until: string;
+            /** Reason */
+            reason: string;
+        };
         /**
          * SourceOut
          * @description Where a value came from: document, page and highlighted text (FR-203).
@@ -1342,6 +1774,21 @@ export interface components {
             source_text: string;
             highlight: components["schemas"]["HighlightOut"] | null;
         };
+        /** StagePeriodOut */
+        StagePeriodOut: {
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "PAID_OFF" | "IN_DEFAULT" | "DEFAULT_PENDING_APPROVAL" | "DEFAULT_REVIEW" | "DELINQUENT" | "EARLY_DELINQUENCY" | "MATURING" | "ONBOARDING" | "PERFORMING";
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** End */
+            end: string | null;
+        };
         /** TermOut */
         TermOut: {
             /** Key */
@@ -1357,6 +1804,44 @@ export interface components {
             /** Original Value */
             original_value: string;
             source: components["schemas"]["SourceOut"];
+        };
+        /** TimelineEventOut */
+        TimelineEventOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "FUNDED" | "FIRST_PAYMENT" | "LATE_PAYMENT" | "PAST_DUE" | "EMAIL" | "CALL" | "DEFAULT" | "STAGE";
+            /** Title */
+            title: string;
+            /** Detail */
+            detail: string | null;
+            /** Ref */
+            ref: {
+                [key: string]: string;
+            };
+        };
+        /** TimelineOut */
+        TimelineOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "PAID_OFF" | "IN_DEFAULT" | "DEFAULT_PENDING_APPROVAL" | "DEFAULT_REVIEW" | "DELINQUENT" | "EARLY_DELINQUENCY" | "MATURING" | "ONBOARDING" | "PERFORMING";
+            /** Stages */
+            stages: components["schemas"]["StagePeriodOut"][];
+            /** Events */
+            events: components["schemas"]["TimelineEventOut"][];
         };
         /** TxnOut */
         TxnOut: {
@@ -1377,6 +1862,20 @@ export interface components {
             applied: string;
             /** Excess */
             excess: string;
+        };
+        /** UnmatchedOut */
+        UnmatchedOut: {
+            /** Value */
+            value: string;
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+            /**
+             * Field
+             * @enum {string}
+             */
+            field: "subject" | "body";
         };
         /** UserOut */
         UserOut: {
@@ -2395,6 +2894,422 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BriefOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    work_queue_api_v1_alerts_get: {
+        parameters: {
+            query?: {
+                include_snoozed?: boolean;
+            };
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    loan_alerts_api_v1_loans__loan_id__alerts_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    evaluate_api_v1_alerts_evaluate_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvaluateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    snooze_api_v1_alerts__alert_id__snooze_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                alert_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SnoozeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    dismiss_api_v1_alerts__alert_id__dismiss_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                alert_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DismissIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    draft_api_v1_loans__loan_id__outreach_drafts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DraftIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutreachOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_outreach_api_v1_outreach__outreach_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                outreach_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutreachOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_outreach_api_v1_outreach__outreach_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                outreach_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutreachPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutreachOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_api_v1_outreach__outreach_id__send_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                outreach_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutreachOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    log_call_api_v1_loans__loan_id__calls_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CallIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunicationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    communications_api_v1_loans__loan_id__communications_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommunicationOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    timeline_api_v1_loans__loan_id__timeline_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TimelineOut"];
                 };
             };
             /** @description Validation Error */

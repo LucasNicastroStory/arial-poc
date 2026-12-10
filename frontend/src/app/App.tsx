@@ -7,11 +7,13 @@ import { IntakePage } from "../features/intake/IntakePage";
 import { ReviewPage } from "../features/intake/ReviewPage";
 import { PortfolioPage } from "../features/portfolio/PortfolioPage";
 import { Loan360Page } from "../features/loan360/Loan360Page";
+import { MyWorkPage } from "../features/alerts/MyWorkPage";
 
 function Home() {
   const { me, can } = useActingUser();
   if (!me) return null;
-  return <Navigate to={can("INTAKE_READ") ? "/intake" : "/loans"} replace />;
+  const home = can("INTAKE_READ") ? "/intake" : can("WORK_QUEUE") ? "/work" : "/loans";
+  return <Navigate to={home} replace />;
 }
 
 export function App() {
@@ -22,6 +24,7 @@ export function App() {
         <Route path="intake" element={<QueuePage />} />
         <Route path="intakes/:id" element={<IntakePage />} />
         <Route path="intakes/:id/review" element={<ReviewPage />} />
+        <Route path="work" element={<MyWorkPage />} />
         <Route path="loans" element={<PortfolioPage />} />
         <Route path="loans/:id" element={<Loan360Page />} />
         <Route path="system" element={<SystemPage />} />

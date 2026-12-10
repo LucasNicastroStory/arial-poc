@@ -16,7 +16,15 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from arial.adapters.db.models import Contact, DefaultCase, Document, ExtractedField, Loan, User
+from arial.adapters.db.models import (
+    Communication,
+    Contact,
+    DefaultCase,
+    Document,
+    ExtractedField,
+    Loan,
+    User,
+)
 from arial.agents.field_specs import FIELD_SPECS
 from arial.application.audit import Actor, AuditWriter
 from arial.application.errors import Invalid, NotFound
@@ -326,8 +334,14 @@ class LoanService:
         return out
 
     def last_contact(self, loan: Loan) -> dt.date | None:
-        """Date of last contact (US-07). Communications arrive in F3; none before then."""
-        return None
+        """Date of the latest email or call on or before D (US-07)."""
+        day: dt.date | None = self.s.scalar(
+            select(func.max(Communication.occurred_on)).where(
+                Communication.loan_id == loan.id,
+                Communication.occurred_on <= self.clock.today(),
+            )
+        )
+        return day
 
     # ---------------------------------------------------------------- contacts
     def contacts(self, loan: Loan) -> list[Contact]:
