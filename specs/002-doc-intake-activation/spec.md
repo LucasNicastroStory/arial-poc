@@ -24,6 +24,18 @@ so they exist as active loans when F1 is done.
 Requirement IDs are kept exactly as in the source: user stories `US-…`, functional requirements
 `FR-1xx` and `FR-9xx`, and business rules `BR-1xx`. F1 does not introduce new requirement IDs.
 
+## Clarifications
+
+### Session 2026-12-10
+
+Answered from `docs/spec-inputs/` and the fixtures.
+
+- Q: In recorded mode, how does ARIAL find the stored classification and extraction for a file? → A: By prompt version and the file's SHA-256 hash (03 section 6). The hashes are those of the PDFs committed in `seed/pdf/`, because F0 regenerated the documents with identical text but different bytes from the files the recordings were made from. A file with no recording is reported as unprocessable.
+- Q: Is the as-of date one shared setting for the whole demo, or chosen per user? → A: One shared setting. Any role can change it in demo mode (02 section 11, 03 section 9), it applies to everyone at once, and a reset returns it to the configured date (2026-12-15).
+- Q: When does a late-arriving file, such as Loan C's guaranty, appear on its intake? → A: After the intake is first submitted, so it arrives after the rest of the package as in 04 section 6.3. It then stays available to add, with one action, until the loan is activated.
+- Q: Is the live model mode part of F1, or only recorded outputs? → A: Both. Recorded is the default and is what the demo and every test use. Live mode calls the model through the same contract when credentials are configured, for rehearsal (04 section 3). It cannot be verified without credentials.
+- Q: Who is the acting user when the web app first opens, and what happens to a request with no user? → A: The web app starts as Marcus Oyelaran, the ops analyst, because the demo opens with intake (04 section 8). Any request that does not name a known user is refused.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Pick a package from the intake queue (US-21) (Priority: P1)
@@ -50,9 +62,9 @@ An intake is created with all of the package's files, and the package shows as i
 3. **Given** a package that has been started, **Then** it shows its intake status; **given** a
    package whose loan has been activated, **Then** it links to its loan; and neither can be started
    a second time.
-4. **Given** Verde Canyon Foods Co. has been started, **When** its guaranty arrives after the rest
-   of the package, **Then** the guaranty is shown on that intake as a late-arriving file and can be
-   added with one action.
+4. **Given** Verde Canyon Foods Co. has been started and submitted, **Then** its held-back guaranty
+   is shown on that intake as a late-arriving file, and it can be added with one action at any
+   point until the loan is activated.
 5. **Given** the queue, **Then** nothing on it reveals which packages contain problems.
 
 ---
@@ -178,15 +190,17 @@ date.
 
 **Acceptance Scenarios** (FR-903, FR-904, FR-905, section 11 of 02):
 
-1. **Given** demo mode, **Then** a user switcher in the header lists the five seed users, and
-   choosing one makes every following action run as that user.
+1. **Given** demo mode, **Then** a user switcher in the header lists the five seed users, the web
+   app starts as Marcus Oyelaran (ops analyst), and choosing another user makes every following
+   action run as that user. A request that does not name a known user is refused.
 2. **Given** a user without the right role, **When** they try an action, **Then** ARIAL refuses it,
    even if the request does not come from the web app. In F1, only the ops analyst can start an
    intake from the queue, upload documents, resolve flags and activate; every role can view intakes
    and loan summaries; only the credit officer and the auditor can view and export the audit
    timeline.
-3. **Given** demo mode, **When** any user changes the as-of date in the header, **Then** every
-   calculation uses the new date, and the change is audited.
+3. **Given** demo mode, **When** any user changes the as-of date in the header, **Then** the new
+   date applies to everyone at once, every calculation uses it, and the change is audited. A reset
+   returns it to the configured date (2026-12-15).
 4. **Given** demo mode is off, **Then** neither the user switcher nor the as-of control is available.
 
 ---
@@ -406,9 +420,10 @@ From 02 section 11, for the actions that exist in F1:
 - F0 is in place: the running stack, the five seed users, the seed files in `seed/` and the 94
   generated PDFs in `seed/pdf/`.
 - The demo runs in recorded mode: classification and extraction results come from the recorded
-  agent outputs in `seed/llm-recordings/`, matched to each package document. A live mode that calls
-  the model is built to the same contract and used only when credentials are configured; F1's
-  acceptance tests use recorded mode only (Constitution: no live model in tests).
+  agent outputs in `seed/llm-recordings/`, found by prompt version and the hash of the committed
+  PDF (see Clarifications). A live mode that calls the model is built to the same contract and used
+  only when credentials are configured, for rehearsal; F1's acceptance tests use recorded mode only
+  (Constitution: no live model in tests).
 - Uploading files by hand (US-01) works in recorded mode for files that are documents from one of
   the sixteen packages. Any other file is reported as unprocessable in recorded mode.
 - The recorded outputs already contain the planted low-confidence value for Loan C (grace period at
@@ -428,3 +443,6 @@ From 02 section 11, for the actions that exist in F1:
   appears only as the actor on seeding events.
 - Seeded loans are loaded in key order (A, B, D to K), and the queue order is newest received
   first, as in 04 section 6.6.
+- Open question carried from the inputs (02 section 15), not decided here: the production source of
+  payment history (Loan IQ, a core banking system, or a data warehouse). F1 reads the mock ledger
+  through a port so the answer does not change F1.
