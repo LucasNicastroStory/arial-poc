@@ -1,0 +1,18 @@
+# Secret scanning for ARIAL (pre-commit and the CI security job).
+# Uses the default gitleaks rules. The allowlist covers generated files and the demo-only database
+# password, which is a documented local default (see .env.example), not a secret.
+title = "ARIAL gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated or lock files, and documented demo defaults"
+paths = [
+  '''^seed/pdf/''',
+  '''(^|/)uv\.lock$''',
+  '''(^|/)pnpm-lock\.yaml$''',
+]
+regexes = [
+  '''arial-demo-only''',
+]

@@ -1,0 +1,20 @@
+name: Task
+description: A planned piece of work from a spec's tasks.md
+labels: [task]
+body:
+  - type: input
+    id: spec
+    attributes:
+      label: Spec and task IDs
+      placeholder: "specs/002-intake/tasks.md T012"
+    validations: { required: true }
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in and out. Link requirement IDs.
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when

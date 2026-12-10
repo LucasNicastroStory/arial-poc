@@ -1,0 +1,45 @@
+{
+ "file": {
+  "filename": "SuperstitionBrewing_Security_Agreement.pdf",
+  "bytes": 190542,
+  "sha256": "ec54f5e71baff77a903c36cec10d53a5204f2cbb7b7bb87a44194e1aaa82528d"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "SECURITY_AGREEMENT",
+  "confidence": 0.94,
+  "rationale": "Title block and clause structure match a security agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Debtor",
+    "type": "text",
+    "value": "Superstition Brewing Company",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "Debtor: Superstition Brewing Company"
+   },
+   {
+    "key": "collateral_description",
+    "label": "Collateral",
+    "type": "text",
+    "value": "all brewhouse, canning and cold-storage equipment and inventory.",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "Debtor grants Secured Party a security interest in all brewhouse, canning and cold-storage equipment and inventory."
+   },
+   {
+    "key": "ucc_filing",
+    "label": "UCC filing",
+    "type": "text",
+    "value": "AZ 2025-0066142",
+    "confidence": 0.92,
+    "page": 2,
+    "source_text": "UCC financing statement filed as AZ 2025-0066142"
+   }
+  ]
+ }
+}

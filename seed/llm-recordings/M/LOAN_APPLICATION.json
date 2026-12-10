@@ -1,0 +1,153 @@
+{
+ "file": {
+  "filename": "SuperstitionBrewing_Loan_Application.pdf",
+  "bytes": 174704,
+  "sha256": "da4a4abd4b2c28824aea4a9863897ba52094c11125f72f6a91873dec2646467d"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "LOAN_APPLICATION",
+  "confidence": 0.96,
+  "rationale": "Title block and clause structure match a loan application."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Borrower legal name",
+    "type": "text",
+    "value": "Superstition Brewing Company",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Legal name of applicant: Superstition Brewing Company"
+   },
+   {
+    "key": "trade_name",
+    "label": "Trade name",
+    "type": "text",
+    "value": "Superstition Brewing",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "Trade name (DBA): Superstition Brewing"
+   },
+   {
+    "key": "tax_id",
+    "label": "Tax ID",
+    "type": "text",
+    "value": "00-3316624",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "Federal tax ID: 00-3316624"
+   },
+   {
+    "key": "entity_type",
+    "label": "Entity type",
+    "type": "text",
+    "value": "Corporation (Arizona)",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Entity type: Corporation (Arizona)"
+   },
+   {
+    "key": "industry_code",
+    "label": "Industry (NAICS)",
+    "type": "text",
+    "value": "312120",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "NAICS code: 312120"
+   },
+   {
+    "key": "business_address",
+    "label": "Business address",
+    "type": "text",
+    "value": "1 Apache Trail Ave, Apache Junction, AZ 85120",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "Business address: 1 Apache Trail Ave, Apache Junction, AZ 85120"
+   },
+   {
+    "key": "primary_name",
+    "label": "Primary contact",
+    "type": "text",
+    "value": "Lauren Fisk",
+    "confidence": 0.98,
+    "page": 2,
+    "source_text": "Primary contact: Lauren Fisk"
+   },
+   {
+    "key": "primary_title",
+    "label": "Primary contact title",
+    "type": "text",
+    "value": "CEO",
+    "confidence": 0.96,
+    "page": 2,
+    "source_text": "Title: CEO"
+   },
+   {
+    "key": "primary_email",
+    "label": "Primary contact email",
+    "type": "text",
+    "value": "lauren.fisk@superstitionbrewing.example",
+    "confidence": 0.93,
+    "page": 2,
+    "source_text": "Email: lauren.fisk@superstitionbrewing.example"
+   },
+   {
+    "key": "primary_phone",
+    "label": "Primary contact phone",
+    "type": "text",
+    "value": "(480) 555-0210",
+    "confidence": 0.91,
+    "page": 2,
+    "source_text": "Phone: (480) 555-0210"
+   },
+   {
+    "key": "secondary_name",
+    "label": "Secondary contact",
+    "type": "text",
+    "value": "Paul Ibarra",
+    "confidence": 1,
+    "page": 2,
+    "source_text": "Secondary contact: Paul Ibarra"
+   },
+   {
+    "key": "secondary_title",
+    "label": "Secondary contact title",
+    "type": "text",
+    "value": "Controller",
+    "confidence": 0.95,
+    "page": 2,
+    "source_text": "Secondary title: Controller"
+   },
+   {
+    "key": "secondary_email",
+    "label": "Secondary contact email",
+    "type": "text",
+    "value": "paul.ibarra@superstitionbrewing.example",
+    "confidence": 0.92,
+    "page": 2,
+    "source_text": "Secondary email: paul.ibarra@superstitionbrewing.example"
+   },
+   {
+    "key": "secondary_phone",
+    "label": "Secondary contact phone",
+    "type": "text",
+    "value": "(480) 555-0211",
+    "confidence": 0.98,
+    "page": 2,
+    "source_text": "Secondary phone: (480) 555-0211"
+   },
+   {
+    "key": "rm_name",
+    "label": "Relationship manager",
+    "type": "text",
+    "value": "Dana Whitfield",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Relationship manager: Dana Whitfield"
+   }
+  ]
+ }
+}

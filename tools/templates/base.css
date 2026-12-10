@@ -1,0 +1,125 @@
+/* Synthetic loan documents. Letter size, single column so every field reads as one line of text. */
+@page {
+  size: Letter;
+  margin: 0.85in 0.95in 0.9in 0.95in;
+  @top-left {
+    font: 7.5pt "DejaVu Sans", sans-serif;
+    color: #555;
+    letter-spacing: 0.06em;
+  }
+  @top-right {
+    font: 7.5pt "DejaVu Sans", sans-serif;
+    color: #555;
+  }
+  @bottom-left {
+    content: "SYNTHETIC DATA. FOR DEMONSTRATION ONLY.";
+    font: bold 7.5pt "DejaVu Sans", sans-serif;
+    color: #8a1c1c;
+    letter-spacing: 0.04em;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font: 7.5pt "DejaVu Sans", sans-serif;
+    color: #555;
+  }
+}
+
+html {
+  font-family: "DejaVu Serif", serif;
+  font-size: 10pt;
+  line-height: 1.45;
+  color: #111;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+}
+body {
+  margin: 0;
+}
+.page + .page {
+  break-before: page;
+}
+h1 {
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 15pt;
+  letter-spacing: 0.04em;
+  margin: 0 0 4pt;
+}
+h2 {
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 9.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 14pt 0 4pt;
+}
+p {
+  margin: 0 0 7pt;
+  text-align: left;
+}
+.meta {
+  color: #333;
+  margin-bottom: 14pt;
+}
+.rule {
+  border-top: 1.2pt solid #111;
+  margin: 6pt 0 12pt;
+}
+.clause .num {
+  font-weight: bold;
+}
+.line {
+  margin: 0 0 4pt;
+}
+.form-row {
+  border: 0.6pt solid #888;
+  border-top: none;
+  padding: 4pt 6pt;
+  margin: 0;
+}
+.form-row:first-of-type,
+.form-head + .form-row {
+  border-top: 0.6pt solid #888;
+}
+.form-head {
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 8pt;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  background: #e9e9e9;
+  border: 0.6pt solid #888;
+  padding: 3pt 6pt;
+  margin: 12pt 0 0;
+}
+.box {
+  border: 0.6pt solid #888;
+  padding: 6pt 8pt;
+  margin: 8pt 0;
+  font-size: 8.5pt;
+}
+.amount-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0;
+}
+.amount-table td {
+  border-bottom: 0.6pt solid #aaa;
+  padding: 5pt 4pt;
+}
+.signature {
+  margin-top: 30pt;
+}
+.signature .sigline {
+  border-top: 0.8pt solid #111;
+  width: 3.2in;
+  margin-bottom: 3pt;
+}
+.fine-print {
+  font-size: 6.5pt;
+  line-height: 1.3;
+  color: #333;
+  margin-top: 18pt;
+  border-top: 0.5pt solid #999;
+  padding-top: 4pt;
+}
+.muted {
+  color: #444;
+}

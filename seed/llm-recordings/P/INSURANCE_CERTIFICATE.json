@@ -1,0 +1,108 @@
+{
+ "file": {
+  "filename": "SaltRiverPrint_Certificate_of_Insurance.pdf",
+  "bytes": 238056,
+  "sha256": "1d4e0787bd56a14a378051a40b3848915a01f877aa8467eeca5eeafc88ea1d65"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "INSURANCE_CERTIFICATE",
+  "confidence": 0.99,
+  "rationale": "Title block and clause structure match a certificate of insurance."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "insured_name",
+    "label": "Insured",
+    "type": "text",
+    "value": "Salt River Print Works Inc.",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "INSURED: Salt River Print Works Inc."
+   },
+   {
+    "key": "carrier",
+    "label": "Carrier",
+    "type": "text",
+    "value": "Grand Mesa Insurance Co.",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "INSURER A: Grand Mesa Insurance Co."
+   },
+   {
+    "key": "policy_number",
+    "label": "Policy number",
+    "type": "text",
+    "value": "PRT-21004",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "POLICY NUMBER: PRT-21004"
+   },
+   {
+    "key": "coverage_type",
+    "label": "Coverage",
+    "type": "text",
+    "value": "Property and general liability",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "TYPE OF INSURANCE: Property and general liability"
+   },
+   {
+    "key": "effective_date",
+    "label": "Policy effective",
+    "type": "date",
+    "value": "2026-09-01",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "POLICY EFF: September 1, 2026"
+   },
+   {
+    "key": "expiry_date",
+    "label": "Policy expiry",
+    "type": "date",
+    "value": "2027-09-01",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "POLICY EXP: September 1, 2027"
+   },
+   {
+    "key": "loss_payee",
+    "label": "Lender is loss payee",
+    "type": "bool",
+    "value": "Yes",
+    "confidence": 1,
+    "page": 1,
+    "source_text": "Lender named as lender loss payee: Yes"
+   },
+   {
+    "key": "agent_name",
+    "label": "Agent",
+    "type": "text",
+    "value": "Nora Feld, Grand Mesa Insurance Co.",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "PRODUCER: Nora Feld, Grand Mesa Insurance Co."
+   },
+   {
+    "key": "agent_email",
+    "label": "Agent email",
+    "type": "text",
+    "value": "nfeld@grandmesa.example",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "E-MAIL: nfeld@grandmesa.example"
+   },
+   {
+    "key": "agent_phone",
+    "label": "Agent phone",
+    "type": "text",
+    "value": "(480) 555-0175",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "PHONE: (480) 555-0175"
+   }
+  ]
+ }
+}

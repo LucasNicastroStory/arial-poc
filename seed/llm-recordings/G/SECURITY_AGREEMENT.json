@@ -1,0 +1,45 @@
+{
+ "file": {
+  "filename": "GilaRiverSupply_Security_Agreement.pdf",
+  "bytes": 190542,
+  "sha256": "7bbbd455a79295722d51b62c82a8f05dca4ec251ef27275a1a68087823f11a25"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "SECURITY_AGREEMENT",
+  "confidence": 0.94,
+  "rationale": "Title block and clause structure match a security agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Debtor",
+    "type": "text",
+    "value": "Gila River Builders Supply Co.",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "Debtor: Gila River Builders Supply Co."
+   },
+   {
+    "key": "collateral_description",
+    "label": "Collateral",
+    "type": "text",
+    "value": "all inventory, accounts receivable, forklifts and yard equipment.",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Debtor grants Secured Party a security interest in all inventory, accounts receivable, forklifts and yard equipment."
+   },
+   {
+    "key": "ucc_filing",
+    "label": "UCC filing",
+    "type": "text",
+    "value": "AZ 2023-0110457",
+    "confidence": 0.95,
+    "page": 2,
+    "source_text": "UCC financing statement filed as AZ 2023-0110457"
+   }
+  ]
+ }
+}

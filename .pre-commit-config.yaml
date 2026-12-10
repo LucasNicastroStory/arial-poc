@@ -1,0 +1,62 @@
+# Install once with: uv tool install pre-commit && pre-commit install
+# Runs the checks in 05 section 8 on every commit. CI runs the same checks again.
+default_install_hook_types: [pre-commit]
+exclude: ^(seed/|docs/spec-inputs/|\.specify/|\.claude/|specs/.*/contracts/.*\.json$)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: check-yaml
+      - id: check-json
+        exclude: ^frontend/tsconfig\.json$
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=500]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: [--fix, --config=backend/pyproject.toml]
+      - id: ruff-format
+        args: [--config=backend/pyproject.toml]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: block-env-files
+        name: Block .env files (secrets stay out of git)
+        language: fail
+        entry: ".env files must never be committed. Keep settings in .env, which git ignores; document new settings in .env.example."
+        files: (^|/)\.env(\..*)?$
+        exclude: (^|/)\.env\.example$
+
+      - id: mypy
+        name: mypy (backend and tools)
+        language: system
+        entry: bash -c 'cd backend && uv run --frozen mypy src tests ../tools'
+        files: ^(backend|tools)/.*\.py$
+        pass_filenames: false
+
+      - id: prettier
+        name: prettier (frontend)
+        language: system
+        entry: bash -c 'cd frontend && pnpm exec prettier --check .'
+        files: ^frontend/
+        pass_filenames: false
+
+      - id: eslint
+        name: eslint (frontend)
+        language: system
+        entry: bash -c 'cd frontend && pnpm exec eslint --max-warnings=0 .'
+        files: ^frontend/.*\.(ts|tsx|js)$
+        pass_filenames: false

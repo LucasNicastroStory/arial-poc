@@ -1,0 +1,108 @@
+{
+ "file": {
+  "filename": "IronwoodVet_Certificate_of_Insurance.pdf",
+  "bytes": 238056,
+  "sha256": "c2be6ce5fa7622727f05008ab75d6135e6e489a9fdc17a6afd204436102cc395"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "INSURANCE_CERTIFICATE",
+  "confidence": 0.99,
+  "rationale": "Title block and clause structure match a certificate of insurance."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "insured_name",
+    "label": "Insured",
+    "type": "text",
+    "value": "Ironwood Veterinary Partners LLC",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "INSURED: Ironwood Veterinary Partners LLC"
+   },
+   {
+    "key": "carrier",
+    "label": "Carrier",
+    "type": "text",
+    "value": "Grand Mesa Insurance Co.",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "INSURER A: Grand Mesa Insurance Co."
+   },
+   {
+    "key": "policy_number",
+    "label": "Policy number",
+    "type": "text",
+    "value": "VET-7781",
+    "confidence": 0.91,
+    "page": 1,
+    "source_text": "POLICY NUMBER: VET-7781"
+   },
+   {
+    "key": "coverage_type",
+    "label": "Coverage",
+    "type": "text",
+    "value": "Property and professional liability",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "TYPE OF INSURANCE: Property and professional liability"
+   },
+   {
+    "key": "effective_date",
+    "label": "Policy effective",
+    "type": "date",
+    "value": "2025-10-01",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "POLICY EFF: October 1, 2025"
+   },
+   {
+    "key": "expiry_date",
+    "label": "Policy expiry",
+    "type": "date",
+    "value": "2026-10-01",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "POLICY EXP: October 1, 2026"
+   },
+   {
+    "key": "loss_payee",
+    "label": "Lender is loss payee",
+    "type": "bool",
+    "value": "Yes",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "Lender named as lender loss payee: Yes"
+   },
+   {
+    "key": "agent_name",
+    "label": "Agent",
+    "type": "text",
+    "value": "Nora Feld, Grand Mesa Insurance Co.",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "PRODUCER: Nora Feld, Grand Mesa Insurance Co."
+   },
+   {
+    "key": "agent_email",
+    "label": "Agent email",
+    "type": "text",
+    "value": "nfeld@grandmesa.example",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "E-MAIL: nfeld@grandmesa.example"
+   },
+   {
+    "key": "agent_phone",
+    "label": "Agent phone",
+    "type": "text",
+    "value": "(480) 555-0175",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "PHONE: (480) 555-0175"
+   }
+  ]
+ }
+}

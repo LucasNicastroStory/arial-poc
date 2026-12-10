@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ doc.title }}: {{ loan.borrower }}</title>
+  <meta name="author" content="ARIAL synthetic document generator">
+  <meta name="description" content="Synthetic demonstration document. Not a real loan.">
+  <meta name="generator" content="ARIAL tools/generate_documents.py">
+  <meta name="dcterms.created" content="{{ doc.created }}">
+  <meta name="dcterms.modified" content="{{ doc.created }}">
+  <style>{% include "base.css" %}</style>
+  <style>
+    @page {
+      @top-left { content: {{ (doc.title | upper) | css_string }}; }
+      @top-right { content: {{ (loan.borrower ~ " · Loan No. " ~ loan.loanNumber) | css_string }}; }
+    }
+  </style>
+</head>
+<body>
+{% block pages %}{% endblock %}
+</body>
+</html>

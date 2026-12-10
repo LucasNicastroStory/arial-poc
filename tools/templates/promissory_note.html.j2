@@ -1,0 +1,60 @@
+{% extends "base.html.j2" %}
+{% block pages %}
+<section class="page">
+  <h1>{{ f("loan_number", 1) }}</h1>
+  <p class="meta">{{ f("note_date", 1) }}</p>
+  <div class="rule"></div>
+  <h2>1. Promise to pay</h2>
+  <p>{{ f("borrower_name", 1) }} {{ f("lender_name", 1) }}, {{ f("principal", 1) }} on the unpaid
+  principal balance from the date of this Note until paid in full, in lawful money of the United States.</p>
+  <h2>2. Interest</h2>
+  <p>{{ f("rate_type", 1) }} {{ f("annual_rate", 1) }}, {{ f("day_count", 1) }}. Interest accrues on the
+  outstanding principal balance only and is payable with each installment.</p>
+  <h2>3. Purpose</h2>
+  <p>Borrower represents that the proceeds of this Note will be used solely for business purposes and
+  not for personal, family or household purposes.</p>
+  <h2>4. Place of payment</h2>
+  <p>Payments are to be made to Lender at {{ lender.address_line }}, or at such other place as Lender
+  may designate in writing, in immediately available funds.</p>
+</section>
+<section class="page">
+  <h2>5. Payment schedule</h2>
+  <p>{{ f("payment_frequency", 2) }}, {{ f("stated_installment", 2) }}, {{ f("first_payment_date", 2) }}
+  {{ f("payment_day", 2) }}, {{ f("installments", 2) }}. {{ f("amort_months", 2) }}</p>
+  <h2>6. Maturity</h2>
+  <p>{{ f("maturity_date", 2) }} {{ f("balloon", 2) }}</p>
+  <h2>7. Application of payments</h2>
+  <p>Each payment is applied first to accrued and unpaid interest and then to principal. Payments
+  received before their due date are applied on the due date.</p>
+  <h2>8. Late charge</h2>
+  {% if forced("grace_days") %}
+  <p>{{ f("late_charge_pct", 2) }}, subject to the timing in the clause printed at the foot of this
+  page. A late charge is assessed once per late installment.</p>
+  {% else %}
+  <p>{{ f("late_charge_pct", 2) }} {{ f("grace_days", 2) }}. A late charge is assessed once per late
+  installment and does not apply to the final payment at maturity.</p>
+  {% endif %}
+  <h2>9. Waivers</h2>
+  <p>Borrower waives presentment, demand, protest and notice of dishonor, to the extent permitted by
+  law. No delay by Lender in exercising a right under this Note waives that right.</p>
+  {% if forced("grace_days") %}
+  <p class="fine-print">Late charge timing. A late charge is payable {{ f("grace_days", 2, fine=True) }}.
+  The late charge does not apply to the final payment at maturity.</p>
+  {% endif %}
+</section>
+<section class="page">
+  <h2>10. Default rate</h2>
+  <p>{{ f("default_rate_increment", 3) }} above the rate otherwise in effect, until the Event of
+  Default is cured or waived in writing by Lender.</p>
+  <h2>11. Prepayment</h2>
+  <p>{{ f("prepayment_terms", 3) }} Partial prepayments are applied to principal and do not change
+  the amount or due dates of later installments unless Lender agrees in writing.</p>
+  <h2>12. Loan documents</h2>
+  <p>This Note is issued under, and is subject to, the Loan Agreement of even date between Borrower
+  and Lender. Capitalized terms not defined here have the meanings given in the Loan Agreement.</p>
+  <div class="signature">
+    <div class="sigline"></div>
+    <p>{{ f("signatories", 3) }}</p>
+  </div>
+</section>
+{% endblock %}

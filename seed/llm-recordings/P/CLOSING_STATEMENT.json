@@ -1,0 +1,54 @@
+{
+ "file": {
+  "filename": "SaltRiverPrint_Closing_Statement.pdf",
+  "bytes": 182623,
+  "sha256": "0bb31a9821c30a84b200ec91426c0fd52bb41bd4ea6a04140f2f278db0905b05"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "CLOSING_STATEMENT",
+  "confidence": 0.93,
+  "rationale": "Title block and clause structure match a closing statement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Borrower",
+    "type": "text",
+    "value": "Salt River Print Works Inc.",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "Borrower: Salt River Print Works Inc."
+   },
+   {
+    "key": "funding_date",
+    "label": "Funding date",
+    "type": "date",
+    "value": "2023-06-22",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Funding date: June 22, 2023"
+   },
+   {
+    "key": "amount_disbursed",
+    "label": "Amount disbursed",
+    "type": "money",
+    "value": "716400.00",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "Amount disbursed to Borrower: $716,400.00"
+   },
+   {
+    "key": "closing_fees",
+    "label": "Closing fees",
+    "type": "money",
+    "value": "3600.00",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "Closing fees paid at funding: $3,600.00"
+   }
+  ]
+ }
+}

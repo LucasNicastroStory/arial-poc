@@ -1,0 +1,29 @@
+{% extends "base.html.j2" %}
+{% block pages %}
+<section class="page">
+  <h1>GUARANTY</h1>
+  <p class="meta">Loan No. {{ loan.loanNumber }}</p>
+  <div class="rule"></div>
+  <p>{{ f("guarantor_name", 1) }} {{ f("borrower_name", 1) }} (“Borrower”) to {{ lender.name }}
+  (“Lender”) under the Note and the Loan Agreement, as and when due.</p>
+  <p class="line">{{ f("guarantor_type", 1) }}</p>
+  <p class="line">{{ f("guaranty_limit", 1) }}</p>
+  <p class="clause"><span class="num">1.</span> Nature of guaranty. This is a guaranty of payment and
+  not of collection. Lender need not first pursue Borrower or any collateral.</p>
+  <p class="clause"><span class="num">2.</span> Waivers. Guarantor waives notice of acceptance,
+  presentment, demand and protest, to the extent permitted by law.</p>
+</section>
+<section class="page">
+  <p class="clause"><span class="num">3.</span> Continuing guaranty. This Guaranty continues until all
+  guaranteed obligations are paid in full.</p>
+  <p class="clause"><span class="num">4.</span> Notices to Guarantor.</p>
+  <p class="line">{{ f("guarantor_address", 2) }}</p>
+  <p class="line">{{ f("guarantor_email", 2) }}</p>
+  <p class="line">{{ f("guarantor_phone", 2) }}</p>
+  <p class="line">{{ f("guaranty_date", 2) }}.</p>
+  <div class="signature">
+    <div class="sigline"></div>
+    <p>Guarantor</p>
+  </div>
+</section>
+{% endblock %}

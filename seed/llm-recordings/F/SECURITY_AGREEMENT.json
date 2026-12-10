@@ -1,0 +1,45 @@
+{
+ "file": {
+  "filename": "MesaVerdeCoffee_Security_Agreement.pdf",
+  "bytes": 190542,
+  "sha256": "9270e5ecdc36e77a8aec36d9b8c87df9c0b1c2ecc22dce2e450a7261b8b98e7d"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "SECURITY_AGREEMENT",
+  "confidence": 0.94,
+  "rationale": "Title block and clause structure match a security agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Debtor",
+    "type": "text",
+    "value": "Mesa Verde Coffee Roasters Inc.",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "Debtor: Mesa Verde Coffee Roasters Inc."
+   },
+   {
+    "key": "collateral_description",
+    "label": "Collateral",
+    "type": "text",
+    "value": "all roasting and packaging equipment and green coffee inventory.",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Debtor grants Secured Party a security interest in all roasting and packaging equipment and green coffee inventory."
+   },
+   {
+    "key": "ucc_filing",
+    "label": "UCC filing",
+    "type": "text",
+    "value": "AZ 2025-0021876",
+    "confidence": 0.93,
+    "page": 2,
+    "source_text": "UCC financing statement filed as AZ 2025-0021876"
+   }
+  ]
+ }
+}

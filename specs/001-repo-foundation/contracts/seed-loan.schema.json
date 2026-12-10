@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seed loan definition",
+  "type": "object",
+  "required": ["key", "loanNumber", "borrower", "seeded", "queue", "documents", "heldBackDocuments", "forcedConfidence"],
+  "properties": {
+    "key": { "type": "string", "pattern": "^[A-P]$" },
+    "loanNumber": { "type": "string", "pattern": "^4100-\\d{4}$" },
+    "borrower": { "type": "string", "minLength": 1 },
+    "seeded": { "type": "boolean" },
+    "queue": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "required": ["received", "from", "note"], "properties": { "received": { "type": "string", "format": "date" }, "from": { "type": "string" }, "note": { "type": "string" } } }
+      ]
+    },
+    "documents": {
+      "type": "object",
+      "propertyNames": { "enum": ["PROMISSORY_NOTE", "LOAN_AGREEMENT", "LOAN_APPLICATION", "GUARANTY", "SECURITY_AGREEMENT", "INSURANCE_CERTIFICATE", "CLOSING_STATEMENT"] },
+      "required": ["PROMISSORY_NOTE", "LOAN_AGREEMENT", "LOAN_APPLICATION"],
+      "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } }
+    },
+    "heldBackDocuments": { "type": "array", "items": { "type": "string" } },
+    "forcedConfidence": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 } },
+    "note": { "type": "string" }
+  }
+}

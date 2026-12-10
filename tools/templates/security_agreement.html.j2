@@ -1,0 +1,29 @@
+{% extends "base.html.j2" %}
+{% block pages %}
+<section class="page">
+  <h1>SECURITY AGREEMENT</h1>
+  <p class="meta">Loan No. {{ loan.loanNumber }}</p>
+  <div class="rule"></div>
+  <p class="line">{{ f("borrower_name", 1) }}</p>
+  <p class="line">Secured Party: {{ lender.name }}</p>
+  <p class="clause"><span class="num">1.</span> Grant. {{ f("collateral_description", 1) }}</p>
+  <p class="clause"><span class="num">2.</span> Obligations secured. The security interest secures
+  all present and future obligations of Debtor to Secured Party under the Note and the Loan Agreement.</p>
+  <p class="clause"><span class="num">3.</span> Location of collateral. Debtor shall keep the collateral
+  at its business premises and shall not move it outside the state without Secured Party’s consent.</p>
+  <p class="clause"><span class="num">4.</span> Care of collateral. Debtor shall keep the collateral in
+  good repair and shall not sell, lease or encumber it outside the ordinary course of business.</p>
+</section>
+<section class="page">
+  <p class="clause"><span class="num">5.</span> Inspection. Secured Party may inspect the collateral
+  and Debtor’s records about it at reasonable times.</p>
+  <p class="clause"><span class="num">6.</span> Remedies. On default, Secured Party has the rights of a
+  secured party under the Uniform Commercial Code, in addition to its rights under the Loan documents.</p>
+  <p class="clause"><span class="num">7.</span> Perfection. {{ f("ucc_filing", 2) }}, and Debtor
+  authorizes any amendment Secured Party reasonably requires.</p>
+  <div class="signature">
+    <div class="sigline"></div>
+    <p>Debtor: {{ loan.borrower }}</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "u-ops-01",
+    "name": "Marcus Oyelaran",
+    "role": "ops_analyst",
+    "email": "marcus.oyelaran@demobank.example"
+  },
+  {
+    "id": "u-rm-01",
+    "name": "Dana Whitfield",
+    "role": "rm",
+    "email": "dana.whitfield@demobank.example",
+    "phone": "(602) 555-0100"
+  },
+  {
+    "id": "u-col-01",
+    "name": "Tomas Herrera",
+    "role": "collections",
+    "email": "tomas.herrera@demobank.example",
+    "phone": "(602) 555-0101"
+  },
+  {
+    "id": "u-co-01",
+    "name": "Priya Raman",
+    "role": "credit_officer",
+    "email": "priya.raman@demobank.example"
+  },
+  {
+    "id": "u-aud-01",
+    "name": "Samuel Achterberg",
+    "role": "auditor",
+    "email": "samuel.achterberg@demobank.example"
+  }
+]

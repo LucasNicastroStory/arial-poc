@@ -1,0 +1,62 @@
+# CodeQL static analysis for Python and TypeScript (05 section 7).
+# The repository is private without GitHub Code Security, so results cannot be uploaded to the
+# Security tab. Instead the job reads the SARIF file itself and fails on any finding, and keeps the
+# file as an artifact. If code scanning is enabled later, set the repository variable
+# CODEQL_UPLOAD to "always" to also publish results to the Security tab.
+name: codeql
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-and-quality
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:${{ matrix.language }}
+          upload: ${{ vars.CODEQL_UPLOAD || 'never' }}
+          output: sarif
+      - name: Fail on findings
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+          findings = []
+          for path in glob.glob("sarif/*.sarif"):
+              for run in json.load(open(path))["runs"]:
+                  for r in run.get("results", []):
+                      loc = r["locations"][0]["physicalLocation"]
+                      findings.append(f'{loc["artifactLocation"]["uri"]}:{loc.get("region", {}).get("startLine", "?")} '
+                                      f'{r["ruleId"]}: {r["message"]["text"]}')
+          for f in findings:
+              print(f"::error::{f}")
+          print(f"CodeQL findings: {len(findings)}")
+          sys.exit(1 if findings else 0)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: codeql-${{ matrix.language }}
+          path: sarif/
+          retention-days: 14

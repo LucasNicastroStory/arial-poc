@@ -1,0 +1,65 @@
+openapi: 3.1.0
+info:
+  title: ARIAL API (F0 endpoints)
+  version: 0.1.0
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      summary: Component health and as-of date
+      description: Always returns 200 while the service is running. A down dependency is reported, not raised.
+      responses:
+        "200":
+          description: Health report
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+  /system/as-of:
+    get:
+      summary: The configured as-of date (FR-005)
+      responses:
+        "200":
+          description: As-of date
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [as_of]
+                properties:
+                  as_of: { type: string, format: date, examples: ["2026-12-15"] }
+  /users:
+    get:
+      summary: The seed users, for the shell page (US1 independent test). F1 adds roles and the switcher.
+      responses:
+        "200":
+          description: Users ordered by id
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/User" }
+components:
+  schemas:
+    User:
+      type: object
+      required: [id, name, role, email]
+      properties:
+        id: { type: string, examples: ["u-ops-01"] }
+        name: { type: string }
+        role: { type: string, enum: [ops_analyst, rm, collections, credit_officer, auditor] }
+        email: { type: string }
+        phone: { type: [string, "null"] }
+    Health:
+      type: object
+      required: [status, components, version, as_of]
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        components:
+          type: object
+          required: [database, mail]
+          properties:
+            database: { type: string, enum: [up, down] }
+            mail: { type: string, enum: [up, down] }
+        version: { type: string }
+        as_of: { type: string, format: date }

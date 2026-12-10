@@ -1,0 +1,26 @@
+{% extends "base.html.j2" %}
+{% block pages %}
+<section class="page">
+  <h1>CERTIFICATE OF INSURANCE</h1>
+  <div class="box">This certificate is issued as a matter of information only and confers no rights
+  upon the certificate holder. It does not amend, extend or alter the coverage afforded by the
+  policies below.</div>
+  <div class="form-head">PRODUCER</div>
+  <p class="form-row">{{ f("agent_name", 1) }}</p>
+  <p class="form-row">{{ f("agent_phone", 1) }}</p>
+  <p class="form-row">{{ f("agent_email", 1) }}</p>
+  <div class="form-head">INSURED</div>
+  <p class="form-row">{{ f("insured_name", 1) }}</p>
+  <div class="form-head">COVERAGES</div>
+  <p class="form-row">{{ f("carrier", 1) }}</p>
+  <p class="form-row">{{ f("coverage_type", 1) }}</p>
+  <p class="form-row">{{ f("policy_number", 1) }}</p>
+  <p class="form-row">{{ f("effective_date", 1) }}</p>
+  <p class="form-row">{{ f("expiry_date", 1) }}</p>
+  <div class="form-head">CERTIFICATE HOLDER</div>
+  <p class="form-row">{{ lender.name }}, {{ lender.address_line }}</p>
+  <p class="form-row">{{ f("loss_payee", 1) }}</p>
+  <div class="box">Should any of the policies above be cancelled before the expiration date, notice
+  will be delivered in accordance with the policy provisions.</div>
+</section>
+{% endblock %}

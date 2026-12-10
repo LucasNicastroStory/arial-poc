@@ -1,0 +1,45 @@
+{
+ "file": {
+  "filename": "RedRockDental_Security_Agreement.pdf",
+  "bytes": 190542,
+  "sha256": "983405cf2dc6e19aff31f6a64ae49945f7141303e76ef36abd4ff9e2588eedfd"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "SECURITY_AGREEMENT",
+  "confidence": 0.94,
+  "rationale": "Title block and clause structure match a security agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Debtor",
+    "type": "text",
+    "value": "Red Rock Dental Group PC",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Debtor: Red Rock Dental Group PC"
+   },
+   {
+    "key": "collateral_description",
+    "label": "Collateral",
+    "type": "text",
+    "value": "all dental chairs, imaging and practice equipment, and receivables.",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "Debtor grants Secured Party a security interest in all dental chairs, imaging and practice equipment, and receivables."
+   },
+   {
+    "key": "ucc_filing",
+    "label": "UCC filing",
+    "type": "text",
+    "value": "AZ 2022-0003390",
+    "confidence": 1,
+    "page": 2,
+    "source_text": "UCC financing statement filed as AZ 2022-0003390"
+   }
+  ]
+ }
+}
