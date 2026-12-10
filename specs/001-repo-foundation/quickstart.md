@@ -79,3 +79,34 @@ blocks the merge) needs the branch protection settings in CONTRIBUTING.md applie
 1. Check that README, CONTRIBUTING, CHANGELOG, NOTICE, `.env.example`, `docs/demo-runbook.md` and
    `docs/adr/0001` to `0010` exist.
 2. Have someone new follow the README quickstart without help.
+
+### Section 4 results (T040, 2026-12-10)
+
+Fresh clone of `001-repo-foundation` into an empty folder, following only the README: `make demo`
+built both images and started all four services in 57 s (base images cached), printed both
+addresses, and the Playwright smoke test passed against it. `make reset` and
+`make container-users` passed. The build went through a TLS-inspecting proxy using a certificate
+dropped into `docker/certs/`, which confirms the documented corporate-network route. One gap fixed:
+`docker-compose.override.yml` (a local override file) is now git-ignored.
+
+## 5. Requirement coverage (T041)
+
+| Requirement | Covered by |
+|---|---|
+| FR-001 Folder layout | Fresh-clone check (section 4); `docs/architecture.md` lists differences from 05 section 2 |
+| FR-002 One-command start | Section 1 results; fresh-clone check; `e2e.yml` (Compose up, then Playwright) |
+| FR-003 Reset, test, e2e, lint, format, docs commands | `Makefile`; section 1 (reset) and section 3 (test, lint, e2e) results; `make docs` wrote `docs/openapi.json` |
+| FR-004 Health status and shell page | `tests/integration/test_health.py`; `frontend/src/app/App.test.tsx`; `frontend/e2e/shell.spec.ts` |
+| FR-005 As-of date from configuration | `tests/unit/test_config.py`; `test_health.py::test_as_of_matches_contract` |
+| FR-006 Seed users, seed copy | `tests/integration/test_seed.py`; `test_health.py::test_users_lists_the_five_seed_users`; `seed-sync` CI job |
+| FR-007 One PDF per document, footer on every page | `tests/integration/test_generator.py` (94 files, footer per page) |
+| FR-008 Source text on recorded page, self-check | Generator self-check; `test_generator.py::test_self_check_fails_when_a_source_text_is_missing` |
+| FR-009 PDFs committed | `test_generator.py::test_committed_pdfs_cover_every_recording` and `..._have_the_generated_text` |
+| FR-010 CI on every pull request | `.github/workflows/ci.yml`; all jobs green on PR #1 |
+| FR-011 No live model in tests | `tests/conftest.py::model_host_guard` (autouse) |
+| FR-012 Pre-commit with secret scanning | Section 3 results (blocks `.env` and a planted token) |
+| FR-013 Local mail only in demo and dev | `test_config.py` (settings and mailer guards) |
+| FR-014 Configuration from the environment, fail fast | `test_config.py::test_invalid_values_fail_fast`; `.env.example` |
+| FR-015 Handover documents | Section 4 file check; fresh-clone check |
+| FR-016 Non-root containers, pinned images | `make container-users` (sections 1 and 4); digests in both Dockerfiles and `docker-compose.yml` |
+| FR-017 Synthetic tax IDs and emails | `tests/unit/test_check_synthetic.py`; `synthetic-data` CI job |

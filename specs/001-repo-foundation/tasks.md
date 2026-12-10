@@ -132,14 +132,14 @@ Web app layout: `backend/src/arial/`, `backend/tests/`, `frontend/src/`, `seed/`
 - [X] T037 [P] [US4] Write `CONTRIBUTING.md`: branching, Conventional Commits, PR rules and checklist, the branch protection settings to apply on GitHub, and local setup
 - [X] T038 [P] [US4] Write ADR-001 to ADR-009 from 05 section 9 in `docs/adr/` (MADR format), plus `docs/adr/0010-permissive-pdf-libraries.md` recording the PyMuPDF licence decision
 - [X] T039 [P] [US4] Write `docs/demo-runbook.md` (pre-demo checklist, start, reset, recovery if Docker or the model fails, Windows WSL2 steps) and `docs/architecture.md` (living version of 03, updated for F0)
-- [ ] T040 [US4] Clone the repository into a temporary folder and follow only the README quickstart to the running shell page; fix any gap found (SC-005)
+- [X] T040 [US4] Clone the repository into a temporary folder and follow only the README quickstart to the running shell page; fix any gap found (SC-005)
 
 ---
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T041 Confirm every F0 functional requirement (FR-001 to FR-017) is covered by a test or a recorded check, and list the mapping in `specs/001-repo-foundation/quickstart.md`
-- [ ] T042 Update `CHANGELOG.md` with the F0 entry
+- [X] T041 Confirm every F0 functional requirement (FR-001 to FR-017) is covered by a test or a recorded check, and list the mapping in `specs/001-repo-foundation/quickstart.md`
+- [X] T042 Update `CHANGELOG.md` with the F0 entry
 
 ---
 

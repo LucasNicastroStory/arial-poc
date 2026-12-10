@@ -31,3 +31,6 @@ Thumbs.db
 
 # TypeScript incremental build info
 *.tsbuildinfo
+
+# Local-only Compose overrides
+docker-compose.override.yml
