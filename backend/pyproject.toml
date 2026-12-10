@@ -2,7 +2,7 @@
 name = "arial"
 version = "0.1.0"
 description = "ARIAL loan servicing workspace (proof of concept)"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.13,<3.14"
 dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.32",
@@ -44,7 +44,7 @@ packages = ["src/arial"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py313"
 src = ["src", "tests", "../tools"]
 
 [tool.ruff.lint]
@@ -60,7 +60,7 @@ known-first-party = ["arial"]
 "tests/**" = ["S105", "S106", "S108"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.13"
 strict = true
 mypy_path = "src"
 packages = ["arial"]

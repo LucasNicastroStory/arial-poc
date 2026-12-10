@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- Runtime images: Python 3.13 (with `requires-python`, CI and lint targets moved together),
+  Node 26 LTS for the web build (Node 25 reached end of life in June 2026), nginx 1.31, and
+  Mailpit 1.34, which fixes a crash that a crafted message could cause in its SMTP server.
+- Dependabot labels image updates `e2e` so the images are built and the browser suite runs, moves
+  Python minor versions and Node majors by hand only, and waits for Node majors to reach LTS.
+
 ## [0.5.0] - 2026-12-10
 
 F4 Default management (`specs/005-default-management/`).

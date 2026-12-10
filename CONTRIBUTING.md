@@ -6,8 +6,8 @@ To run the demo you only need Docker. To change code you also need:
 
 | Tool | Install on a Mac | Used for |
 |---|---|---|
-| uv | `brew install uv` | Python 3.12, backend dependencies, tests |
-| Node 22 and pnpm 9 | `brew install node@22`, then `corepack enable` | Frontend |
+| uv | `brew install uv` | Python 3.13, backend dependencies, tests |
+| Node 26 (LTS) and pnpm 9 | `brew install node@26`, then `npm install -g pnpm@9.15.4` | Frontend |
 | pre-commit | `uv tool install pre-commit`, then `pre-commit install` in the repo | Checks before each commit |
 
 The PDF generator test needs Pango (`brew install pango`). Without it that test is skipped locally,
