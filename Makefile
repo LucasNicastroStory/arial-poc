@@ -69,11 +69,11 @@ e2e: tool-check ## Browser tests against the running demo (from F1)
 	cd frontend && pnpm e2e
 
 lint: tool-check ## ruff, mypy, import-linter, eslint, prettier, tsc
-	cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy src tests && uv run lint-imports
+	cd backend && uv run ruff check . ../tools && uv run ruff format --check . ../tools && uv run mypy src tests ../tools && uv run lint-imports
 	cd frontend && pnpm lint
 
 fmt: tool-check ## Format backend and frontend code
-	cd backend && uv run ruff format . && uv run ruff check --fix .
+	cd backend && uv run ruff format . ../tools && uv run ruff check --fix . ../tools
 	cd frontend && pnpm fmt
 
 generate: docker-check ## Regenerate the PDFs in seed/pdf/ and self-check every source text

@@ -1,0 +1,58 @@
+{% extends "base.html.j2" %}
+{% block pages %}
+<section class="page">
+  <h1>LOAN AGREEMENT</h1>
+  <p class="meta">Loan No. {{ loan.loanNumber }}</p>
+  <div class="rule"></div>
+  <p>{{ f("agreement_date", 1) }} {{ f("borrower_name", 1) }}, being {{ lender.name }}, a national
+  banking association.</p>
+  <p class="clause"><span class="num">1.</span> The Loan. {{ f("loan_amount", 1) }} (the “Loan”), on
+  the terms of the Promissory Note of even date (the “Note”).</p>
+  <p class="clause"><span class="num">2.</span> Guaranty. Payment of the Loan is supported as follows.</p>
+  <p class="line">{{ f("guarantors_named", 1) }}</p>
+  <p class="clause"><span class="num">3.</span> Conditions precedent. Lender’s obligation to fund is
+  subject to receipt of the executed Note, this Agreement, each security document, evidence of
+  insurance and any guaranty described above, each in form satisfactory to Lender.</p>
+  <p class="clause"><span class="num">4.</span> Use of proceeds. Borrower shall use the proceeds of the
+  Loan only for the business purposes stated in Borrower’s application.</p>
+</section>
+<section class="page">
+  <p class="clause"><span class="num">5.</span> {{ f("collateral_summary", 2) }} Borrower shall execute
+  any further documents Lender reasonably requests to perfect its security interest.</p>
+  <p class="clause"><span class="num">6.</span> {{ f("covenants", 2) }} The ratio is measured on
+  Borrower’s fiscal-year financial statements.</p>
+  <p class="clause"><span class="num">7.</span> {{ f("reporting_requirements", 2) }} Borrower shall
+  also deliver any other financial information Lender reasonably requests.</p>
+  <p class="clause"><span class="num">8.</span> Representations. Borrower is duly organized and in good
+  standing, has authority to enter into the Loan documents, and is not in default under any material
+  agreement.</p>
+</section>
+<section class="page">
+  <p class="clause"><span class="num">9.</span> {{ f("insurance_requirements", 3) }} Policies must
+  provide at least 30 days’ notice to Lender before cancellation.</p>
+  <p class="clause"><span class="num">10.</span> {{ f("events_of_default", 3) }}</p>
+  <p class="clause"><span class="num">11.</span> Cure period. {{ f("cure_days", 3) }} Other defaults
+  are subject to any cure period stated in the relevant Loan document.</p>
+  <p class="clause"><span class="num">12.</span> Remedies. Upon an Event of Default that is not cured,
+  Lender may declare all amounts owing under the Note immediately due and exercise its rights under
+  the Loan documents and applicable law.</p>
+</section>
+<section class="page">
+  <p class="clause"><span class="num">13.</span> Notices. Notices must be in writing and delivered as
+  follows.</p>
+  <p class="line">{{ f("notice_borrower", 4) }},</p>
+  <p class="line">{{ f("notice_borrower_email", 4) }}.</p>
+  <p class="line">{{ f("notice_lender", 4) }}.</p>
+  <p class="clause"><span class="num">14.</span> Governing law. {{ f("governing_law", 4) }}</p>
+  <p class="clause"><span class="num">15.</span> Entire agreement. This Agreement and the other Loan
+  documents are the entire agreement of the parties about the Loan.</p>
+  <div class="signature">
+    <div class="sigline"></div>
+    <p>Borrower: {{ loan.borrower }}</p>
+  </div>
+  <div class="signature">
+    <div class="sigline"></div>
+    <p>Lender: {{ lender.name }}</p>
+  </div>
+</section>
+{% endblock %}

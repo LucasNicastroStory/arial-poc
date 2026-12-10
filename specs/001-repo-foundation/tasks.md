@@ -85,14 +85,14 @@ Web app layout: `backend/src/arial/`, `backend/tests/`, `frontend/src/`, `seed/`
 
 ### Tests for User Story 2
 
-- [ ] T023 [P] [US2] Contract tests validating every file in `seed/loans/`, `seed/ledger/` and `seed/llm-recordings/` against `contracts/seed-loan.schema.json`, `contracts/ledger.schema.json` and `contracts/recorded-output.schema.json`, in `backend/tests/contract/test_seed_schemas.py`
-- [ ] T024 [P] [US2] Integration test that runs the generator into a temporary folder and asserts 94 files, footer on every page, every source text on its recorded page, and identical text across two runs, in `backend/tests/integration/test_generator.py` (FR-007, FR-008)
+- [X] T023 [P] [US2] Contract tests validating every file in `seed/loans/`, `seed/ledger/` and `seed/llm-recordings/` against `contracts/seed-loan.schema.json`, `contracts/ledger.schema.json` and `contracts/recorded-output.schema.json`, in `backend/tests/contract/test_seed_schemas.py`
+- [X] T024 [P] [US2] Integration test that runs the generator into a temporary folder and asserts 94 files, footer on every page, every source text on its recorded page, and identical text across two runs, in `backend/tests/integration/test_generator.py` (FR-007, FR-008)
 
 ### Implementation for User Story 2
 
-- [ ] T025 [US2] Create `tools/templates/base.html.j2`, `tools/templates/base.css` and one template per document type (`promissory_note`, `loan_agreement`, `loan_application`, `guaranty`, `security_agreement`, `insurance_certificate`, `closing_statement`) that place each field's `source_text` on its recorded page, add the footer, and support a small-print style for forced-confidence fields
-- [ ] T026 [US2] Implement `tools/generate_documents.py`: read `seed/loans/` and `seed/llm-recordings/`, render with WeasyPrint with metadata fixed to the note date, write `seed/pdf/<key>/<filename>`, then re-read every PDF with pdfplumber and fail on any missing source text (FR-007, FR-008)
-- [ ] T027 [US2] Add the `generate` target to `Makefile`, run it, and commit the 94 PDFs in `seed/pdf/` (FR-009)
+- [X] T025 [US2] Create `tools/templates/base.html.j2`, `tools/templates/base.css` and one template per document type (`promissory_note`, `loan_agreement`, `loan_application`, `guaranty`, `security_agreement`, `insurance_certificate`, `closing_statement`) that place each field's `source_text` on its recorded page, add the footer, and support a small-print style for forced-confidence fields
+- [X] T026 [US2] Implement `tools/generate_documents.py`: read `seed/loans/` and `seed/llm-recordings/`, render with WeasyPrint with metadata fixed to the note date, write `seed/pdf/<key>/<filename>`, then re-read every PDF with pdfplumber and fail on any missing source text (FR-007, FR-008)
+- [X] T027 [US2] Add the `generate` target to `Makefile`, run it, and commit the 94 PDFs in `seed/pdf/` (FR-009)
 
 **Checkpoint**: Every seed package exists as PDFs that match the recorded outputs.
 

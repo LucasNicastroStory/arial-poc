@@ -54,7 +54,9 @@ def plan() -> tuple[list[tuple[Path, Path]], list[Path]]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true", help="report drift and exit 1; change nothing")
+    parser.add_argument(
+        "--check", action="store_true", help="report drift and exit 1; change nothing"
+    )
     args = parser.parse_args(argv)
 
     copies, stale = plan()

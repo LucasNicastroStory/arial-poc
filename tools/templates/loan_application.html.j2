@@ -1,0 +1,39 @@
+{% extends "base.html.j2" %}
+{% block pages %}
+<section class="page">
+  <h1>COMMERCIAL LOAN APPLICATION</h1>
+  <p class="meta">Submitted to {{ lender.name }}</p>
+  <div class="form-head">SECTION A. APPLICANT</div>
+  <p class="form-row">{{ f("borrower_name", 1) }}</p>
+  <p class="form-row">{{ f("trade_name", 1) }}</p>
+  <p class="form-row">{{ f("tax_id", 1) }}</p>
+  <p class="form-row">{{ f("entity_type", 1) }}</p>
+  <p class="form-row">{{ f("industry_code", 1) }}</p>
+  <p class="form-row">{{ f("business_address", 1) }}</p>
+  <div class="form-head">SECTION B. REQUEST</div>
+  <p class="form-row">Facility requested: Term loan, as described in the Loan Agreement</p>
+  <p class="form-row">Purpose: Business purposes only</p>
+  <div class="box">The applicant authorizes Lender to obtain credit reports and to verify the
+  information in this application. Lender may retain this application whether or not credit is
+  extended.</div>
+</section>
+<section class="page">
+  <div class="form-head">SECTION C. CONTACTS</div>
+  <p class="form-row">{{ f("primary_name", 2) }}</p>
+  <p class="form-row">{{ f("primary_title", 2) }}</p>
+  <p class="form-row">{{ f("primary_email", 2) }}</p>
+  <p class="form-row">{{ f("primary_phone", 2) }}</p>
+  <p class="form-row">{{ f("secondary_name", 2) }}</p>
+  <p class="form-row">{{ f("secondary_title", 2) }}</p>
+  <p class="form-row">{{ f("secondary_email", 2) }}</p>
+  <p class="form-row">{{ f("secondary_phone", 2) }}</p>
+  <div class="form-head">SECTION D. FOR BANK USE</div>
+  <p class="form-row">{{ f("rm_name", 2) }}</p>
+  <div class="box">Certification. The applicant certifies that the information in this application
+  is true and complete and that it will notify Lender promptly of any material change.</div>
+  <div class="signature">
+    <div class="sigline"></div>
+    <p>Authorized signer for the applicant</p>
+  </div>
+</section>
+{% endblock %}

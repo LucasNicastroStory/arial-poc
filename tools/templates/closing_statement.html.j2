@@ -1,0 +1,19 @@
+{% extends "base.html.j2" %}
+{% block pages %}
+<section class="page">
+  <h1>CLOSING STATEMENT</h1>
+  <p class="meta">Loan No. {{ loan.loanNumber }} · Lender: {{ lender.name }}</p>
+  <div class="rule"></div>
+  <p class="line">{{ f("borrower_name", 1) }}</p>
+  <p class="line">{{ f("funding_date", 1) }}</p>
+  <h2>Disbursement</h2>
+  <p class="line">{{ f("amount_disbursed", 1) }}</p>
+  <p class="line">{{ f("closing_fees", 1) }}</p>
+  <div class="box">Borrower has reviewed this statement and agrees that it accurately reflects the
+  disbursement of the loan proceeds and the fees paid at closing.</div>
+  <div class="signature">
+    <div class="sigline"></div>
+    <p>Borrower: {{ loan.borrower }}</p>
+  </div>
+</section>
+{% endblock %}
