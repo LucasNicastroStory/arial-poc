@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import time
 from decimal import Decimal
 
 import pytest
@@ -19,13 +20,15 @@ from arial.domain.money import money_display, money_str, parse_money, parse_pct,
         ("$9,319.66", "9319.66"),
         ("465.98", "465.98"),
         ("0", "0.00"),
+        ("  $ 1,150,000.00  ", "1150000.00"),
+        ("-12.50", "-12.50"),
     ],
 )
 def test_parse_money(raw: str, expected: str) -> None:
     assert parse_money(raw) == Decimal(expected)
 
 
-@pytest.mark.parametrize("raw", ["", "abc", "1.2.3", "12,34x"])
+@pytest.mark.parametrize("raw", ["", "abc", "1.2.3", "12,34x", "$", "$$5", "5$"])
 def test_parse_money_rejects(raw: str) -> None:
     with pytest.raises(ValueError):
         parse_money(raw)
@@ -34,8 +37,28 @@ def test_parse_money_rejects(raw: str) -> None:
 def test_parse_pct() -> None:
     assert parse_pct("6.50") == Decimal("6.50")
     assert parse_pct("5.00%") == Decimal("5.00")
-    with pytest.raises(ValueError):
-        parse_pct("five")
+    assert parse_pct(" 5.00 % ") == Decimal("5.00")
+    for bad in ("five", "%", "5%%", "5.0.0"):
+        with pytest.raises(ValueError):
+            parse_pct(bad)
+
+
+@pytest.mark.parametrize(
+    "hostile",
+    [
+        " " * 50_000 + "x",
+        "$" + " " * 50_000 + "x",
+        "0" * 50_000 + " " * 50_000 + "%x",
+        "1," * 50_000 + "x",
+    ],
+)
+def test_parsers_reject_long_hostile_input_quickly(hostile: str) -> None:
+    """CodeQL py/polynomial-redos: parsing must stay linear on adversarial text."""
+    start = time.perf_counter()
+    for parse in (parse_money, parse_pct):
+        with pytest.raises(ValueError):
+            parse(hostile)
+    assert time.perf_counter() - start < 0.5
 
 
 @pytest.mark.parametrize(

@@ -6,8 +6,10 @@ import re
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 CENT = Decimal("0.01")
-_MONEY_RE = re.compile(r"^\s*\$?\s*(-?[\d,]+(?:\.\d+)?)\s*$")
-_PCT_RE = re.compile(r"^\s*(-?\d+(?:\.\d+)?)\s*%?\s*$")
+# Whitespace and the '$' / '%' signs are stripped before matching, so the patterns have no
+# adjacent optional parts and match in linear time (no ReDoS on hostile input).
+_MONEY_RE = re.compile(r"-?[\d,]+(?:\.\d+)?")
+_PCT_RE = re.compile(r"-?\d+(?:\.\d+)?")
 
 
 def round_half_up(value: Decimal, places: int = 2) -> Decimal:
@@ -17,10 +19,12 @@ def round_half_up(value: Decimal, places: int = 2) -> Decimal:
 
 def parse_money(text: str) -> Decimal:
     """'1250000.00', '1,250,000.00' or '$1,250,000.00' -> Decimal('1250000.00')."""
-    match = _MONEY_RE.match(text)
-    if not match:
+    body = text.strip()
+    if body.startswith("$"):
+        body = body[1:].lstrip()
+    if not _MONEY_RE.fullmatch(body):
         raise ValueError(f"not an amount: {text!r}")
-    raw = match.group(1).replace(",", "")
+    raw = body.replace(",", "")
     try:
         return round_half_up(Decimal(raw))
     except InvalidOperation as exc:  # pragma: no cover - regex already guards
@@ -29,10 +33,12 @@ def parse_money(text: str) -> Decimal:
 
 def parse_pct(text: str) -> Decimal:
     """'6.50' or '6.50%' -> Decimal('6.50') (percent points, not a fraction)."""
-    match = _PCT_RE.match(text)
-    if not match:
+    body = text.strip()
+    if body.endswith("%"):
+        body = body[:-1].rstrip()
+    if not _PCT_RE.fullmatch(body):
         raise ValueError(f"not a percentage: {text!r}")
-    return Decimal(match.group(1))
+    return Decimal(body)
 
 
 def money_str(value: Decimal) -> str:

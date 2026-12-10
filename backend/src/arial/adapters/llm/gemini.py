@@ -17,12 +17,14 @@ class ConfigurationError(RuntimeError):
 
 
 class _Models(Protocol):
-    def generate_content(self, *, model: str, contents: Any, config: Any) -> Any: ...
+    def generate_content(self, *, model: str, contents: Any, config: Any) -> Any:
+        """Call the model (google-genai `Client.models.generate_content`)."""
 
 
 class _Client(Protocol):
     @property
-    def models(self) -> _Models: ...
+    def models(self) -> _Models:
+        """The models service of a google-genai client."""
 
 
 class GeminiLLM:
