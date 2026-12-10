@@ -1,0 +1,301 @@
+openapi: 3.1.0
+info:
+  title: ARIAL API (endpoints added in F1)
+  version: 0.2.0
+  description: >
+    Base path /api/v1. Every route except /health needs X-User-Id in demo mode (401 otherwise).
+    Role checks follow permissions.md (403). Errors are RFC 9457 problem details. Money is a
+    decimal string; dates are ISO 8601. State-changing requests accept Idempotency-Key.
+servers:
+  - url: /api/v1
+components:
+  parameters:
+    UserId:
+      name: X-User-Id
+      in: header
+      required: true
+      schema: { type: string, examples: [u-ops-01] }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema: { type: string, maxLength: 200 }
+    IntakeId: { name: intake_id, in: path, required: true, schema: { type: string, format: uuid } }
+    DocumentId: { name: document_id, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Problem:
+      description: RFC 9457 problem details
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string, examples: ["https://arial.example/problems/activation-blocked"] }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+    Money: { type: string, pattern: "^-?\\d+\\.\\d{2}$", examples: ["1250000.00"] }
+    QueuePackage:
+      type: object
+      required: [key, borrower, loan_number, principal, pdf_count, received, source, state]
+      properties:
+        key: { type: string }
+        borrower: { type: string }
+        loan_number: { type: string }
+        principal: { $ref: "#/components/schemas/Money" }
+        pdf_count: { type: integer, description: Files available on arrival (late files excluded) }
+        received: { type: string, format: date }
+        source: { type: string }
+        note: { type: [string, "null"] }
+        state: { type: string, enum: [WAITING, IN_PROGRESS, ACTIVATED] }
+        intake_id: { type: [string, "null"], format: uuid }
+        intake_status: { type: [string, "null"] }
+        loan_id: { type: [string, "null"], format: uuid }
+    Document:
+      type: object
+      required: [id, filename, size_bytes, sha256, state, late_arrival]
+      properties:
+        id: { type: string, format: uuid }
+        filename: { type: string }
+        size_bytes: { type: integer }
+        sha256: { type: string }
+        page_count: { type: [integer, "null"] }
+        doc_type: { type: [string, "null"], enum: [PROMISSORY_NOTE, LOAN_AGREEMENT, LOAN_APPLICATION, GUARANTY, SECURITY_AGREEMENT, INSURANCE_CERTIFICATE, CLOSING_STATEMENT, OTHER, null] }
+        doc_type_confidence: { type: [number, "null"] }
+        doc_type_confirmed_by: { type: [string, "null"] }
+        state: { type: string, enum: [PENDING, CLASSIFIED, EXTRACTED, SKIPPED, FAILED] }
+        failure_reason: { type: [string, "null"] }
+        late_arrival: { type: boolean }
+    LateFile:
+      type: object
+      required: [filename, doc_hint]
+      properties:
+        filename: { type: string }
+        doc_hint: { type: string, description: Type named by the package, for example GUARANTY }
+    Intake:
+      type: object
+      required: [id, status, documents, late_files_available, completeness, open_flags, can_activate]
+      properties:
+        id: { type: string, format: uuid }
+        status: { type: string, enum: [UPLOADED, CLASSIFYING, CLASSIFICATION_REVIEW, INCOMPLETE, EXTRACTING, DATA_REVIEW, ACTIVE] }
+        queue_key: { type: [string, "null"] }
+        borrower: { type: [string, "null"] }
+        documents: { type: array, items: { $ref: "#/components/schemas/Document" } }
+        late_files_available: { type: array, items: { $ref: "#/components/schemas/LateFile" } }
+        completeness:
+          type: object
+          properties:
+            missing:
+              type: array
+              items:
+                type: object
+                required: [doc_type, reason]
+                properties:
+                  doc_type: { type: string }
+                  reason: { type: string, examples: ["Loan agreement names Okafor Family Holdings LLC as guarantor. No guaranty found."] }
+        open_flags: { type: integer }
+        can_activate: { type: boolean }
+        loan_id: { type: [string, "null"], format: uuid }
+    Highlight:
+      type: object
+      required: [page, width, height, boxes]
+      properties:
+        page: { type: integer }
+        width: { type: number, description: Page width in PDF points }
+        height: { type: number }
+        boxes:
+          type: array
+          items:
+            type: object
+            required: [x0, top, x1, bottom]
+            properties: { x0: { type: number }, top: { type: number }, x1: { type: number }, bottom: { type: number } }
+    Flag:
+      type: object
+      required: [id, code, rule, message, status]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string, examples: [LOW_CONFIDENCE, INSURED_NAME_MISMATCH, INSTALLMENT_MISMATCH, AMOUNT_MISMATCH, UNSUPPORTED] }
+        rule: { type: string, examples: ["BR-102", "BR-103(f)", "BR-104"] }
+        message: { type: string }
+        status: { type: string, enum: [OPEN, RESOLVED] }
+        resolution: { type: [string, "null"], enum: [CONFIRMED, CORRECTED, ACCEPTED, null] }
+        reason: { type: [string, "null"] }
+        resolved_by: { type: [string, "null"] }
+        allowed_resolutions: { type: array, items: { type: string, enum: [CONFIRM, CORRECT, ACCEPT] } }
+    Field:
+      type: object
+      required: [id, document_id, doc_type, key, label, value_type, value, original_value, confidence, page, source_text, flags]
+      properties:
+        id: { type: string, format: uuid }
+        document_id: { type: string, format: uuid }
+        doc_type: { type: string }
+        key: { type: string }
+        label: { type: string }
+        value_type: { type: string, enum: [text, date, money, pct, int, bool] }
+        value: { type: string }
+        original_value: { type: string }
+        confidence: { type: number }
+        page: { type: integer }
+        source_text: { type: string }
+        highlight: { oneOf: [{ $ref: "#/components/schemas/Highlight" }, { type: "null" }] }
+        flags: { type: array, items: { $ref: "#/components/schemas/Flag" } }
+    Resolution:
+      type: object
+      required: [action]
+      properties:
+        action: { type: string, enum: [CONFIRM, CORRECT, ACCEPT] }
+        value: { type: string, description: Required for CORRECT }
+        reason: { type: string, minLength: 3, description: Required for ACCEPT }
+    Installment:
+      type: object
+      required: [number, due_date, opening_balance, payment, interest, principal, closing_balance, interest_pct, principal_pct]
+      properties:
+        number: { type: integer }
+        due_date: { type: string, format: date }
+        opening_balance: { $ref: "#/components/schemas/Money" }
+        payment: { $ref: "#/components/schemas/Money" }
+        interest: { $ref: "#/components/schemas/Money" }
+        principal: { $ref: "#/components/schemas/Money" }
+        closing_balance: { $ref: "#/components/schemas/Money" }
+        interest_pct: { type: string, examples: ["72.65"] }
+        principal_pct: { type: string, examples: ["27.35"] }
+    LoanSummary:
+      type: object
+      required: [id, loan_number, borrower, status, principal, terms, contacts, documents, ledger_linked, schedule]
+      properties:
+        id: { type: string, format: uuid }
+        loan_number: { type: string }
+        borrower: { type: string }
+        status: { type: string, enum: [ACTIVE] }
+        principal: { $ref: "#/components/schemas/Money" }
+        terms: { type: object, additionalProperties: { type: string } }
+        contacts: { type: array, items: { type: object } }
+        documents: { type: array, items: { $ref: "#/components/schemas/Document" } }
+        ledger_linked: { type: boolean, description: False shows the "No payment data" warning }
+        ledger_transaction_count: { type: integer }
+        stage_evaluation: { type: string, enum: [PENDING] }
+        schedule: { type: array, items: { $ref: "#/components/schemas/Installment" } }
+    AuditEvent:
+      type: object
+      required: [id, occurred_at, actor_type, actor_id, action]
+      properties:
+        id: { type: integer }
+        occurred_at: { type: string, format: date-time }
+        actor_type: { type: string, enum: [USER, AGENT, SYSTEM] }
+        actor_id: { type: string }
+        action: { type: string }
+        entity: { type: string }
+        entity_id: { type: string }
+        before: {}
+        after: {}
+        model_id: { type: [string, "null"] }
+        prompt_version: { type: [string, "null"] }
+paths:
+  /me:
+    get:
+      summary: The acting user
+      parameters: [{ $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: User }, "401": { $ref: "#/components/responses/Problem" } }
+  /system/as-of:
+    put:
+      summary: Set the shared as-of date (demo mode only; FR-904)
+      parameters: [{ $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [as_of], properties: { as_of: { type: string, format: date } } } } } }
+      responses: { "200": { description: New as-of date }, "404": { $ref: "#/components/responses/Problem" } }
+  /intake-queue:
+    get:
+      summary: Packages waiting for intake, newest first (FR-113)
+      parameters: [{ $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: Queue, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/QueuePackage" } } } } } }
+  /intake-queue/{key}/start:
+    post:
+      summary: Create an intake from a package with its files uploaded (FR-113)
+      parameters: [{ name: key, in: path, required: true, schema: { type: string } }, { $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      responses: { "201": { description: Intake, content: { application/json: { schema: { $ref: "#/components/schemas/Intake" } } } }, "409": { $ref: "#/components/responses/Problem" } }
+  /intakes:
+    post:
+      summary: Create an empty intake for manual upload (FR-101)
+      parameters: [{ $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      responses: { "201": { description: Intake, content: { application/json: { schema: { $ref: "#/components/schemas/Intake" } } } } }
+  /intakes/{intake_id}:
+    get:
+      summary: Status, documents, completeness, late files (FR-104)
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: Intake, content: { application/json: { schema: { $ref: "#/components/schemas/Intake" } } } } }
+  /intakes/{intake_id}/documents:
+    post:
+      summary: Upload one PDF (multipart). Not a PDF, over 25 MB, 21st file or duplicate → 422 with reason (FR-101, FR-102)
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      requestBody: { required: true, content: { multipart/form-data: { schema: { type: object, properties: { file: { type: string, format: binary } } } } } }
+      responses: { "201": { description: Document }, "422": { $ref: "#/components/responses/Problem" } }
+  /intakes/{intake_id}/submit:
+    post:
+      summary: Classify and extract new documents in the background (FR-103 to FR-106)
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      responses: { "202": { description: "Accepted. Poll GET /intakes/{intake_id}" } }
+  /intakes/{intake_id}/retry:
+    post:
+      summary: Rerun failed steps only (NFR-08)
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      responses: { "202": { description: Accepted } }
+  /intakes/{intake_id}/late-files:
+    post:
+      summary: Add the package's late-arriving files (FR-114). Available after first submission
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      responses: { "201": { description: Intake }, "409": { $ref: "#/components/responses/Problem" } }
+  /intakes/{intake_id}/documents/{document_id}:
+    patch:
+      summary: Confirm or change a document's type (US-02)
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/DocumentId" }, { $ref: "#/components/parameters/UserId" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [doc_type], properties: { doc_type: { type: string } } } } } }
+      responses: { "200": { description: Document } }
+  /intakes/{intake_id}/fields:
+    get:
+      summary: Fields, flagged first, with highlight boxes (FR-107)
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: Fields, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Field" } } } } } }
+  /intakes/{intake_id}/flags/{flag_id}/resolve:
+    post:
+      summary: Confirm, correct or accept with a reason (FR-108); checks re-run after a correction
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { name: flag_id, in: path, required: true, schema: { type: string, format: uuid } }, { $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Resolution" } } } }
+      responses: { "200": { description: Updated fields and flags }, "422": { $ref: "#/components/responses/Problem" } }
+  /intakes/{intake_id}/activate:
+    post:
+      summary: Create the loan (FR-109 to FR-111). 409 if any flag is open or the loan number exists
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      responses: { "201": { description: Loan summary, content: { application/json: { schema: { $ref: "#/components/schemas/LoanSummary" } } } }, "409": { $ref: "#/components/responses/Problem" } }
+  /documents/{document_id}/file:
+    get:
+      summary: Stream the PDF
+      parameters: [{ $ref: "#/components/parameters/DocumentId" }, { $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: PDF, content: { application/pdf: {} } } }
+  /documents/{document_id}/pages/{page}:
+    get:
+      summary: One page as a PNG image
+      parameters: [{ $ref: "#/components/parameters/DocumentId" }, { name: page, in: path, required: true, schema: { type: integer, minimum: 1 } }, { $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: PNG, content: { image/png: {} } } }
+  /loans:
+    get:
+      summary: Minimal loan list (F2 adds the portfolio and filters)
+      parameters: [{ $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: Loans } }
+  /loans/{loan_id}:
+    get:
+      summary: Loan summary with computed contractual schedule (BR-201)
+      parameters: [{ name: loan_id, in: path, required: true, schema: { type: string, format: uuid } }, { $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: Loan, content: { application/json: { schema: { $ref: "#/components/schemas/LoanSummary" } } } } }
+  /loans/{loan_id}/audit:
+    get:
+      summary: Audit timeline, oldest first (FR-902). credit_officer, auditor
+      parameters: [{ name: loan_id, in: path, required: true, schema: { type: string, format: uuid } }, { $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: Events, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AuditEvent" } } } } }, "403": { $ref: "#/components/responses/Problem" } }
+  /loans/{loan_id}/audit/export:
+    get:
+      summary: JSON export of the same events as a download (FR-902)
+      parameters: [{ name: loan_id, in: path, required: true, schema: { type: string, format: uuid } }, { $ref: "#/components/parameters/UserId" }]
+      responses: { "200": { description: JSON file, content: { application/json: {} } } }

@@ -339,7 +339,9 @@ F1 also applies **BR-201** (contractual schedule, from 02 section 12.2), because
 `UPLOADED` → `CLASSIFYING` → `EXTRACTING` → `DATA_REVIEW` → `ACTIVE`, with `INCOMPLETE` reached from
 `CLASSIFYING` when a required document is missing, or from `EXTRACTING` when a guaranty is missing
 for a named guarantor. Adding files to an `INCOMPLETE` intake and resubmitting returns it to
-`CLASSIFYING` for the new files only (03 section 7.1).
+`CLASSIFYING` for the new files only (03 section 7.1). When a classification falls below the
+BR-102 threshold, the intake pauses at `CLASSIFICATION_REVIEW` until a person confirms or changes
+the type, then extraction runs (US-02).
 
 ### Resolving a flag
 
