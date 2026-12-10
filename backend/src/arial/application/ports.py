@@ -10,7 +10,8 @@ from typing import Protocol
 class Clock(Protocol):
     """Supplies the as-of date. Domain code never reads the system clock (Constitution III)."""
 
-    def today(self) -> dt.date: ...
+    def today(self) -> dt.date:
+        """Return the as-of date."""
 
 
 @dataclass(frozen=True)
@@ -31,4 +32,5 @@ class SentReceipt:
 class Mailer(Protocol):
     """Sends email. Demo and dev adapters only reach the local mail catcher."""
 
-    def send(self, message: OutboundEmail, idempotency_key: str) -> SentReceipt: ...
+    def send(self, message: OutboundEmail, idempotency_key: str) -> SentReceipt:
+        """Send once per idempotency key and return the message ID."""

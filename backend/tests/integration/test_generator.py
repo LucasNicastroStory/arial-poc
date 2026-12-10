@@ -4,6 +4,7 @@ recorded page, and the same text on every run. Also checks the committed PDFs ar
 from __future__ import annotations
 
 import filecmp
+import importlib
 import importlib.util
 import subprocess
 import sys
@@ -18,8 +19,7 @@ REPO = Path(__file__).resolve().parents[3]
 GENERATOR = REPO / "tools" / "generate_documents.py"
 
 try:  # WeasyPrint needs Pango; CI installs it, and `make generate` runs in the API image.
-    import weasyprint  # noqa: F401
-
+    importlib.import_module("weasyprint")
     HAVE_WEASYPRINT = True
 except OSError:
     HAVE_WEASYPRINT = False
