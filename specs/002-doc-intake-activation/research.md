@@ -72,7 +72,7 @@ Phase 0 decisions. Each one names what was chosen, why, and what else was consid
   agreement's loan amount, (c) on the note's stated installment, (d) on the note's maturity date,
   (f) on the insured name, (a) and (g) on the non-note or non-application value, BR-102 and BR-104
   on the field itself. `UNSUPPORTED` cannot be confirmed or accepted.
-- **Codes**: `LOW_CONFIDENCE`, `SOURCE_NOT_FOUND`, `BORROWER_NAME_MISMATCH`, `AMOUNT_MISMATCH`,
+- **Codes**: `LOW_CONFIDENCE`, `SOURCE_NOT_FOUND`, `INVALID_VALUE` (a typed value that cannot be read, such as a principal that is not an amount), `BORROWER_NAME_MISMATCH`, `AMOUNT_MISMATCH`,
   `INSTALLMENT_MISMATCH`, `MATURITY_MISMATCH`, `GUARANTOR_MISMATCH`, `INSURED_NAME_MISMATCH`,
   `TAX_ID_MISMATCH`, `UNSUPPORTED`. Document-level: `LOW_CLASSIFICATION_CONFIDENCE`,
   `DUPLICATE_REQUIRED_TYPE`.

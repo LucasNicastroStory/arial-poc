@@ -28,7 +28,8 @@ COPY seed/ /app/seed/
 COPY tools/ /app/tools/
 
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin arial \
- && chown -R arial /app
+ && mkdir -p /data/documents \
+ && chown -R arial /app /data/documents
 USER 10001
 
 ENV PATH=/app/backend/.venv/bin:$PATH \

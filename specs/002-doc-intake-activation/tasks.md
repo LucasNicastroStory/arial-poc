@@ -36,10 +36,10 @@ Backend `backend/src/arial/`, backend tests `backend/tests/`, frontend `frontend
 
 **Purpose**: Dependencies and configuration F1 needs.
 
-- [ ] T001 Add `python-multipart` and `google-genai` to `backend/pyproject.toml` dependencies and `hypothesis` to the dev group; run `uv lock`; add `ARIAL_MODEL` and `ARIAL_DOCUMENT_DIR` (default `/data/documents`) to `backend/src/arial/config.py` and `.env.example` (research R2, R5)
-- [ ] T002 [P] Add `openapi-typescript` and `@axe-core/playwright` to `frontend/package.json` dev dependencies with a `gen:api` script writing `frontend/src/api/schema.d.ts` from `docs/openapi.json` (research R9)
-- [ ] T003 [P] Add a `documents` named volume mounted at `/data/documents` on the `api` service in `docker-compose.yml`, and raise `client_max_body_size` to `26m` in `frontend/nginx.conf` (FR-101, research R5)
-- [ ] T004 [P] Write ADR-011 "Gemini through google-genai for single-call agents" in `docs/adr/0011-google-genai-for-single-call-agents.md` and list it in `docs/adr/README.md` (plan Complexity Tracking)
+- [X] T001 Add `python-multipart` and `google-genai` to `backend/pyproject.toml` dependencies and `hypothesis` to the dev group; run `uv lock`; add `ARIAL_MODEL` and `ARIAL_DOCUMENT_DIR` (default `/data/documents`) to `backend/src/arial/config.py` and `.env.example` (research R2, R5)
+- [X] T002 [P] Add `openapi-typescript` and `@axe-core/playwright` to `frontend/package.json` dev dependencies with a `gen:api` script writing `frontend/src/api/schema.d.ts` from `docs/openapi.json` (research R9)
+- [X] T003 [P] Add a `documents` named volume mounted at `/data/documents` on the `api` service in `docker-compose.yml`, and raise `client_max_body_size` to `26m` in `frontend/nginx.conf` (FR-101, research R5)
+- [X] T004 [P] Write ADR-011 "Gemini through google-genai for single-call agents" in `docs/adr/0011-google-genai-for-single-call-agents.md` and list it in `docs/adr/README.md` (plan Complexity Tracking)
 
 ---
 
@@ -50,22 +50,22 @@ can start until this phase is complete.
 
 ### Domain: tests first
 
-- [ ] T005 [P] Unit tests for `parse_money`, `parse_pct`, `round_half_up` (2 decimals) and `add_months` in `backend/tests/unit/domain/test_money_dates.py` (Constitution II)
-- [ ] T006 [P] Golden tests: for each of the sixteen packages, build `NoteTerms` from its recorded note fields and assert `build_schedule` equals `docs/spec-inputs/fixtures/expected_schedule_loan_<key>.csv` on every column to the cent, in `backend/tests/unit/domain/test_schedule_golden.py` (BR-201, FR-110, NFR-03, SC-003)
-- [ ] T007 [P] Hypothesis property tests: principal paid sums to the original principal, balances never negative, final closing balance zero, percents sum to 100.00 within rounding, in `backend/tests/unit/domain/test_schedule_properties.py` (BR-201)
-- [ ] T008 [P] Unit tests for BR-101: complete package; missing note, agreement or application; guarantor named with and without a matching guaranty; "None" guarantors; `OTHER` documents ignored; the exact Loan C message, in `backend/tests/unit/domain/test_completeness.py` (BR-101, FR-104)
-- [ ] T009 [P] Unit tests for BR-102 thresholds (0.80 classification, 0.90 field, boundaries), BR-103 (a) to (g) one pass and one fail each, and BR-104 (variable rate, Actual/360, non-monthly), including the expected flag code and primary field per research R7, in `backend/tests/unit/domain/test_checks.py` (BR-102, BR-103, BR-104, FR-106)
-- [ ] T010 [P] Fixture tests: run completeness and every check on the recorded fields of all sixteen packages and assert exactly the expected flags (C: LOW_CONFIDENCE on grace_days and INSURED_NAME_MISMATCH; M: INSTALLMENT_MISMATCH; N: two UNSUPPORTED; O: AMOUNT_MISMATCH on LOAN_AGREEMENT.loan_amount; all others none), in `backend/tests/unit/domain/test_checks_fixtures.py` (SC-002)
-- [ ] T011 [P] Unit tests for borrower-name normalization (case, punctuation, suffixes Inc, LLC, Co, Corp, Company) in `backend/tests/unit/domain/test_names.py` (BR-103(a), BR-103(f))
+- [X] T005 [P] Unit tests for `parse_money`, `parse_pct`, `round_half_up` (2 decimals) and `add_months` in `backend/tests/unit/domain/test_money_dates.py` (Constitution II)
+- [X] T006 [P] Golden tests: for each of the sixteen packages, build `NoteTerms` from its recorded note fields and assert `build_schedule` equals `docs/spec-inputs/fixtures/expected_schedule_loan_<key>.csv` on every column to the cent, in `backend/tests/unit/domain/test_schedule_golden.py` (BR-201, FR-110, NFR-03, SC-003)
+- [X] T007 [P] Hypothesis property tests: principal paid sums to the original principal, balances never negative, final closing balance zero, percents sum to 100.00 within rounding, in `backend/tests/unit/domain/test_schedule_properties.py` (BR-201)
+- [X] T008 [P] Unit tests for BR-101: complete package; missing note, agreement or application; guarantor named with and without a matching guaranty; "None" guarantors; `OTHER` documents ignored; the exact Loan C message, in `backend/tests/unit/domain/test_completeness.py` (BR-101, FR-104)
+- [X] T009 [P] Unit tests for BR-102 thresholds (0.80 classification, 0.90 field, boundaries), BR-103 (a) to (g) one pass and one fail each, and BR-104 (variable rate, Actual/360, non-monthly), including the expected flag code and primary field per research R7, in `backend/tests/unit/domain/test_checks.py` (BR-102, BR-103, BR-104, FR-106)
+- [X] T010 [P] Fixture tests: run completeness and every check on the recorded fields of all sixteen packages and assert exactly the expected flags (C: LOW_CONFIDENCE on grace_days and INSURED_NAME_MISMATCH; M: INSTALLMENT_MISMATCH; N: two UNSUPPORTED; O: AMOUNT_MISMATCH on LOAN_AGREEMENT.loan_amount; all others none), in `backend/tests/unit/domain/test_checks_fixtures.py` (SC-002)
+- [X] T011 [P] Unit tests for borrower-name normalization (case, punctuation, suffixes Inc, LLC, Co, Corp, Company) in `backend/tests/unit/domain/test_names.py` (BR-103(a), BR-103(f))
 
 ### Domain: implementation
 
-- [ ] T012 Implement `backend/src/arial/domain/money.py` and `backend/src/arial/domain/dates.py` (Decimal only, one round-half-up helper) (Constitution II)
-- [ ] T013 Implement `NoteTerms` (frozen dataclass, built from extracted string values with typed parsing) in `backend/src/arial/domain/terms.py` (FR-105, data-model.md "Domain value objects")
-- [ ] T014 Implement `build_schedule(terms) -> list[ScheduledInstallment]` exactly as BR-201 in `backend/src/arial/domain/schedule.py` (BR-201, FR-110)
-- [ ] T015 [P] Implement document types and the required set in `backend/src/arial/domain/intake/doc_types.py`, and name normalization in `backend/src/arial/domain/intake/names.py` (02 section 10.1, BR-103(a))
-- [ ] T016 Implement `completeness(documents, guarantors_named) -> CompletenessReport` in `backend/src/arial/domain/intake/completeness.py` (BR-101, FR-104)
-- [ ] T017 Implement flag codes and the `Flag` value object in `backend/src/arial/domain/intake/flags.py`, and `run_checks(fields_by_doc, schedule) -> list[Flag]` with BR-102, BR-103 (a) to (g) and BR-104 in `backend/src/arial/domain/intake/checks.py`, using primary fields from research R7 (BR-102, BR-103, BR-104, FR-106)
+- [X] T012 Implement `backend/src/arial/domain/money.py` and `backend/src/arial/domain/dates.py` (Decimal only, one round-half-up helper) (Constitution II)
+- [X] T013 Implement `NoteTerms` (frozen dataclass, built from extracted string values with typed parsing) in `backend/src/arial/domain/terms.py` (FR-105, data-model.md "Domain value objects")
+- [X] T014 Implement `build_schedule(terms) -> list[ScheduledInstallment]` exactly as BR-201 in `backend/src/arial/domain/schedule.py` (BR-201, FR-110)
+- [X] T015 [P] Implement document types and the required set in `backend/src/arial/domain/intake/doc_types.py`, and name normalization in `backend/src/arial/domain/intake/names.py` (02 section 10.1, BR-103(a))
+- [X] T016 Implement `completeness(documents, guarantors_named) -> CompletenessReport` in `backend/src/arial/domain/intake/completeness.py` (BR-101, FR-104)
+- [X] T017 Implement flag codes and the `Flag` value object in `backend/src/arial/domain/intake/flags.py`, and `run_checks(fields_by_doc, schedule) -> list[Flag]` with BR-102, BR-103 (a) to (g) and BR-104 in `backend/src/arial/domain/intake/checks.py`, using primary fields from research R7 (BR-102, BR-103, BR-104, FR-106)
 
 ### Platform
 
