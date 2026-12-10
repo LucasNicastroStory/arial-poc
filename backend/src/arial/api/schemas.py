@@ -564,6 +564,111 @@ class TimelineOut(BaseModel):
     events: list[TimelineEventOut]
 
 
+class PartyOut(BaseModel):
+    name: str
+    organisation: str | None
+    address: str | None
+    email: str | None
+
+
+class PastDueLineOut(BaseModel):
+    number: int
+    due_date: dt.date
+    amount: Money
+
+
+class EvidenceOut(BaseModel):
+    as_of: dt.date
+    stage: str
+    dpd: int
+    lines: list[PastDueLineOut]
+    installments_amount: Money
+    late_charges: Money
+    total: Money
+    cure_days: int | None
+    default_rate: str | None
+    borrower_notice: PartyOut | None
+    guarantors: list[PartyOut]
+
+
+class NoticeOut(BaseModel):
+    draft: bool
+    notice_date: dt.date
+    borrower_name: str
+    borrower_address: str
+    copies: list[PartyOut]
+    lender_name: str
+    lender_address: str
+    loan_number: str
+    note_date: dt.date | None
+    original_principal: Money
+    lines: list[PastDueLineOut]
+    late_charges: Money
+    total: Money
+    cure_days: int | None
+    default_rate: str | None
+    reservation: str
+    signer_name: str
+    signer_title: str
+    footer: str
+
+
+class DefaultCaseSummary(BaseModel):
+    id: uuid.UUID
+    loan_id: uuid.UUID
+    loan_number: str
+    borrower: str
+    status: Literal["PENDING_APPROVAL", "APPROVED", "REJECTED", "WITHDRAWN"]
+    reason: str
+    initiated_by: str
+    initiated_by_name: str
+    initiated_on: dt.date
+    decided_by: str | None
+    decided_by_name: str | None
+    decided_on: dt.date | None
+    decision_reason: str | None
+    notice_sent_on: dt.date | None
+    notice_method: str | None
+    notice_document_id: uuid.UUID | None
+    dpd: int | None
+    total_past_due: Money | None
+
+
+class DefaultPreviewOut(BaseModel):
+    loan_id: uuid.UUID
+    eligible: bool
+    why: str
+    stage: Stage
+    evidence: EvidenceOut
+    notice: NoticeOut
+    cases: list[DefaultCaseSummary]
+
+
+class DefaultCaseOut(DefaultCaseSummary):
+    stage: Stage
+    evidence_at_initiation: EvidenceOut | None
+    evidence_now: EvidenceOut
+    notice: NoticeOut
+
+
+class InitiateIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=2000)
+
+
+class WithdrawIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=2000)
+
+
+class DecisionIn(BaseModel):
+    decision: Literal["APPROVE", "REJECT"]
+    reason: str = Field(default="", max_length=2000)
+
+
+class NoticeSentIn(BaseModel):
+    method: Literal["Certified mail", "Courier", "Hand delivery", "Email and certified mail"]
+    sent_on: dt.date
+
+
 class AuditEventOut(BaseModel):
     id: int
     occurred_at: dt.datetime

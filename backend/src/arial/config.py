@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     smtp_host: str = "mailpit"
     smtp_port: int = Field(default=1025, ge=1, le=65535)
     mailpit_url: str = "http://mailpit:8025"
-    app_version: str = "0.4.0"
+    app_version: str = "0.5.0"
     # Live model mode (ARIAL_LLM_MODE=live) only. Recorded mode ignores it.
     arial_model: str = "gemini-2.5-pro"
     # Where uploaded PDFs and rendered page images are kept (Docker volume in Compose).

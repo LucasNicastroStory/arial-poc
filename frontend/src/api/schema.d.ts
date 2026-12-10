@@ -700,6 +700,134 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/loans/{loan_id}/default-cases/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Preview
+         * @description Eligibility (BR-401), the pre-filled evidence (FR-402) and the draft notice (FR-403).
+         */
+        get: operations["preview_api_v1_loans__loan_id__default_cases_preview_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/default-cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Initiate */
+        post: operations["initiate_api_v1_loans__loan_id__default_cases_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/default-cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Cases
+         * @description Default cases, oldest first; the credit officer's queue is `status=PENDING_APPROVAL`.
+         */
+        get: operations["list_cases_api_v1_default_cases_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/default-cases/{case_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Case */
+        get: operations["get_case_api_v1_default_cases__case_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/default-cases/{case_id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw */
+        post: operations["withdraw_api_v1_default_cases__case_id__withdraw_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/default-cases/{case_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Decide
+         * @description Maker-checker (BR-402): a credit officer who did not initiate the case.
+         */
+        post: operations["decide_api_v1_default_cases__case_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/default-cases/{case_id}/notice-sent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Notice Sent */
+        post: operations["notice_sent_api_v1_default_cases__case_id__notice_sent_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/loans/{loan_id}/audit": {
         parameters: {
             query?: never;
@@ -1102,10 +1230,154 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** DecisionIn */
+        DecisionIn: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "APPROVE" | "REJECT";
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+        };
         /** DeclineIn */
         DeclineIn: {
             /** Reason */
             reason: string;
+        };
+        /** DefaultCaseOut */
+        DefaultCaseOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Loan Id
+             * Format: uuid
+             */
+            loan_id: string;
+            /** Loan Number */
+            loan_number: string;
+            /** Borrower */
+            borrower: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "WITHDRAWN";
+            /** Reason */
+            reason: string;
+            /** Initiated By */
+            initiated_by: string;
+            /** Initiated By Name */
+            initiated_by_name: string;
+            /**
+             * Initiated On
+             * Format: date
+             */
+            initiated_on: string;
+            /** Decided By */
+            decided_by: string | null;
+            /** Decided By Name */
+            decided_by_name: string | null;
+            /** Decided On */
+            decided_on: string | null;
+            /** Decision Reason */
+            decision_reason: string | null;
+            /** Notice Sent On */
+            notice_sent_on: string | null;
+            /** Notice Method */
+            notice_method: string | null;
+            /** Notice Document Id */
+            notice_document_id: string | null;
+            /** Dpd */
+            dpd: number | null;
+            /** Total Past Due */
+            total_past_due: string | null;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "PAID_OFF" | "IN_DEFAULT" | "DEFAULT_PENDING_APPROVAL" | "DEFAULT_REVIEW" | "DELINQUENT" | "EARLY_DELINQUENCY" | "MATURING" | "ONBOARDING" | "PERFORMING";
+            evidence_at_initiation: components["schemas"]["EvidenceOut"] | null;
+            evidence_now: components["schemas"]["EvidenceOut"];
+            notice: components["schemas"]["NoticeOut"];
+        };
+        /** DefaultCaseSummary */
+        DefaultCaseSummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Loan Id
+             * Format: uuid
+             */
+            loan_id: string;
+            /** Loan Number */
+            loan_number: string;
+            /** Borrower */
+            borrower: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "WITHDRAWN";
+            /** Reason */
+            reason: string;
+            /** Initiated By */
+            initiated_by: string;
+            /** Initiated By Name */
+            initiated_by_name: string;
+            /**
+             * Initiated On
+             * Format: date
+             */
+            initiated_on: string;
+            /** Decided By */
+            decided_by: string | null;
+            /** Decided By Name */
+            decided_by_name: string | null;
+            /** Decided On */
+            decided_on: string | null;
+            /** Decision Reason */
+            decision_reason: string | null;
+            /** Notice Sent On */
+            notice_sent_on: string | null;
+            /** Notice Method */
+            notice_method: string | null;
+            /** Notice Document Id */
+            notice_document_id: string | null;
+            /** Dpd */
+            dpd: number | null;
+            /** Total Past Due */
+            total_past_due: string | null;
+        };
+        /** DefaultPreviewOut */
+        DefaultPreviewOut: {
+            /**
+             * Loan Id
+             * Format: uuid
+             */
+            loan_id: string;
+            /** Eligible */
+            eligible: boolean;
+            /** Why */
+            why: string;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "PAID_OFF" | "IN_DEFAULT" | "DEFAULT_PENDING_APPROVAL" | "DEFAULT_REVIEW" | "DELINQUENT" | "EARLY_DELINQUENCY" | "MATURING" | "ONBOARDING" | "PERFORMING";
+            evidence: components["schemas"]["EvidenceOut"];
+            notice: components["schemas"]["NoticeOut"];
+            /** Cases */
+            cases: components["schemas"]["DefaultCaseSummary"][];
         };
         /** DismissIn */
         DismissIn: {
@@ -1170,6 +1442,33 @@ export interface components {
             as_of: string;
             /** Loans */
             loans: number;
+        };
+        /** EvidenceOut */
+        EvidenceOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Stage */
+            stage: string;
+            /** Dpd */
+            dpd: number;
+            /** Lines */
+            lines: components["schemas"]["PastDueLineOut"][];
+            /** Installments Amount */
+            installments_amount: string;
+            /** Late Charges */
+            late_charges: string;
+            /** Total */
+            total: string;
+            /** Cure Days */
+            cure_days: number | null;
+            /** Default Rate */
+            default_rate: string | null;
+            borrower_notice: components["schemas"]["PartyOut"] | null;
+            /** Guarantors */
+            guarantors: components["schemas"]["PartyOut"][];
         };
         /** FieldOut */
         FieldOut: {
@@ -1274,6 +1573,11 @@ export interface components {
             height: number;
             /** Boxes */
             boxes: components["schemas"]["BoxOut"][];
+        };
+        /** InitiateIn */
+        InitiateIn: {
+            /** Reason */
+            reason: string;
         };
         /** IntakeOut */
         IntakeOut: {
@@ -1469,6 +1773,63 @@ export interface components {
             /** Principal Pct */
             principal_pct: string;
         };
+        /** NoticeOut */
+        NoticeOut: {
+            /** Draft */
+            draft: boolean;
+            /**
+             * Notice Date
+             * Format: date
+             */
+            notice_date: string;
+            /** Borrower Name */
+            borrower_name: string;
+            /** Borrower Address */
+            borrower_address: string;
+            /** Copies */
+            copies: components["schemas"]["PartyOut"][];
+            /** Lender Name */
+            lender_name: string;
+            /** Lender Address */
+            lender_address: string;
+            /** Loan Number */
+            loan_number: string;
+            /** Note Date */
+            note_date: string | null;
+            /** Original Principal */
+            original_principal: string;
+            /** Lines */
+            lines: components["schemas"]["PastDueLineOut"][];
+            /** Late Charges */
+            late_charges: string;
+            /** Total */
+            total: string;
+            /** Cure Days */
+            cure_days: number | null;
+            /** Default Rate */
+            default_rate: string | null;
+            /** Reservation */
+            reservation: string;
+            /** Signer Name */
+            signer_name: string;
+            /** Signer Title */
+            signer_title: string;
+            /** Footer */
+            footer: string;
+        };
+        /** NoticeSentIn */
+        NoticeSentIn: {
+            /**
+             * Method
+             * @enum {string}
+             */
+            method: "Certified mail" | "Courier" | "Hand delivery" | "Email and certified mail";
+            /**
+             * Sent On
+             * Format: date
+             */
+            sent_on: string;
+        };
         /** OutreachOut */
         OutreachOut: {
             /**
@@ -1530,6 +1891,29 @@ export interface components {
             title: string;
             /** Items */
             items: components["schemas"]["TermOut"][];
+        };
+        /** PartyOut */
+        PartyOut: {
+            /** Name */
+            name: string;
+            /** Organisation */
+            organisation: string | null;
+            /** Address */
+            address: string | null;
+            /** Email */
+            email: string | null;
+        };
+        /** PastDueLineOut */
+        PastDueLineOut: {
+            /** Number */
+            number: number;
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Amount */
+            amount: string;
         };
         /** PastDueOut */
         PastDueOut: {
@@ -1912,6 +2296,11 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** WithdrawIn */
+        WithdrawIn: {
+            /** Reason */
+            reason: string;
         };
     };
     responses: never;
@@ -3310,6 +3699,257 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TimelineOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_api_v1_loans__loan_id__default_cases_preview_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultPreviewOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    initiate_api_v1_loans__loan_id__default_cases_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InitiateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultCaseOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_cases_api_v1_default_cases_get: {
+        parameters: {
+            query?: {
+                status?: string[] | null;
+            };
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultCaseSummary"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_case_api_v1_default_cases__case_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultCaseOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    withdraw_api_v1_default_cases__case_id__withdraw_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WithdrawIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultCaseOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decide_api_v1_default_cases__case_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultCaseOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    notice_sent_api_v1_default_cases__case_id__notice_sent_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoticeSentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultCaseOut"];
                 };
             };
             /** @description Validation Error */

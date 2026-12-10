@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from arial.adapters.documents.local import LocalDocumentStore
+from arial.adapters.documents.notice import WeasyNoticeRenderer
 from arial.adapters.documents.pages import PdfPages
 from arial.adapters.ledger.mock import MockLedgerAdapter
 from arial.adapters.llm.template import TemplateWriter
@@ -17,6 +18,7 @@ from arial.application.ports import (
     DocumentStore,
     IntakeQueue,
     Mailer,
+    NoticeRenderer,
     PageRenderer,
     ServicingLedger,
     Writer,
@@ -37,6 +39,7 @@ class Container:
     llm: LLM
     writer: Writer = field(default_factory=TemplateWriter)
     mailer: Mailer | None = None
+    notices: NoticeRenderer = field(default_factory=WeasyNoticeRenderer)
 
 
 def build_llm(settings: Settings, seed_dir: Path) -> LLM:

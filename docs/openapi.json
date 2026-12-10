@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ARIAL API",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "paths": {
     "/api/v1/health": {
@@ -2761,6 +2761,543 @@
         }
       }
     },
+    "/api/v1/loans/{loan_id}/default-cases/preview": {
+      "get": {
+        "tags": [
+          "default cases"
+        ],
+        "summary": "Preview",
+        "description": "Eligibility (BR-401), the pre-filled evidence (FR-402) and the draft notice (FR-403).",
+        "operationId": "preview_api_v1_loans__loan_id__default_cases_preview_get",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultPreviewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/loans/{loan_id}/default-cases": {
+      "post": {
+        "tags": [
+          "default cases"
+        ],
+        "summary": "Initiate",
+        "operationId": "initiate_api_v1_loans__loan_id__default_cases_post",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InitiateIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultCaseOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/default-cases": {
+      "get": {
+        "tags": [
+          "default cases"
+        ],
+        "summary": "List Cases",
+        "description": "Default cases, oldest first; the credit officer's queue is `status=PENDING_APPROVAL`.",
+        "operationId": "list_cases_api_v1_default_cases_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DefaultCaseSummary"
+                  },
+                  "title": "Response List Cases Api V1 Default Cases Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/default-cases/{case_id}": {
+      "get": {
+        "tags": [
+          "default cases"
+        ],
+        "summary": "Get Case",
+        "operationId": "get_case_api_v1_default_cases__case_id__get",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultCaseOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/default-cases/{case_id}/withdraw": {
+      "post": {
+        "tags": [
+          "default cases"
+        ],
+        "summary": "Withdraw",
+        "operationId": "withdraw_api_v1_default_cases__case_id__withdraw_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultCaseOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/default-cases/{case_id}/decision": {
+      "post": {
+        "tags": [
+          "default cases"
+        ],
+        "summary": "Decide",
+        "description": "Maker-checker (BR-402): a credit officer who did not initiate the case.",
+        "operationId": "decide_api_v1_default_cases__case_id__decision_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultCaseOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/default-cases/{case_id}/notice-sent": {
+      "post": {
+        "tags": [
+          "default cases"
+        ],
+        "summary": "Notice Sent",
+        "operationId": "notice_sent_api_v1_default_cases__case_id__notice_sent_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoticeSentIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultCaseOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/loans/{loan_id}/audit": {
       "get": {
         "tags": [
@@ -4092,6 +4629,29 @@
         ],
         "title": "DataIssueOut"
       },
+      "DecisionIn": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "REJECT"
+            ],
+            "title": "Decision"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Reason",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "title": "DecisionIn"
+      },
       "DeclineIn": {
         "properties": {
           "reason": {
@@ -4106,6 +4666,443 @@
           "reason"
         ],
         "title": "DeclineIn"
+      },
+      "DefaultCaseOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "loan_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Loan Id"
+          },
+          "loan_number": {
+            "type": "string",
+            "title": "Loan Number"
+          },
+          "borrower": {
+            "type": "string",
+            "title": "Borrower"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING_APPROVAL",
+              "APPROVED",
+              "REJECTED",
+              "WITHDRAWN"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "initiated_by": {
+            "type": "string",
+            "title": "Initiated By"
+          },
+          "initiated_by_name": {
+            "type": "string",
+            "title": "Initiated By Name"
+          },
+          "initiated_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Initiated On"
+          },
+          "decided_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By"
+          },
+          "decided_by_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By Name"
+          },
+          "decided_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided On"
+          },
+          "decision_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Reason"
+          },
+          "notice_sent_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice Sent On"
+          },
+          "notice_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice Method"
+          },
+          "notice_document_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice Document Id"
+          },
+          "dpd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dpd"
+          },
+          "total_past_due": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Past Due"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "PAID_OFF",
+              "IN_DEFAULT",
+              "DEFAULT_PENDING_APPROVAL",
+              "DEFAULT_REVIEW",
+              "DELINQUENT",
+              "EARLY_DELINQUENCY",
+              "MATURING",
+              "ONBOARDING",
+              "PERFORMING"
+            ],
+            "title": "Stage"
+          },
+          "evidence_at_initiation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_now": {
+            "$ref": "#/components/schemas/EvidenceOut"
+          },
+          "notice": {
+            "$ref": "#/components/schemas/NoticeOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "loan_id",
+          "loan_number",
+          "borrower",
+          "status",
+          "reason",
+          "initiated_by",
+          "initiated_by_name",
+          "initiated_on",
+          "decided_by",
+          "decided_by_name",
+          "decided_on",
+          "decision_reason",
+          "notice_sent_on",
+          "notice_method",
+          "notice_document_id",
+          "dpd",
+          "total_past_due",
+          "stage",
+          "evidence_at_initiation",
+          "evidence_now",
+          "notice"
+        ],
+        "title": "DefaultCaseOut"
+      },
+      "DefaultCaseSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "loan_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Loan Id"
+          },
+          "loan_number": {
+            "type": "string",
+            "title": "Loan Number"
+          },
+          "borrower": {
+            "type": "string",
+            "title": "Borrower"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING_APPROVAL",
+              "APPROVED",
+              "REJECTED",
+              "WITHDRAWN"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "initiated_by": {
+            "type": "string",
+            "title": "Initiated By"
+          },
+          "initiated_by_name": {
+            "type": "string",
+            "title": "Initiated By Name"
+          },
+          "initiated_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Initiated On"
+          },
+          "decided_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By"
+          },
+          "decided_by_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By Name"
+          },
+          "decided_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided On"
+          },
+          "decision_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Reason"
+          },
+          "notice_sent_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice Sent On"
+          },
+          "notice_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice Method"
+          },
+          "notice_document_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notice Document Id"
+          },
+          "dpd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dpd"
+          },
+          "total_past_due": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Past Due"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "loan_id",
+          "loan_number",
+          "borrower",
+          "status",
+          "reason",
+          "initiated_by",
+          "initiated_by_name",
+          "initiated_on",
+          "decided_by",
+          "decided_by_name",
+          "decided_on",
+          "decision_reason",
+          "notice_sent_on",
+          "notice_method",
+          "notice_document_id",
+          "dpd",
+          "total_past_due"
+        ],
+        "title": "DefaultCaseSummary"
+      },
+      "DefaultPreviewOut": {
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Loan Id"
+          },
+          "eligible": {
+            "type": "boolean",
+            "title": "Eligible"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "PAID_OFF",
+              "IN_DEFAULT",
+              "DEFAULT_PENDING_APPROVAL",
+              "DEFAULT_REVIEW",
+              "DELINQUENT",
+              "EARLY_DELINQUENCY",
+              "MATURING",
+              "ONBOARDING",
+              "PERFORMING"
+            ],
+            "title": "Stage"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/EvidenceOut"
+          },
+          "notice": {
+            "$ref": "#/components/schemas/NoticeOut"
+          },
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/DefaultCaseSummary"
+            },
+            "type": "array",
+            "title": "Cases"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loan_id",
+          "eligible",
+          "why",
+          "stage",
+          "evidence",
+          "notice",
+          "cases"
+        ],
+        "title": "DefaultPreviewOut"
       },
       "DismissIn": {
         "properties": {
@@ -4288,6 +5285,96 @@
           "loans"
         ],
         "title": "EvaluateOut"
+      },
+      "EvidenceOut": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "dpd": {
+            "type": "integer",
+            "title": "Dpd"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/PastDueLineOut"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "installments_amount": {
+            "type": "string",
+            "title": "Installments Amount"
+          },
+          "late_charges": {
+            "type": "string",
+            "title": "Late Charges"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "cure_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cure Days"
+          },
+          "default_rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Rate"
+          },
+          "borrower_notice": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PartyOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "guarantors": {
+            "items": {
+              "$ref": "#/components/schemas/PartyOut"
+            },
+            "type": "array",
+            "title": "Guarantors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "stage",
+          "dpd",
+          "lines",
+          "installments_amount",
+          "late_charges",
+          "total",
+          "cure_days",
+          "default_rate",
+          "borrower_notice",
+          "guarantors"
+        ],
+        "title": "EvidenceOut"
       },
       "FieldOut": {
         "properties": {
@@ -4584,6 +5671,21 @@
           "boxes"
         ],
         "title": "HighlightOut"
+      },
+      "InitiateIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "InitiateIn"
       },
       "IntakeOut": {
         "properties": {
@@ -5136,6 +6238,163 @@
         ],
         "title": "NextInstallmentOut"
       },
+      "NoticeOut": {
+        "properties": {
+          "draft": {
+            "type": "boolean",
+            "title": "Draft"
+          },
+          "notice_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Notice Date"
+          },
+          "borrower_name": {
+            "type": "string",
+            "title": "Borrower Name"
+          },
+          "borrower_address": {
+            "type": "string",
+            "title": "Borrower Address"
+          },
+          "copies": {
+            "items": {
+              "$ref": "#/components/schemas/PartyOut"
+            },
+            "type": "array",
+            "title": "Copies"
+          },
+          "lender_name": {
+            "type": "string",
+            "title": "Lender Name"
+          },
+          "lender_address": {
+            "type": "string",
+            "title": "Lender Address"
+          },
+          "loan_number": {
+            "type": "string",
+            "title": "Loan Number"
+          },
+          "note_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Date"
+          },
+          "original_principal": {
+            "type": "string",
+            "title": "Original Principal"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/PastDueLineOut"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "late_charges": {
+            "type": "string",
+            "title": "Late Charges"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "cure_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cure Days"
+          },
+          "default_rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Rate"
+          },
+          "reservation": {
+            "type": "string",
+            "title": "Reservation"
+          },
+          "signer_name": {
+            "type": "string",
+            "title": "Signer Name"
+          },
+          "signer_title": {
+            "type": "string",
+            "title": "Signer Title"
+          },
+          "footer": {
+            "type": "string",
+            "title": "Footer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "draft",
+          "notice_date",
+          "borrower_name",
+          "borrower_address",
+          "copies",
+          "lender_name",
+          "lender_address",
+          "loan_number",
+          "note_date",
+          "original_principal",
+          "lines",
+          "late_charges",
+          "total",
+          "cure_days",
+          "default_rate",
+          "reservation",
+          "signer_name",
+          "signer_title",
+          "footer"
+        ],
+        "title": "NoticeOut"
+      },
+      "NoticeSentIn": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "Certified mail",
+              "Courier",
+              "Hand delivery",
+              "Email and certified mail"
+            ],
+            "title": "Method"
+          },
+          "sent_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Sent On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "sent_on"
+        ],
+        "title": "NoticeSentIn"
+      },
       "OutreachOut": {
         "properties": {
           "id": {
@@ -5329,6 +6588,79 @@
           "items"
         ],
         "title": "PanelOut"
+      },
+      "PartyOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "organisation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisation"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "organisation",
+          "address",
+          "email"
+        ],
+        "title": "PartyOut"
+      },
+      "PastDueLineOut": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Due Date"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "due_date",
+          "amount"
+        ],
+        "title": "PastDueLineOut"
       },
       "PastDueOut": {
         "properties": {
@@ -6362,6 +7694,21 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "WithdrawIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "WithdrawIn"
       }
     }
   }

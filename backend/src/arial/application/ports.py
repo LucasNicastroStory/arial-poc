@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from arial.domain.brief import BriefPoint, Facts
+from arial.domain.default import Notice
 
 
 class Clock(Protocol):
@@ -186,3 +187,10 @@ class Writer(Protocol):
 
     def outreach(self, facts: Facts, rule: str | None) -> WrittenOutreach:
         """Draft an email for an alert rule (or a general one) from the facts only."""
+
+
+class NoticeRenderer(Protocol):
+    """Renders the notice of default (BR-404)."""
+
+    def pdf(self, n: Notice) -> bytes:
+        """Return the notice as PDF bytes."""

@@ -60,6 +60,23 @@ ROUTES: list[tuple[str, str, Action | None, dict[str, object] | None]] = [
     ("get", f"/loans/{U}/timeline", Action.LOAN_READ, None),
     ("get", f"/loans/{U}/audit", Action.AUDIT_READ, None),
     ("get", f"/loans/{U}/audit/export", Action.AUDIT_READ, None),
+    ("get", f"/loans/{U}/default-cases/preview", Action.LOAN_READ, None),
+    ("post", f"/loans/{U}/default-cases", Action.DEFAULT_INITIATE, {"reason": "abcdef"}),
+    ("get", "/default-cases", Action.LOAN_READ, None),
+    ("get", f"/default-cases/{U}", Action.LOAN_READ, None),
+    ("post", f"/default-cases/{U}/withdraw", Action.DEFAULT_INITIATE, {"reason": "abc"}),
+    (
+        "post",
+        f"/default-cases/{U}/decision",
+        Action.DEFAULT_DECIDE,
+        {"decision": "APPROVE", "reason": ""},
+    ),
+    (
+        "post",
+        f"/default-cases/{U}/notice-sent",
+        Action.DEFAULT_INITIATE,
+        {"method": "Courier", "sent_on": "2026-12-15"},
+    ),
     ("put", "/system/as-of", Action.AS_OF_WRITE, {"as_of": "2026-12-15"}),
     ("get", "/me", None, None),
 ]
@@ -110,4 +127,6 @@ def test_every_api_route_is_in_the_matrix(api: Api) -> None:
 
 def test_ops_analyst_is_the_only_intake_role() -> None:
     assert ROLE_ACTIONS[Action.INTAKE_WRITE] == {"ops_analyst"}
+    assert ROLE_ACTIONS[Action.DEFAULT_INITIATE] == {"collections"}
+    assert ROLE_ACTIONS[Action.DEFAULT_DECIDE] == {"credit_officer"}
     assert ROLE_ACTIONS[Action.AUDIT_READ] == {"credit_officer", "auditor"}
