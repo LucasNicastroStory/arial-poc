@@ -111,7 +111,7 @@ five files and the package shows as in progress.
 
 - [X] T038 [US1] Implement `start_from_queue` in `backend/src/arial/application/intake_service.py` (copies files into the document store, records `data-model.md` `intakes.queue_key`, audits `INTAKE_STARTED` and `DOCUMENT_UPLOADED`) (US-21, FR-113, FR-901)
 - [X] T039 [US1] Implement `GET /intake-queue` and `POST /intake-queue/{key}/start` in `backend/src/arial/api/routes/intake_queue.py` (US-21, FR-113)
-- [ ] T040 [US1] Run `make docs` and `pnpm gen:api`; implement the typed client in `frontend/src/api/client.ts` and the queue page (table, Start intake, status or loan link per package) in `frontend/src/features/intake/QueuePage.tsx` with a Vitest test in `frontend/src/features/intake/QueuePage.test.tsx` (US-21)
+- [X] T040 [US1] Run `make docs` and `pnpm gen:api`; implement the typed client in `frontend/src/api/client.ts` and the queue page (table, Start intake, status or loan link per package) in `frontend/src/features/intake/QueuePage.tsx` with a Vitest test in `frontend/src/features/intake/QueuePage.test.tsx` (US-21)
 
 **Checkpoint**: The queue works end to end.
 
@@ -133,7 +133,7 @@ guaranty; adding the late guaranty and resubmitting classifies only that file.
 
 - [X] T043 [US2] Implement create intake, the `DUPLICATE_REQUIRED_TYPE` document flag, upload (PDF signature and page count check, size limit, duplicate check on `data-model.md` `documents.sha256`), submit, background processing, retry, late files and confirm-type in `backend/src/arial/application/intake_service.py`, audited with model and prompt version for agent runs (US-01, US-02, FR-101 to FR-104, FR-114, FR-901, research R4)
 - [X] T044 [US2] Implement `POST /intakes`, `GET /intakes/{id}`, `POST /intakes/{id}/documents`, `/submit`, `/retry`, `/late-files` and `PATCH /intakes/{id}/documents/{document_id}` in `backend/src/arial/api/routes/intakes.py`, plus `GET /documents/{id}/file` and `/pages/{n}` in `backend/src/arial/api/routes/documents.py` (US-01, US-02)
-- [ ] T045 [US2] Implement the intake page (upload one file per request, document list with type, confidence and progress, completeness messages, late-arriving files with one Add action, Submit and Retry, polling while processing) in `frontend/src/features/intake/IntakePage.tsx` with a Vitest test (US-01, US-02, FR-114)
+- [X] T045 [US2] Implement the intake page (upload one file per request, document list with type, confidence and progress, completeness messages, late-arriving files with one Add action, Submit and Retry, polling while processing) in `frontend/src/features/intake/IntakePage.tsx` with a Vitest test (US-01, US-02, FR-114)
 
 **Checkpoint**: Intakes reach `DATA_REVIEW` or `INCOMPLETE` correctly.
 
@@ -154,7 +154,7 @@ text highlighted; resolving both enables activation.
 
 - [X] T047 [US3] Implement extraction storage with the source-text check (research R3) and flag persistence, and `resolve_flag` (confirm, correct, accept) with check re-runs, in `backend/src/arial/application/intake_service.py`, using `data-model.md` `extracted_fields.original_value` and `flags.resolution`, `flags.reason` (US-03, FR-105 to FR-108, FR-901)
 - [X] T048 [US3] Implement `GET /intakes/{id}/fields` and `POST /intakes/{id}/flags/{flag_id}/resolve` in `backend/src/arial/api/routes/intakes.py` (US-03, FR-107, FR-108)
-- [ ] T049 [US3] Implement the Data Review page (flag list first with reasons, all fields below, page viewer with highlight boxes scaled over the page image, Confirm, Correct and Accept-with-reason forms, Activate disabled while any flag is open) in `frontend/src/features/intake/ReviewPage.tsx`, `PageViewer.tsx` and `ResolveForm.tsx` with Vitest tests (US-03, FR-107, FR-109)
+- [X] T049 [US3] Implement the Data Review page (flag list first with reasons, all fields below, page viewer with highlight boxes scaled over the page image, Confirm, Correct and Accept-with-reason forms, Activate disabled while any flag is open) in `frontend/src/features/intake/ReviewPage.tsx`, `PageViewer.tsx` and `ResolveForm.tsx` with Vitest tests (US-03, FR-107, FR-109)
 
 **Checkpoint**: Every queue package can be reviewed as 04 section 6 describes.
 
@@ -175,7 +175,7 @@ fixture, and its ledger is linked.
 
 - [X] T051 [US4] Implement `decline` (reason required; `data-model.md` `intakes.decline_reason`; audit `INTAKE_DECLINED`) and `activate` (row lock, open-flag check, `NoteTerms`, contacts per data-model.md `contacts.role`, ledger link, `data-model.md` `loans.stage_evaluation` = `PENDING`, audit `LOAN_ACTIVATED`) in `backend/src/arial/application/intake_service.py`, and the loan summary with computed schedule in `backend/src/arial/application/loan_service.py` (US-04, FR-109 to FR-111, BR-201)
 - [X] T052 [US4] Implement `POST /intakes/{id}/activate` and `POST /intakes/{id}/decline` in `backend/src/arial/api/routes/intakes.py`, and `GET /loans` and `GET /loans/{id}` in `backend/src/arial/api/routes/loans.py` (US-04, FR-110)
-- [ ] T053 [US4] Add Decline with a required reason to the Data Review and intake pages, and implement the minimal loans list and loan summary page (key terms, contacts, documents, schedule table with principal and interest percents, ledger link or "No payment data" warning) in `frontend/src/features/loans/LoansPage.tsx` and `LoanSummaryPage.tsx` with Vitest tests; money shown from strings only (US-04, Constitution II)
+- [X] T053 [US4] Add Decline with a required reason to the Data Review and intake pages, and implement the minimal loans list and loan summary page (key terms, contacts, documents, schedule table with principal and interest percents, ledger link or "No payment data" warning) in `frontend/src/features/loans/LoansPage.tsx` and `LoanSummaryPage.tsx` with Vitest tests; money shown from strings only (US-04, Constitution II)
 
 **Checkpoint**: The P1 stories deliver the full intake demo (steps 2 to 5).
 
@@ -196,7 +196,7 @@ changing the as-of date updates the header for everyone.
 ### Implementation for User Story 5
 
 - [X] T056 [US5] Implement `GET /me` in `backend/src/arial/api/routes/users.py` and `PUT /system/as-of` in `backend/src/arial/api/routes/system.py` via `backend/src/arial/application/system_service.py` (FR-904, FR-905)
-- [ ] T057 [US5] Implement the header (as-of display and date control, user switcher defaulting to Marcus Oyelaran, both hidden outside demo mode), the acting-user context that sets `X-User-Id`, routes, and role-aware actions (hide what the role cannot do) in `frontend/src/app/` with Vitest tests (FR-903 to FR-905, Constitution IX)
+- [X] T057 [US5] Implement the header (as-of display and date control, user switcher defaulting to Marcus Oyelaran, both hidden outside demo mode), the acting-user context that sets `X-User-Id`, routes, and role-aware actions (hide what the role cannot do) in `frontend/src/app/` with Vitest tests (FR-903 to FR-905, Constitution IX)
 
 ---
 
@@ -214,7 +214,7 @@ export it.
 ### Implementation for User Story 6
 
 - [X] T059 [US6] Implement `GET /loans/{id}/audit` and `/audit/export` (events by loan or by the loan's intake, ordered by `data-model.md` `audit_events.id`) in `backend/src/arial/api/routes/audit.py` (US-05, FR-902)
-- [ ] T060 [US6] Implement the audit timeline tab and export button on the loan summary in `frontend/src/features/audit/AuditTimeline.tsx` with a Vitest test (US-05)
+- [X] T060 [US6] Implement the audit timeline tab and export button on the loan summary in `frontend/src/features/audit/AuditTimeline.tsx` with a Vitest test (US-05)
 
 ---
 
