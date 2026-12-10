@@ -52,6 +52,8 @@ def test_amounts_and_dates_are_found_in_any_format() -> None:
     assert [a.value for a in amounts_in(text)] == [Decimal("9785.64")] * 2
     assert {d.value for d in dates_in(text)} == {dt.date(2026, 12, 1)}
     assert len(dates_in(text)) == 3
+    first = amounts_in(text)[0]
+    assert text[first.start : first.end] == first.raw == "$9,785.64"
     assert display_date(dt.date(2027, 3, 1)) == "1 Mar 2027"
 
 

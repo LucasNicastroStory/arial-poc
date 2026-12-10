@@ -62,7 +62,7 @@ def test_portfolio_columns_filters_and_sorting(seeded: Api) -> None:
             e["totalPastDue"],
         ), key
         assert r["next_due_date"] == (e["next"]["due"] if e["next"] else None)
-        assert r["rm"]["name"] and r["open_alerts"] == 0
+        assert r["rm"]["name"] and r["open_alerts"] == len(e["alerts"])
     assert sorted(numbers(seeded.get("/loans?stage=DELINQUENT").json())) == [
         "4100-0264",
         "4100-0333",
@@ -72,7 +72,7 @@ def test_portfolio_columns_filters_and_sorting(seeded: Api) -> None:
     assert sorted(numbers(two)) == ["4100-0022", "4100-0141"]
     rm = rows[0]["rm"]["id"]
     assert all(r["rm"]["id"] == rm for r in seeded.get(f"/loans?rm={rm}").json()["rows"])
-    assert seeded.get("/loans?has_alerts=true").json()["rows"] == []
+    assert len(seeded.get("/loans?has_alerts=false").json()["rows"]) == 2  # F and J
     assert seeded.get("/loans?sort=colour").status_code == 422
     assert seeded.get("/loans?stage=HAPPY").status_code == 422
 

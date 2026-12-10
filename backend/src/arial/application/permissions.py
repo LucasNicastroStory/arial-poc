@@ -12,6 +12,10 @@ class Action(StrEnum):
     AUDIT_READ = "AUDIT_READ"
     AS_OF_WRITE = "AS_OF_WRITE"
     CONTACT_EDIT = "CONTACT_EDIT"
+    WORK_QUEUE = "WORK_QUEUE"
+    ALERT_ACT = "ALERT_ACT"
+    OUTREACH = "OUTREACH"
+    ALERT_EVALUATE = "ALERT_EVALUATE"
 
 
 ALL_ROLES = frozenset({"ops_analyst", "rm", "collections", "credit_officer", "auditor"})
@@ -23,6 +27,10 @@ ROLE_ACTIONS: dict[Action, frozenset[str]] = {
     Action.AUDIT_READ: frozenset({"credit_officer", "auditor"}),
     Action.AS_OF_WRITE: ALL_ROLES,
     Action.CONTACT_EDIT: frozenset({"ops_analyst", "rm", "collections"}),
+    Action.WORK_QUEUE: frozenset({"rm", "collections"}),
+    Action.ALERT_ACT: frozenset({"rm", "collections"}),  # and only the owner role (BR-304)
+    Action.OUTREACH: frozenset({"rm", "collections"}),
+    Action.ALERT_EVALUATE: ALL_ROLES,
 }
 
 

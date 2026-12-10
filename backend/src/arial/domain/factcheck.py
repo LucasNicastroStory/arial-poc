@@ -61,10 +61,12 @@ class FoundDate(Found):
 
 
 def amounts_in(text: str) -> list[FoundAmount]:
-    return [
-        FoundAmount(m.group(0).strip(), m.start(), m.end(), Decimal(m.group(1).replace(",", "")))
-        for m in _AMOUNT.finditer(text)
-    ]
+    out = []
+    for m in _AMOUNT.finditer(text):
+        raw = m.group(0).strip()
+        start = m.start() + m.group(0).index(raw)
+        out.append(FoundAmount(raw, start, start + len(raw), Decimal(m.group(1).replace(",", ""))))
+    return out
 
 
 def _date(y: str, mo: int, d: str) -> dt.date | None:

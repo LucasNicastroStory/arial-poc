@@ -17,7 +17,9 @@ def test_loan_c_timeline_and_export(api: Api) -> None:
     auditor = api.as_("u-aud-01")
     events = auditor.get(f"/loans/{loan['id']}/audit").json()
     actions = [e["action"] for e in events]
-    assert actions[0] == "INTAKE_STARTED" and actions[-1] == "LOAN_ACTIVATED"
+    assert actions[0] == "INTAKE_STARTED"
+    activated = actions.index("LOAN_ACTIVATED")
+    assert set(actions[activated + 1 :]) == {"ALERT_OPENED"}  # AL-03 and AL-07 (F3)
     for expected in (
         "DOCUMENT_UPLOADED",
         "INTAKE_SUBMITTED",

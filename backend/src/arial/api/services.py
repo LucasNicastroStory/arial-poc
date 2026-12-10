@@ -8,11 +8,14 @@ import uuid
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session
 
+from arial.application.alert_service import AlertService, open_counts
 from arial.application.audit import Actor, AuditWriter
 from arial.application.intake_service import Adapters, IntakeService
 from arial.application.loan_service import LoanService
+from arial.application.outreach_service import OutreachService
 from arial.application.ports import Clock
 from arial.bootstrap import Container
+from arial.config import Settings
 
 log = logging.getLogger("arial.intake")
 
@@ -26,7 +29,25 @@ def intake_service(session: Session, c: Container, request_id: str | None = None
 
 
 def loan_service(session: Session, c: Container, clock: Clock) -> LoanService:
-    return LoanService(session, c.ledger, clock)
+    return LoanService(session, c.ledger, clock, open_alerts=lambda ids: open_counts(session, ids))
+
+
+def alert_service(session: Session, c: Container, clock: Clock) -> AlertService:
+    return AlertService(session, loan_service(session, c, clock))
+
+
+def outreach_service(
+    session: Session, c: Container, clock: Clock, settings: Settings
+) -> OutreachService:
+    loans = loan_service(session, c, clock)
+    return OutreachService(
+        session,
+        loans,
+        AlertService(session, loans),
+        c.writer,
+        c.mailer,
+        settings.arial_lender_name,
+    )
 
 
 def run_processing(engine: Engine, c: Container, intake_id: uuid.UUID, actor_id: str) -> None:

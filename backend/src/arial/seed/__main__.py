@@ -20,6 +20,8 @@ def main() -> int:
     done, present = len(result.activated), len(result.skipped)
     print(f"[arial] seed loans: {done} activated, {present} already present")
     print(f"[arial] seed default cases: {len(result.cases)} added")
+    print(f"[arial] seed communications: {result.communications} added")
+    print(f"[arial] alerts evaluated for {result.alerts} loans")
     for key, reason in result.failed:
         print(f"[arial] seed loan {key} not loaded: {reason}", file=sys.stderr)
     return 1 if result.failed else 0

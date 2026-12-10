@@ -77,6 +77,11 @@ CONTACT_ROLES = (
 )
 CONTACT_ORIGINS = ("EXTRACTED", "USER")
 DEFAULT_CASE_STATUSES = ("PENDING_APPROVAL", "APPROVED", "REJECTED", "WITHDRAWN")
+ALERT_STATUSES = ("OPEN", "SNOOZED", "ACTIONED", "DISMISSED", "SUPERSEDED", "RESOLVED")
+SEVERITIES = ("INFO", "WARNING", "HIGH", "CRITICAL")
+CHANNELS = ("EMAIL", "CALL")
+CALL_OUTCOMES = ("REACHED", "LEFT_VOICEMAIL", "NO_ANSWER", "PROMISE_TO_PAY", "DISPUTE")
+OUTREACH_STATUSES = ("DRAFT", "SENT")
 MAX_FILE_BYTES = 25 * 1024 * 1024
 
 
@@ -263,6 +268,7 @@ class Loan(Base):
     activated_by: Mapped[str] = mapped_column(String, nullable=False)
     activated_at: Mapped[dt.datetime] = _now()
     stage_evaluation: Mapped[str] = mapped_column(String, nullable=False, default="PENDING")
+    activated_on: Mapped[dt.date | None] = mapped_column(Date)  # as-of date at activation
 
 
 class Contact(Base):
@@ -386,3 +392,103 @@ class SystemSettings(Base):
     as_of_date: Mapped[dt.date | None] = mapped_column(Date)
     updated_by: Mapped[str | None] = mapped_column(String)
     updated_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Alert(Base):
+    """One alert per (rule, loan, anchor), ever (BR-303)."""
+
+    __tablename__ = "alerts"
+    __table_args__ = (
+        UniqueConstraint("rule", "loan_id", "anchor", name="alerts_one_per_key"),
+        CheckConstraint(_in("status", ALERT_STATUSES), name="alerts_status_allowed"),
+        CheckConstraint(_in("severity", SEVERITIES), name="alerts_severity_allowed"),
+        CheckConstraint(_in("owner_role", ROLES), name="alerts_owner_allowed"),
+        Index("alerts_owner_status", "owner_role", "status"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    loan_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("loans.id"), nullable=False)
+    rule: Mapped[str] = mapped_column(String, nullable=False)
+    anchor: Mapped[str] = mapped_column(String, nullable=False)
+    severity: Mapped[str] = mapped_column(String, nullable=False)
+    owner_role: Mapped[str] = mapped_column(String, nullable=False)
+    status: Mapped[str] = mapped_column(String, nullable=False, default="OPEN")
+    due_on: Mapped[dt.date] = mapped_column(Date, nullable=False)
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    figures: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
+    opened_on: Mapped[dt.date] = mapped_column(Date, nullable=False)
+    closed_on: Mapped[dt.date | None] = mapped_column(Date)
+    snoozed_until: Mapped[dt.date | None] = mapped_column(Date)
+    status_reason: Mapped[str | None] = mapped_column(Text)
+    actioned_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    outreach_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
+    communication_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
+    created_at: Mapped[dt.datetime] = _now()
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class Communication(Base):
+    """An email sent or a call logged (FR-308)."""
+
+    __tablename__ = "communications"
+    __table_args__ = (
+        CheckConstraint(_in("channel", CHANNELS), name="communications_channel_allowed"),
+        CheckConstraint(
+            "outcome IS NULL OR " + _in("outcome", CALL_OUTCOMES),
+            name="communications_outcome_allowed",
+        ),
+        CheckConstraint(
+            "outcome IS DISTINCT FROM 'PROMISE_TO_PAY' "
+            "OR (promise_date IS NOT NULL AND promise_amount > 0)",
+            name="communications_promise_complete",
+        ),
+        CheckConstraint(
+            "to_address IS NULL OR to_address LIKE '%.example'",
+            name="communications_to_synthetic",
+        ),
+        Index("communications_loan", "loan_id", "occurred_on"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    loan_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("loans.id"), nullable=False)
+    channel: Mapped[str] = mapped_column(String, nullable=False)
+    occurred_on: Mapped[dt.date] = mapped_column(Date, nullable=False)
+    by_user: Mapped[str] = mapped_column(ForeignKey("users.id"), nullable=False)
+    contact_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("contacts.id"))
+    to_address: Mapped[str | None] = mapped_column(String)
+    cc: Mapped[str | None] = mapped_column(String)
+    subject: Mapped[str | None] = mapped_column(Text)
+    body: Mapped[str | None] = mapped_column(Text)
+    outcome: Mapped[str | None] = mapped_column(String)
+    notes: Mapped[str | None] = mapped_column(Text)
+    promise_date: Mapped[dt.date | None] = mapped_column(Date)
+    promise_amount: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
+    alert_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("alerts.id"))
+    message_id: Mapped[str | None] = mapped_column(String)
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class Outreach(Base):
+    """An AG-04 draft and, once sent, its link to the communication (US-16, BR-305)."""
+
+    __tablename__ = "outreach"
+    __table_args__ = (
+        CheckConstraint(_in("status", OUTREACH_STATUSES), name="outreach_status_allowed"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    loan_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("loans.id"), nullable=False)
+    alert_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("alerts.id"))
+    contact_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("contacts.id"), nullable=False)
+    status: Mapped[str] = mapped_column(String, nullable=False, default="DRAFT")
+    subject: Mapped[str] = mapped_column(Text, nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    facts: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    confirmed: Mapped[list[str]] = mapped_column(JSONB, nullable=False, default=list)
+    model_id: Mapped[str] = mapped_column(String, nullable=False)
+    model_version: Mapped[str] = mapped_column(String, nullable=False)
+    prompt_version: Mapped[str] = mapped_column(String, nullable=False)
+    created_by: Mapped[str] = mapped_column(ForeignKey("users.id"), nullable=False)
+    created_at: Mapped[dt.datetime] = _now()
+    sent_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    communication_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("communications.id"))
