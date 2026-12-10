@@ -6,6 +6,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+
+F4 Default management (`specs/005-default-management/`).
+
+### Added
+
+- Default tab on Loan 360 for loans in default review or later: eligibility (BR-401), the
+  evidence (past-due installments, late charges, total, cure period, default rate, notice
+  parties) and a draft notice preview. Collections initiate with an internal reason.
+- Maker-checker (BR-402): only a credit officer who did not initiate the case can approve or
+  reject it; the initiator can withdraw their own pending case. Only a pending case can change
+  (BR-403), and repeating a transition changes nothing.
+- On approval the loan is in default, the notice of default (BR-404) is generated as a PDF dated
+  and signed on the approval date, stored with the loan's documents, the delinquency and
+  broken-promise alerts are superseded and AL-10 opens (BR-405). Marking the notice sent, with the
+  method and date, actions AL-10.
+- My Work for the credit officer: default cases awaiting a decision, oldest first.
+- The audit timeline names every F3 and F4 action.
+
+### Fixed
+
+- Amount detection in the fact check scans linearly, so edited outreach text cannot cause slow
+  matching (CodeQL `py/polynomial-redos`).
+
 ## [0.4.0] - 2026-12-10
 
 F3 Journey stages, alerts and outreach (`specs/004-alerts-outreach/`).

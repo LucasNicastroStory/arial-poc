@@ -3,7 +3,7 @@
 How to run the ARIAL demo, reset it between runs, and recover when something goes wrong. The demo
 script follows `docs/spec-inputs/04-poc-scope-and-demo-data.md` section 8. F1 covers steps 2 to 5
 (the Loan C intake) and the optional steps 18 and 19; F2 covers steps 1, 7 and 8; F3 covers
-steps 6, 9 to 11 and 16. Steps 12 to 15 arrive with F4.
+steps 6, 9 to 11 and 16; F4 covers steps 12 to 15 and 17.
 
 ## The day before
 
@@ -54,9 +54,21 @@ Then switch the header user to **Dana Whitfield** (relationship manager):
 | 11 | On Loan C's AL-07, **Log call** → Outcome **Reached**, notes "Wants to discuss renewal in January" → **Log call** | The call is on the timeline |
 | 16 (optional) | Header **Change** → 12 Jan 2027 → **Set**, open Loan C | Loan C is **Delinquent** with AL-04. Set the date back to 15 Dec 2026 afterwards |
 
-To show the audit trail, switch the header user to Samuel Achterberg (auditor) or Priya Raman
-(credit officer), open the loan and choose the **Audit** tab. The operations analyst has no Audit
-tab, by design.
+Then the default on Loan B (Saguaro Ridge Logistics LLC). Switch users in the header as shown:
+
+| Step | User | Do | Expect |
+|---|---|---|---|
+| 12 | Tomas Herrera (collections) | **My work** → on Loan B's AL-06, click **Saguaro Ridge Logistics LLC** | **Default review**, 105 DPD, total past due 161,364.38. The **Timeline** tab shows four prior contacts |
+| 13 | Tomas Herrera | **Default** tab. Enter an internal reason → **Initiate default** → **Open the case** | Before: "Eligible for default", installments #15 to #18, late charges 11,257.98, total 161,364.38, 10-day cure period, 13.10% default rate, and the draft notice. After: **Pending approval**, stage **Default pending approval**, and no Approve button for the initiator |
+| 14 | Priya Raman (credit officer) | **My work**: two cases, Bajada Hospitality Group LLC (Loan H, seeded) and Saguaro Ridge Logistics LLC. **Open case** on Saguaro → **Approve default** | **Approved**, stage **In default**, the notice dated 15 Dec 2026 and signed by Priya Raman, **Download PDF**. The PDF is also under the loan's **Documents**. AL-06 is superseded and AL-10 opens, due 17 Dec 2026 |
+| 15 | Tomas Herrera | **My work** → on AL-10, **Open default case** → Method **Certified mail**, Date sent 15 Dec 2026 → **Mark notice sent** | "15 Dec 2026 by Certified mail"; AL-10 is **Actioned** |
+| 17 | Samuel Achterberg (auditor) | Open Loan B → **Audit** tab → **Export JSON** | Every agent run, user action, alert change and default step, oldest first |
+
+Only collections can initiate, withdraw (their own case) and mark the notice sent; only a credit
+officer who did not initiate the case can approve or reject it.
+
+The credit officer and the auditor see the **Audit** tab; the operations analyst does not, by
+design.
 
 ## Between runs
 
