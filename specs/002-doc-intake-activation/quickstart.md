@@ -81,3 +81,77 @@ Set `ARIAL_LLM_MODE=live`, `ARIAL_MODEL` and Google Cloud credentials in `.env`,
 Start Tonto Basin Timber Co. Expect classification and extraction from the model within 3 minutes
 (NFR-01), every field's source text found on its page, and audit entries naming the model.
 Not run in CI.
+
+## Results, 2026-12-10
+
+Run on a fresh `docker compose down -v` and `up` (the same as `make reset`), recorded mode, as-of
+15 Dec 2026. Sections 1 to 5 were driven through the API with every expectation above checked in
+code; the browser side of sections 2, 3 and 5 is covered by the Playwright tests in section 6.
+**59 of 59 checks passed.**
+
+| Section | Passed | Checks |
+|---|---|---|
+| 1 Seeded portfolio | 5 of 5 | ten active loans A, B, D to K; all ACTIVE; every schedule row of the 10 seeded loans equals its fixture CSV (660 rows); make seed again: still ten loans; make seed again: no new audit entries |
+| 2 Loan C | 19 of 19 | six packages; newest first; Verde Canyon row; no problem hints in the queue row; submit -> INCOMPLETE (0.8s); incomplete message names the guarantor; late file added; resubmit -> DATA_REVIEW; exactly two flags; grace period 10 days, 0.84, note page 2, highlighted; insured name on the insurance certificate; activate refused while flags open; activate after resolving; loan 4100-0117 ACTIVE, ledger linked; installments 1-59 are 9,319.66; installment 60 is 1,079,183.97 due 2027-03-01; stage evaluation pending (F3); queue row links to the loan; cannot start again |
+| 3 Queue packages | 16 of 16 | L: no flags; L: activates; M: one INSTALLMENT_MISMATCH at 16458.23; M: flag clears and activates; N: two UNSUPPORTED (rate type, day count); N: only CORRECT allowed; N: confirm and accept refused; N: activate refused; N: decline without reason refused; N: decline with reason -> DECLINED; N: package waits again; O: one AMOUNT_MISMATCH 1250000.00; O: flag clears and activates; P: no flags; P: activates; portfolio now 15 loans (10 + C, L, M, O, P) |
+| 4 Upload path | 7 of 7 | txt renamed .pdf refused: Not a PDF; 26 MB refused: over 25 MB; duplicate refused; package A classified from recordings; activation refused: 4100-0231 already exists (FR-111); unknown PDF fails with no recording; retry offered; retry accepted |
+| 5 Roles, as-of, audit | 12 of 12 | RM menu has no intake queue (no INTAKE_READ); RM: queue API 403; RM: intake API 403; RM: loan summary opens; as-of change seen by every user; as-of switched back; agent runs: 7 AG-01 + extraction runs, model 'recorded', prompt versions; audit is in time order; accepted flag reason recorded; export = same events as JSON; credit officer can read audit; ops analyst: audit API 403 |
+
+Section 6: `make test` passed (backend 233 tests, overall coverage 91%, domain 98% against a 95%
+gate; frontend 16 tests). `make e2e` passed 8 of 8: Loan C end to end with both recorded-mode runs
+under 5 seconds, M, N, two permission tests, two shell tests, and axe WCAG 2.1 AA on the queue,
+intake, Data Review and loan pages.
+
+Section 7 (live mode) was not run: it needs Google Cloud credentials. It stays a manual rehearsal
+step before the client demo.
+
+Notes:
+
+- Flags raised by the checks are recorded in the `CHECKS_RUN` audit event (its `open_flags`), and
+  each resolution as `FLAG_RESOLVED` with its reason. There is no separate event per raised flag;
+  the timeline still reconstructs every step in order (SC-006).
+- Any role can change the as-of date, in demo mode only, as `contracts/permissions.md` specifies.
+- Upload edge cases (section 4) were checked through the API and the integration tests, not by
+  clicking through the browser.
+
+## Traceability
+
+Every requirement in scope, the tests that prove it, and the success criteria it supports. Paths
+are relative to `backend/tests/` (pytest), `frontend/src/` (Vitest) or `frontend/e2e/` (Playwright).
+
+| ID | Requirement (short) | Tests |
+|---|---|---|
+| US-21, FR-113 | Pick a package from the queue | `integration/test_intake_queue.py`, `features/intake/QueuePage.test.tsx`, `intake-c.spec.ts` |
+| US-01, FR-101 | 1 to 20 PDFs, 25 MB each | `integration/test_uploads.py` |
+| FR-102 | SHA-256, reject duplicates | `integration/test_uploads.py` |
+| US-02, FR-103 | Classify each document | `unit/agents/test_agents.py`, `integration/test_submit.py` |
+| FR-104, BR-101 | Completeness, stop at INCOMPLETE | `unit/domain/test_completeness.py`, `unit/domain/test_checks_fixtures.py`, `integration/test_submit.py`, `intake-c.spec.ts` |
+| FR-114 | Add late-arriving files | `integration/test_submit.py`, `intake-c.spec.ts` |
+| FR-105 | Extract fields with source text and page | `unit/agents/test_agents.py`, `integration/test_review.py` |
+| FR-106, BR-103 | Cross-document consistency checks | `unit/domain/test_checks.py`, `unit/domain/test_names.py`, `unit/domain/test_checks_fixtures.py` |
+| BR-102 | Confidence thresholds | `unit/domain/test_checks.py`, `integration/test_review.py`, `features/intake/IntakePage.test.tsx` |
+| BR-104 | Unsupported terms | `unit/domain/test_checks.py`, `integration/test_review.py`, `intake-m-n.spec.ts` |
+| US-03, FR-107 | Flagged first, source page beside the field | `unit/adapters/test_pages.py`, `integration/test_review.py`, `features/intake/ReviewPage.test.tsx`, `intake-c.spec.ts` |
+| FR-108 | Keep the original value on correction | `integration/test_review.py` (M correction), `features/intake/ReviewPage.test.tsx` |
+| FR-109 | Block activation while flags are open | `integration/test_review.py`, `integration/test_activation.py`, `intake-c.spec.ts`, `intake-m-n.spec.ts` |
+| US-04, FR-110, BR-201 | Schedule at activation, ledger link | `unit/domain/test_schedule_golden.py`, `unit/domain/test_schedule_properties.py`, `integration/test_activation.py`, `contract/test_ledger_adapter.py`, `features/loans/LoanSummaryPage.test.tsx` |
+| FR-111 | Reject a duplicate loan number | `integration/test_activation.py` |
+| US-05, FR-901 | Append-only audit for every action | `integration/test_audit_immutable.py`, `integration/test_audit_timeline.py`, `integration/test_review.py` |
+| FR-902 | Audit timeline and JSON export | `integration/test_audit_timeline.py`, `permissions.spec.ts` |
+| FR-903 | Permissions enforced in the API | `integration/test_permissions.py` (every route and role), `permissions.spec.ts` |
+| FR-904 | As-of date from the clock port | `integration/test_system.py`, `integration/test_health.py` |
+| FR-905 | Demo user switcher, demo mode only | `integration/test_system.py`, `integration/test_permissions.py`, `app/Shell.test.tsx` |
+| NFR-07 | WCAG 2.1 AA | `a11y.spec.ts` |
+| Platform | Idempotent POSTs | `integration/test_idempotency.py` |
+| US-7 | Seeded portfolio through intake | `integration/test_seed_portfolio.py` |
+
+| Success criterion | Proved by |
+|---|---|
+| SC-001 Loan C taken from queue to active | `intake-c.spec.ts` (with 5-second recorded-mode timing); results section 2 |
+| SC-002 Flags match the expected review items for all six packages | `unit/domain/test_checks_fixtures.py`, `integration/test_review.py`; results section 3 |
+| SC-003 Schedules match the expected files | `unit/domain/test_schedule_golden.py` (all sixteen); results section 1 (660 rows of the ten seeded loans) |
+| SC-004 Pinal Agritech cannot be activated | `integration/test_activation.py`, `intake-m-n.spec.ts`; results section 3 |
+| SC-005 Every restricted action refused for every role without it | `integration/test_permissions.py`, `permissions.spec.ts`; results section 5 |
+| SC-006 Audit export reconstructs the intake in order | `integration/test_audit_timeline.py`; results section 5 |
+| SC-007 Reset gives ten active loans and six waiting packages | `integration/test_seed_portfolio.py`, `shell.spec.ts`; results sections 1 and 2 |
+| SC-008 No field keyed by hand to activate | `integration/test_seed_portfolio.py` (ten loans with no edits), `integration/test_review.py`; results sections 2 and 3 (only confirmations, two corrections and one accepted reason) |
