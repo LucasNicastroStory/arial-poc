@@ -17,13 +17,19 @@ stateDiagram-v2
     EXTRACTING --> INCOMPLETE: guaranty missing for a named guarantor (BR-101)
     EXTRACTING --> DATA_REVIEW: extraction and checks done
     DATA_REVIEW --> ACTIVE: all flags resolved and activated
+    UPLOADED --> DECLINED: declined with a reason
+    CLASSIFICATION_REVIEW --> DECLINED: declined with a reason
+    INCOMPLETE --> DECLINED: declined with a reason
+    DATA_REVIEW --> DECLINED: declined with a reason
     ACTIVE --> [*]
+    DECLINED --> [*]
 ```
 
 `CLASSIFICATION_REVIEW` is the pause US-02 needs ("confirm or change the document type before
 extraction runs"); it does not appear in 03's diagram, which shows only the main path. Any
 processing state can also show a failed document with a Retry action (NFR-08); the intake status
-does not change on failure.
+does not change on failure. `DECLINED` (Constitution I) is reachable from any non-processing state
+before `ACTIVE` and needs a reason; it frees the queue package to be started again.
 
 ## Tables
 
@@ -33,11 +39,12 @@ does not change on failure.
 |---|---|---|
 | `id` | uuid | |
 | `status` | text | One of the lifecycle states above (check constraint) |
-| `queue_key` | text null | Package key (`A` to `P`) when started from the queue; unique among non-null values so a package starts once |
+| `queue_key` | text null | Package key (`A` to `P`) when started from the queue; unique among intakes that are not `DECLINED` (partial unique index), so a package has at most one live intake |
 | `created_by` | text | User ID, or `seed` |
 | `created_at` | timestamptz | |
 | `submitted_at` | timestamptz null | First submission; late files become available after it |
 | `loan_id` | uuid null | Set on activation |
+| `declined_by`, `declined_at`, `decline_reason` | text null, timestamptz null, text null | All set together; reason required (at least 3 characters) |
 | `completeness` | jsonb | Latest report: `{required: [...], found: [...], missing: [{type, reason}]}` |
 
 ### `documents`
@@ -142,11 +149,11 @@ insurance agent (certificate), bank RM (application `rm_name`, linked to the see
 | `occurred_at` | timestamptz | |
 | `actor_type` | text | `USER`, `AGENT`, `SYSTEM` |
 | `actor_id` | text | User ID, agent ID (`AG-01`, `AG-02`), or `seed` / `system` |
-| `action` | text | For example `INTAKE_STARTED`, `DOCUMENT_UPLOADED`, `DOCUMENT_CLASSIFIED`, `FIELDS_EXTRACTED`, `CHECKS_RUN`, `FLAG_RESOLVED`, `FIELD_CORRECTED`, `LATE_FILES_ADDED`, `LOAN_ACTIVATED`, `AS_OF_CHANGED` |
+| `action` | text | For example `INTAKE_STARTED`, `INTAKE_DECLINED`, `DOCUMENT_UPLOADED`, `DOCUMENT_CLASSIFIED`, `FIELDS_EXTRACTED`, `CHECKS_RUN`, `FLAG_RESOLVED`, `FIELD_CORRECTED`, `LATE_FILES_ADDED`, `LOAN_ACTIVATED`, `AS_OF_CHANGED` |
 | `intake_id`, `loan_id` | uuid null | |
 | `entity`, `entity_id` | text | |
 | `before`, `after` | jsonb null | Input and output references or values |
-| `model_id`, `prompt_version` | text null | Agent events only; `recorded:<prompt>` in recorded mode |
+| `model_id`, `model_version`, `prompt_version` | text null | Agent events only (Constitution IV). Live mode: the model ID from `ARIAL_MODEL` and the version the API reports. Recorded mode: `recorded` for both, because the recordings carry no model metadata, plus the recording path in `after` |
 | `request_id` | text null | |
 
 A trigger raises on `UPDATE` and `DELETE`; the repository has insert and select only. On

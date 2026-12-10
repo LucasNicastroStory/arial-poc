@@ -81,7 +81,8 @@ components:
       required: [id, status, documents, late_files_available, completeness, open_flags, can_activate]
       properties:
         id: { type: string, format: uuid }
-        status: { type: string, enum: [UPLOADED, CLASSIFYING, CLASSIFICATION_REVIEW, INCOMPLETE, EXTRACTING, DATA_REVIEW, ACTIVE] }
+        status: { type: string, enum: [UPLOADED, CLASSIFYING, CLASSIFICATION_REVIEW, INCOMPLETE, EXTRACTING, DATA_REVIEW, ACTIVE, DECLINED] }
+        decline_reason: { type: [string, "null"] }
         queue_key: { type: [string, "null"] }
         borrower: { type: [string, "null"] }
         documents: { type: array, items: { $ref: "#/components/schemas/Document" } }
@@ -193,6 +194,7 @@ components:
         before: {}
         after: {}
         model_id: { type: [string, "null"] }
+        model_version: { type: [string, "null"] }
         prompt_version: { type: [string, "null"] }
 paths:
   /me:
@@ -269,6 +271,12 @@ paths:
       summary: Create the loan (FR-109 to FR-111). 409 if any flag is open or the loan number exists
       parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
       responses: { "201": { description: Loan summary, content: { application/json: { schema: { $ref: "#/components/schemas/LoanSummary" } } } }, "409": { $ref: "#/components/responses/Problem" } }
+  /intakes/{intake_id}/decline:
+    post:
+      summary: Decline an intake that is not active, with a required reason (Constitution I)
+      parameters: [{ $ref: "#/components/parameters/IntakeId" }, { $ref: "#/components/parameters/UserId" }, { $ref: "#/components/parameters/IdempotencyKey" }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [reason], properties: { reason: { type: string, minLength: 3 } } } } } }
+      responses: { "200": { description: Intake }, "409": { $ref: "#/components/responses/Problem" }, "422": { $ref: "#/components/responses/Problem" } }
   /documents/{document_id}/file:
     get:
       summary: Stream the PDF

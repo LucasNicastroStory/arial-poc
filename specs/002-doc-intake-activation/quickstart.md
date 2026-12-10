@@ -42,7 +42,7 @@ Run on a clean checkout after F1 is built. Endpoints are in
 |---|---|---|---|
 | Tonto Basin Timber Co. (L) | No flags | Activate | Active |
 | Superstition Brewing Company (M) | One flag: stated installment 16,458.23 vs computed 16,548.23 | Correct to 16,548.23 | Flag clears; activate |
-| Pinal Agritech LLC (N) | Two `UNSUPPORTED` flags: rate type, day count | Try confirm or accept | Not offered; Activate stays disabled |
+| Pinal Agritech LLC (N) | Two `UNSUPPORTED` flags: rate type, day count | Try confirm or accept, then Decline with a reason | Confirm and accept not offered; Activate stays disabled; Decline without a reason is refused, with one it ends at `DECLINED` and the package waits again |
 | Cave Creek Fitness Clubs Inc. (O) | One flag: agreement loan amount 1,250,000.00 vs note principal 1,150,000.00 | Correct the agreement amount to 1,150,000.00 | Flag clears; activate |
 | Salt River Print Works Inc. (P) | No flags | Activate | Active |
 
@@ -59,7 +59,7 @@ Run on a clean checkout after F1 is built. Endpoints are in
 
 ## 5. Roles, as-of, audit (User Stories 5 and 6)
 
-1. Switch to Dana Whitfield (RM). Expect no Start intake button; a direct API call returns 403.
+1. Switch to Dana Whitfield (RM). Expect no intake queue in the menu; direct API calls to the queue or an intake return 403, while loan summaries open.
 2. Change the as-of date to 2027-01-12. Expect the header to update for every user; switch back to
    2026-12-15.
 3. Switch to Samuel Achterberg (auditor). Open loan 4100-0117, Audit. Expect every step from

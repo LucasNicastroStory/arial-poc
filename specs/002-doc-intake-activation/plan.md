@@ -57,10 +57,10 @@ Uploads up to 25 MB per file, 20 files per intake. Recorded mode needs no networ
 
 | Principle | F1 relevance | How the plan complies | Status |
 |---|---|---|---|
-| I. People decide, agents prepare | High | Agents only classify and extract. Every flag is resolved by a person (or by actor `seed` for seed data, audited as such). Activation is a person's action. Every resolution offers confirm, correct, or accept with a required reason | Pass |
+| I. People decide, agents prepare | High | Agents only classify and extract. Every flag is resolved by a person (or by actor `seed` for seed data, audited as such). Activation is a person's action, and an intake can instead be declined with a required reason. Every flag resolution offers confirm, correct, or accept with a required reason | Pass |
 | II. Deterministic numbers | High | BR-201 schedule and every BR-103 comparison run in `domain/` with `Decimal`, round-half-up in one helper. Agents never compute figures. Money is a decimal string in JSON | Pass |
 | III. Time is an input | Medium | As-of date reaches the domain only through the `Clock` port; demo changes are stored and read through the port | Pass |
-| IV. Everything is traceable | High | Every field keeps document, page and source text; the source text is verified on its page. Every agent run, user action and correction is audited in the same transaction, with model and prompt version. Audit table is insert-only with a database trigger | Pass |
+| IV. Everything is traceable | High | Every field keeps document, page and source text; the source text is verified on its page. Every agent run, user action and correction is audited in the same transaction, with model name, model version and prompt version. Audit table is insert-only with a database trigger | Pass |
 | V. Uncertainty is surfaced | High | BR-102 thresholds, BR-103 checks and BR-104 unsupported flags route to a person. Activation is blocked while any flag is open; unsupported flags cannot be accepted | Pass |
 | VI. Generated text is checked | Low | F1 generates no borrower-facing text | N/A |
 | VII. Synthetic data, safe outputs | Medium | Only the synthetic seed PDFs exist to process; recorded mode sends nothing anywhere, and live mode sends only those PDFs to the model. The F0 mail and environment guards stay in force | Pass |

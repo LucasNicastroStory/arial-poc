@@ -173,6 +173,10 @@ ledger transactions linked.
 6. **Given** any activated loan, **Then** its record holds the confirmed field values, its contacts
    (borrower primary and secondary, borrower notice, guarantors, insurance agent, bank RM), links to
    its source documents and the ledger link, and an analyst can open a summary of it.
+7. **Given** an intake I should not activate (for example Pinal Agritech LLC, whose terms are
+   unsupported), **When** I decline it with a reason, **Then** its status becomes `DECLINED`, the
+   reason is audited, and the queue shows the package as waiting again so it can be restarted
+   later. Declining without a reason is refused (Constitution I).
 
 ---
 
@@ -194,10 +198,10 @@ date.
    app starts as Marcus Oyelaran (ops analyst), and choosing another user makes every following
    action run as that user. A request that does not name a known user is refused.
 2. **Given** a user without the right role, **When** they try an action, **Then** ARIAL refuses it,
-   even if the request does not come from the web app. In F1, only the ops analyst can start an
-   intake from the queue, upload documents, resolve flags and activate; every role can view intakes
-   and loan summaries; only the credit officer and the auditor can view and export the audit
-   timeline.
+   even if the request does not come from the web app. In F1, only the ops analyst can see the
+   queue and intakes, start an intake, upload documents, resolve flags, activate or decline; every
+   role can view loan summaries and their documents; only the credit officer and the auditor can
+   view and export the audit timeline.
 3. **Given** demo mode, **When** any user changes the as-of date in the header, **Then** the new
    date applies to everyone at once, every calculation uses it, and the change is audited. A reset
    returns it to the configured date (2026-12-15).
@@ -341,7 +345,8 @@ F1 also applies **BR-201** (contractual schedule, from 02 section 12.2), because
 for a named guarantor. Adding files to an `INCOMPLETE` intake and resubmitting returns it to
 `CLASSIFYING` for the new files only (03 section 7.1). When a classification falls below the
 BR-102 threshold, the intake pauses at `CLASSIFICATION_REVIEW` until a person confirms or changes
-the type, then extraction runs (US-02).
+the type, then extraction runs (US-02). Any intake that is not yet `ACTIVE` can be declined with a
+reason, which ends it at `DECLINED` (Constitution I: every decision point offers decline).
 
 ### Resolving a flag
 
@@ -361,8 +366,8 @@ From 02 section 11, for the actions that exist in F1:
 
 | Action | Ops Analyst | RM | Collections | Credit Officer | Auditor |
 |---|---|---|---|---|---|
-| Start an intake from the queue, upload documents, resolve flags, activate | Yes | | | | |
-| View intakes and loan summaries | Yes | Yes | Yes | Yes | Yes |
+| Start an intake from the queue, upload documents, resolve flags, activate or decline (02 section 11; viewing the queue and intakes goes with it, as in 03 section 9) | Yes | | | | |
+| View loan summaries and their documents | Yes | Yes | Yes | Yes | Yes |
 | View and export the audit timeline | | | | Yes | Yes |
 | Change the as-of date (demo mode only) | Yes | Yes | Yes | Yes | Yes |
 
@@ -371,7 +376,7 @@ From 02 section 11, for the actions that exist in F1:
 - **Intake queue package**: A loan package waiting for intake: key, borrower, loan number,
   principal, the files available on arrival, files that arrive later, date received, source, and an
   optional note (02 section 10.4). Read from the seed files in the POC.
-- **Intake**: One attempt to turn a package into a loan: its status, the package it came from (if
+- **Intake**: One attempt to turn a package into a loan (ending `ACTIVE` or `DECLINED`): its status, the package it came from (if
   any), who started it, and its documents, fields, flags and completeness report.
 - **Intake document**: One uploaded file: name, size, SHA-256 hash, detected type, classification
   confidence, whether the type was confirmed or changed by a person, and its processing state.
