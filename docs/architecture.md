@@ -2,7 +2,7 @@
 
 This is the current state of the system, kept in step with the code. The full target design is
 in [spec-inputs/03-architecture.md](spec-inputs/03-architecture.md); decisions are recorded in
-[adr/](adr/). Last updated for **F1 Document intake and loan activation** (2026-12-10).
+[adr/](adr/). Last updated for **F2 Loan 360 workspace** (2026-12-10).
 
 ## Shape
 
@@ -11,14 +11,19 @@ Ports and adapters around a deterministic domain core (ADR-002):
 - **Domain core** (`backend/src/arial/domain/`): pure functions for every figure. No framework,
   database, network or clock access. F1 adds money and date rules, the amortization schedule
   (BR-201), and the intake checks: completeness (BR-101), confidence thresholds (BR-102),
-  cross-document consistency (BR-103) and unsupported terms (BR-104). Coverage gate 95%.
+  cross-document consistency (BR-103) and unsupported terms (BR-104). F2 adds `servicing.py`
+  (payment application, status, delinquency, late charges, payoff: BR-202 to BR-208),
+  `stage.py` (journey stage and history, BR-301), `brief.py` and `factcheck.py` (the brief's
+  facts payload and the amount and date check). Coverage gate 95%.
 - **Application layer** (`application/`): use cases and the ports they depend on. Ports: `Clock`,
-  `Mailer`, `LLM`, `DocumentStore`, `PageRenderer`, `IntakeQueue`, `ServicingLedger`. Services:
-  `IntakeService`, `LoanService`, `SystemService`; one permission table (`permissions.py`) and the
-  audit writer (`audit.py`).
+  `Mailer`, `LLM`, `Writer`, `DocumentStore`, `PageRenderer`, `IntakeQueue`, `ServicingLedger`.
+  Services: `IntakeService`, `LoanService` (snapshot on read, portfolio, panels, contacts),
+  `BriefService`, `SystemService`; one permission table (`permissions.py`) and the audit writer
+  (`audit.py`).
 - **Agents** (`agents/`): AG-01 classifies a PDF's document type, AG-02 extracts fields with the
-  source text and page for each. They only read and label; every decision after that is domain code.
-  Prompts are versioned files in `agents/prompts/`.
+  source text and page for each, AG-03 writes the loan brief from a facts payload. They only read,
+  label and summarise; every decision is domain code. Prompts are versioned files in
+  `agents/prompts/`. In recorded mode AG-03 is a deterministic template writer (model `template`).
 - **Adapters** (`adapters/`): Postgres, the settings-backed clock, local document storage, PDF page
   rendering and text location, the seed intake queue, the mock servicing ledger, the recorded and
   live (Gemini) model clients, SMTP to Mailpit, health probes.
@@ -94,6 +99,19 @@ copies contacts, and links the loan in the mock ledger.
 Seed loans A, B, D to K go through the same pipeline at start-up, as the `seed` system actor, so
 their audit trail matches a real intake. Packages C and L to P wait in the queue.
 
+## Loan figures (F2)
+
+Every figure on the portfolio and Loan 360 is computed on read: the loan's extracted note terms
+give the schedule (BR-201); the servicing ledger's transactions dated on or before the as-of date
+are applied to it (BR-202); status, delinquency, late charges and payoff follow (BR-203 to
+BR-206); default cases and DPD give the journey stage (BR-301). Nothing computed is stored, so
+changing the as-of date changes every figure at once. The ten seeded loans take about 10 ms each.
+
+The loan brief is written from a facts payload (every value preformatted, each with its source:
+a document page or a named figure). Any point containing an amount or date that is not in the
+payload is dropped and the drop is audited. Briefs are cached by the SHA-256 of the payload, so
+they are rewritten only when the as-of date or the loan's data changes.
+
 ## API
 
 | Endpoint | Returns |
@@ -106,7 +124,10 @@ their audit trail matches a real intake. Packages C and L to P wait in the queue
 | `PATCH …/documents/{id}`, `GET …/fields`, `POST …/flags/{id}/resolve` | Classification review and Data Review |
 | `POST …/activate`, `POST …/decline` | End an intake |
 | `GET /api/v1/documents/{id}/file`, `…/pages/{n}` | The PDF and a rendered page image |
-| `GET /api/v1/loans`, `GET /api/v1/loans/{id}` | Portfolio and the loan summary with its schedule |
+| `GET /api/v1/loans` | Portfolio rows with stage, DPD, alerts, next due and RM; filters and sort |
+| `GET /api/v1/loans/{id}` | Loan 360: header, key figures, sourced term panels, documents |
+| `GET …/schedule`, `…/schedule.csv`, `…/payments`, `…/payoff`, `…/brief` | Loan 360 tabs |
+| `GET`, `POST …/contacts`, `PATCH …/contacts/{id}` | Contacts; edits keep the extracted values |
 | `GET /api/v1/loans/{id}/audit`, `…/audit/export` | Audit timeline (credit officer and auditor) |
 
 Every request names the acting user in `X-User-Id` (demo mode has no passwords): 401 if missing or
@@ -124,12 +145,14 @@ fails if either is stale. Contracts:
 | `documents` | Each PDF: hash, type, classification confidence, stored path |
 | `extracted_fields` | Each field: value, confidence, source text, page, highlight boxes |
 | `flags` | Open and resolved flags with the resolution, reason and who resolved it |
-| `loans`, `contacts` | Active loans (principal and rate as exact decimals) and their contacts |
+| `loans`, `contacts` | Active loans (principal and rate as exact decimals) and their contacts, with the extracted values kept when a contact is edited |
+| `default_cases` | Default cases (F2 reads the seeded H and I; F4 writes them) |
+| `loan_briefs` | AG-03 briefs, one per loan and facts payload |
 | `audit_events` | Insert-only; a database trigger rejects updates and deletes |
 | `idempotency_keys` | Replayed responses for repeated POSTs |
 | `system_settings` | The as-of date when changed from the default |
 
-Migrations: `0001_users`, `0002_intake`. PDFs are stored in the `documents` volume.
+Migrations: `0001_users`, `0002_intake`, `0003_loan360`. PDFs are stored in the `documents` volume.
 
 Seed inputs are copied from `docs/spec-inputs/fixtures/` into `seed/` by `tools/sync_seed.py`; CI
 fails if they drift. `tools/generate_documents.py` renders the 94 synthetic loan PDFs in
@@ -146,4 +169,6 @@ through `make generate`.
 | Users endpoint | Not listed for F0 | `GET /api/v1/users` | The F0 shell page lists the seed users |
 | `tools/reset_demo.py` | Listed in 05 section 2 | `make reset` | Compose already does it in one command |
 | Agent framework | ADK | `google-genai`, one call per agent run | Each agent is a single structured call (ADR-011) |
-| Schedule and stage | Computed at activation | Schedule at activation; stage and alerts in F3 | Build order in 04 section 9 |
+| Journey stage | F3 (04 build order) | Computed in F2; history display and alerts in F3 | Demo steps 1 and 7 are F2 checkpoints |
+| AG-03 in recorded mode | Replays stored outputs | Deterministic template writer from the facts | No recordings exist for briefs, and the facts change with the as-of date |
+| Schedule chart | Not specified | Two charts on one x-axis: payment split, then balance | One y-axis per chart; a balloon far above the regular payment is drawn as a broken bar |

@@ -47,5 +47,5 @@ Tests come before the code they test. Every task names the requirements it cover
 ## Phase 6: End-to-end and polish
 
 - [X] T026 Playwright: demo steps 1, 7, 8 (portfolio, Loan C Loan 360, schedule and chart, CSV), contact edit, and axe on the portfolio and Loan 360 tabs in `frontend/e2e/loan360.spec.ts`
-- [ ] T027 Regenerate `docs/openapi.json` and the frontend types; docs: architecture, runbook steps 1, 7, 8, README status, CHANGELOG 0.3.0
+- [X] T027 Regenerate `docs/openapi.json` and the frontend types; docs: architecture, runbook steps 1, 7, 8, README status, CHANGELOG 0.3.0
 - [ ] T028 Run quickstart sections 1 to 6 on a fresh reset, record results, map every FR, BR and US to its tests

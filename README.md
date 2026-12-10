@@ -15,8 +15,8 @@ from an alert or starting a default for approval.
 |---|---|---|
 | F0 Repository foundation | One-command demo, health page, seed users, synthetic PDFs, CI | Done |
 | F1 Intake | Pick a package from the queue, classify and extract, review, activate | Done |
-| F2 Loan workspace | Schedule, payments, delinquency, payoff, journey stage | Next |
-| F3 Alerts and outreach | Alerts by stage, drafted emails sent to the mail catcher | Planned |
+| F2 Loan workspace | Portfolio, Loan 360, schedule and chart, payments, payoff, contacts, brief | Done |
+| F3 Alerts and outreach | Alerts by stage, drafted emails sent to the mail catcher | Next |
 | F4 Default workflow | Initiate, approve (maker-checker), notice of default | Planned |
 
 The specifications live in [`specs/`](specs/), one folder per feature. The original inputs are in
@@ -43,7 +43,7 @@ You need **Docker Desktop** and **git**. Nothing else.
 
 3. When it prints the addresses, open <http://localhost:8080>. It opens on the intake queue with
    six packages waiting. The **System** page should show four components as **Up**, "As of 15 Dec
-   2026" and five users, and **Loans** should list ten loans.
+   2026" and five users, and **Portfolio** should list ten loans covering every journey stage.
 
 The first run downloads and builds images, which takes a few minutes. Later starts take about
 20 seconds.

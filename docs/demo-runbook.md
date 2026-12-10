@@ -2,7 +2,8 @@
 
 How to run the ARIAL demo, reset it between runs, and recover when something goes wrong. The demo
 script follows `docs/spec-inputs/04-poc-scope-and-demo-data.md` section 8. F1 covers steps 2 to 5
-(the Loan C intake) and the optional steps 18 and 19. The other steps arrive with F2 to F4.
+(the Loan C intake) and the optional steps 18 and 19; F2 covers steps 1, 7 and 8. The other steps
+arrive with F3 and F4.
 
 ## The day before
 
@@ -33,12 +34,20 @@ analyst, the default in the header) for these steps.
 
 | Step | Do | Expect |
 |---|---|---|
+| 1 | **Portfolio** | Ten loans with at least one in every journey stage, and a banner showing six packages ready to intake |
 | 2 | On the **Intake queue**, **Start intake** on Verde Canyon Foods Co. → **Submit** | Six documents classified, then **Package incomplete**: "Loan agreement names Okafor Family Holdings LLC as guarantor. No guaranty found." |
 | 3 | Under **Late-arriving files**, **Add to intake** → **Resubmit** | Only the guaranty is classified; extraction runs; **Open data review** appears |
 | 4 | **Open data review** | "2 fields need attention": grace period at 0.84 confidence, and the insured name. Click each to see the PDF page with the source text highlighted |
 | 5 | **Confirm** the grace period. **Accept with reason** on the insured name: "Same entity, trade name variant", then **Accept**. **Activate loan** | Loan 4100-0117 is active. Its page shows the 60-installment schedule (balloon of 1,079,183.97 in the last row), contacts and documents |
 | 18 (optional) | Start Superstition Brewing Company → **Submit** → **Open data review** | One flag: stated installment 16,458.23 differs from the computed 16,548.23. **Correct** it to 16,548.23, **Save**, then **Activate loan** |
 | 19 (optional) | Start Pinal Agritech LLC → **Submit** → **Open data review** | Two **Unsupported** flags. Only **Correct** is offered and **Activate loan** stays disabled. **Decline intake** with a reason ends it and returns the package to the queue |
+
+Then switch the header user to **Dana Whitfield** (relationship manager):
+
+| Step | Do | Expect |
+|---|---|---|
+| 7 | **Portfolio** → **Verde Canyon Foods Co.** | Early delinquency, 14 DPD, total past due 9,785.64, payoff 1,092,849.63, balloon 1,079,183.97 in 76 days, and the loan brief with a source under each point. Click any source link to open the PDF page with the text highlighted |
+| 8 | **Schedule** tab | All 60 installments with the principal and interest split; the chart shows interest-heavy payments and the balloon; #50 **Paid late**, #57 **Past due**. **Export CSV** downloads the same rows |
 
 To show the audit trail, switch the header user to Samuel Achterberg (auditor) or Priya Raman
 (credit officer), open the loan and choose the **Audit** tab. The operations analyst has no Audit
@@ -64,6 +73,7 @@ catcher.
 | An intake seems stuck on **Classifying** or **Extracting** | Wait 10 seconds; the page refreshes itself. If a document shows as failed, press **Retry**. |
 | You started the wrong package | **Decline intake** with a reason; the package returns to the queue. Or run `make reset` before the audience arrives. |
 | A package shows **View loan** instead of **Start intake** | It was already activated in rehearsal. Run `make reset` (before the demo, never during). |
+| Loan C is missing from the portfolio | It has not been activated yet: do steps 2 to 5 first, as the operations analyst. |
 | Loan C's figures look wrong | Check the header says 15 Dec 2026. If someone changed it, set it back with the as-of control in the header. |
 | Everything is stuck | Quit Docker Desktop, open it again, run `make reset`. This takes under a minute once images are cached. |
 
