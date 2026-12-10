@@ -27,11 +27,11 @@ Web app layout: `backend/src/arial/`, `backend/tests/`, `frontend/src/`, `seed/`
 
 **Purpose**: Project skeleton and tool configuration.
 
-- [ ] T001 Create root files `.editorconfig`, `.gitignore` (including `.env`, `.venv`, `node_modules`, `dist`), `NOTICE` (confidential, synthetic data) and `CHANGELOG.md` (Keep a Changelog, Unreleased section) at the repository root
-- [ ] T002 [P] Create the backend project with uv in `backend/pyproject.toml` and `backend/uv.lock`: Python 3.12; runtime dependencies FastAPI, uvicorn, pydantic-settings, SQLAlchemy 2.0, Alembic, psycopg 3, structlog, httpx, Jinja2, WeasyPrint; dev dependencies pytest, pytest-cov, mypy, ruff, import-linter, jsonschema, pdfplumber
-- [ ] T003 [P] Create the frontend project in `frontend/package.json`, `frontend/pnpm-lock.yaml`, `frontend/tsconfig.json` (strict) and `frontend/vite.config.ts`: React 19, Vite, TanStack Query, React Router, Vitest, Testing Library, ESLint (typescript-eslint, react-hooks, jsx-a11y), Prettier
-- [ ] T004 [P] Create `.env.example` listing `ARIAL_ENV`, `ARIAL_DEMO_MODE`, `ARIAL_AS_OF_DATE`, `ARIAL_LLM_MODE`, `ARIAL_LENDER_NAME`, `DATABASE_URL`, `ARIAL_TEST_DATABASE_URL`, `SMTP_HOST`, `SMTP_PORT`, `MAILPIT_URL` and the port variables, each with a safe demo default and a comment
-- [ ] T005 [P] Configure ruff (line length 100), mypy `--strict` and import-linter in `backend/pyproject.toml` and `backend/.importlinter`, with a contract that `arial.domain` imports nothing from `arial.application`, `arial.adapters`, `arial.agents` or `arial.api`
+- [X] T001 Create root files `.editorconfig`, `.gitignore` (including `.env`, `.venv`, `node_modules`, `dist`), `NOTICE` (confidential, synthetic data) and `CHANGELOG.md` (Keep a Changelog, Unreleased section) at the repository root
+- [X] T002 [P] Create the backend project with uv in `backend/pyproject.toml` and `backend/uv.lock`: Python 3.12; runtime dependencies FastAPI, uvicorn, pydantic-settings, SQLAlchemy 2.0, Alembic, psycopg 3, structlog, httpx, Jinja2, WeasyPrint; dev dependencies pytest, pytest-cov, mypy, ruff, import-linter, jsonschema, pdfplumber
+- [X] T003 [P] Create the frontend project in `frontend/package.json`, `frontend/pnpm-lock.yaml`, `frontend/tsconfig.json` (strict) and `frontend/vite.config.ts`: React 19, Vite, TanStack Query, React Router, Vitest, Testing Library, ESLint (typescript-eslint, react-hooks, jsx-a11y), Prettier
+- [X] T004 [P] Create `.env.example` listing `ARIAL_ENV`, `ARIAL_DEMO_MODE`, `ARIAL_AS_OF_DATE`, `ARIAL_LLM_MODE`, `ARIAL_LENDER_NAME`, `DATABASE_URL`, `ARIAL_TEST_DATABASE_URL`, `SMTP_HOST`, `SMTP_PORT`, `MAILPIT_URL` and the port variables, each with a safe demo default and a comment
+- [X] T005 [P] Configure ruff (line length 100), mypy `--strict` and import-linter in `backend/pyproject.toml` and `backend/.importlinter`, with a contract that `arial.domain` imports nothing from `arial.application`, `arial.adapters`, `arial.agents` or `arial.api`
 
 ---
 

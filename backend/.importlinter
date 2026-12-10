@@ -1,0 +1,24 @@
+[importlinter]
+root_package = arial
+
+[importlinter:contract:domain-is-pure]
+name = Domain imports no framework, adapter, agent or API code (Constitution II, III)
+type = forbidden
+source_modules =
+    arial.domain
+forbidden_modules =
+    arial.application
+    arial.adapters
+    arial.agents
+    arial.api
+    fastapi
+    sqlalchemy
+    httpx
+
+[importlinter:contract:layers]
+name = API depends on application, application on domain
+type = layers
+layers =
+    arial.api
+    arial.application
+    arial.domain

@@ -1,0 +1,9 @@
+ARIAL proof of concept
+Copyright (c) 2026. Confidential. All rights reserved.
+
+This repository contains a proof of concept built for a client demonstration.
+Every borrower, person, document, payment and figure in it is synthetic.
+No real customer data may be added to this repository.
+
+Licensing and ownership at handover follow the statement of work.
+Third-party components keep their own licences; see docs/adr/0010-permissive-pdf-libraries.md.
