@@ -1,5 +1,5 @@
 # ARIAL web image. Build context: repository root.
-FROM node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS build
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS build
 # Optional extra CA certificates for TLS-inspecting networks (see docker/certs/README.md).
 COPY docker/certs/ /tmp/certs/
 RUN cat /tmp/certs/*.crt > /tmp/extra-ca.pem 2>/dev/null || touch /tmp/extra-ca.pem
