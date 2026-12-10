@@ -128,10 +128,10 @@ Web app layout: `backend/src/arial/`, `backend/tests/`, `frontend/src/`, `seed/`
 
 **Independent Test**: Quickstart section 4.
 
-- [ ] T036 [P] [US4] Write `README.md`: what ARIAL is, synthetic-data warning, five-minute quickstart (including the WSL2 route for Windows), addresses, demo users, links to docs
-- [ ] T037 [P] [US4] Write `CONTRIBUTING.md`: branching, Conventional Commits, PR rules and checklist, the branch protection settings to apply on GitHub, and local setup
-- [ ] T038 [P] [US4] Write ADR-001 to ADR-009 from 05 section 9 in `docs/adr/` (MADR format), plus `docs/adr/0010-permissive-pdf-libraries.md` recording the PyMuPDF licence decision
-- [ ] T039 [P] [US4] Write `docs/demo-runbook.md` (pre-demo checklist, start, reset, recovery if Docker or the model fails, Windows WSL2 steps) and `docs/architecture.md` (living version of 03, updated for F0)
+- [X] T036 [P] [US4] Write `README.md`: what ARIAL is, synthetic-data warning, five-minute quickstart (including the WSL2 route for Windows), addresses, demo users, links to docs
+- [X] T037 [P] [US4] Write `CONTRIBUTING.md`: branching, Conventional Commits, PR rules and checklist, the branch protection settings to apply on GitHub, and local setup
+- [X] T038 [P] [US4] Write ADR-001 to ADR-009 from 05 section 9 in `docs/adr/` (MADR format), plus `docs/adr/0010-permissive-pdf-libraries.md` recording the PyMuPDF licence decision
+- [X] T039 [P] [US4] Write `docs/demo-runbook.md` (pre-demo checklist, start, reset, recovery if Docker or the model fails, Windows WSL2 steps) and `docs/architecture.md` (living version of 03, updated for F0)
 - [ ] T040 [US4] Clone the repository into a temporary folder and follow only the README quickstart to the running shell page; fix any gap found (SC-005)
 
 ---

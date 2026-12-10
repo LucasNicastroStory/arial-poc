@@ -77,5 +77,5 @@ blocks the merge) needs the branch protection settings in CONTRIBUTING.md applie
 ## 4. Handover readiness (User Story 4, SC-005)
 
 1. Check that README, CONTRIBUTING, CHANGELOG, NOTICE, `.env.example`, `docs/demo-runbook.md` and
-   `docs/adr/0001` to `0009` exist.
+   `docs/adr/0001` to `0010` exist.
 2. Have someone new follow the README quickstart without help.
