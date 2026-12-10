@@ -239,7 +239,7 @@ their fixtures, and the six queue packages are waiting.
 
 - [X] T063 [P] Playwright demo steps 2 to 5 (Loan C, asserting each recorded-mode processing run finishes within 5 seconds) and 18 and 19 (M, N, including declining N with a reason) in `frontend/e2e/intake-c.spec.ts` and `frontend/e2e/intake-m-n.spec.ts`, and permission refusals in `frontend/e2e/permissions.spec.ts` (Constitution workflow gates, plan performance goal; NFR-01 live timing is the manual quickstart section 7)
 - [X] T064 [P] axe accessibility checks on the queue, intake, Data Review and loan pages in `frontend/e2e/a11y.spec.ts` (NFR-07)
-- [ ] T065 Add a CI step that fails if `docs/openapi.json` or `frontend/src/api/schema.d.ts` is stale, and raise the domain coverage gate to 95% for `arial.domain` in `.github/workflows/ci.yml` and `backend/pyproject.toml` (research R9, 05 section 6)
+- [X] T065 Add a CI step that fails if `docs/openapi.json` or `frontend/src/api/schema.d.ts` is stale, and raise the domain coverage gate to 95% for `arial.domain` in `.github/workflows/ci.yml` and `backend/pyproject.toml` (research R9, 05 section 6)
 - [ ] T066 [P] Update `docs/architecture.md`, `docs/demo-runbook.md` (intake steps and recovery), `README.md` status table and `CHANGELOG.md` for F1
 - [ ] T067 Run `specs/002-doc-intake-activation/quickstart.md` sections 1 to 6 on a fresh `make reset`, record results there, and map every FR, BR and US in scope to its test (SC-001 to SC-008)
 

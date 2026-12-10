@@ -81,6 +81,6 @@ source = ["arial"]
 branch = true
 
 [tool.coverage.report]
-fail_under = 80  # 05 section 6: 80% overall; the domain gate (95%) starts in F2
+fail_under = 80  # 05 section 6: 80% overall; arial.domain has its own 95% gate (Makefile, CI)
 show_missing = true
 skip_empty = true
