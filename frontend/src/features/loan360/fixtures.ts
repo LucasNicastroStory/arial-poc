@@ -1,0 +1,178 @@
+import type { Loan360, Portfolio, Schedule, ScheduleRow } from "../../api/client";
+
+const rm = { id: "u-rm-01", name: "Dana Whitfield" };
+
+export const PORTFOLIO: Portfolio = {
+  as_of: "2026-12-15",
+  queue_waiting: 6,
+  rows: [
+    {
+      id: "a",
+      loan_number: "4100-0231",
+      borrower: "Copperline Fabrication, Inc.",
+      outstanding_principal: "4047117.99",
+      stage: "PERFORMING",
+      dpd: 0,
+      bucket: "CURRENT",
+      open_alerts: 0,
+      next_due_date: "2027-01-01",
+      total_past_due: "0.00",
+      rm,
+    },
+    {
+      id: "g",
+      loan_number: "4100-0264",
+      borrower: "Gila River Builders Supply Co.",
+      outstanding_principal: "1206046.94",
+      stage: "DELINQUENT",
+      dpd: 44,
+      bucket: "30-59",
+      open_alerts: 1,
+      next_due_date: "2027-01-01",
+      total_past_due: "58446.20",
+      rm: { id: "u-rm-02", name: "Lena Ortiz" },
+    },
+    {
+      id: "i",
+      loan_number: "4100-0141",
+      borrower: "Agua Fria Plastics Inc.",
+      outstanding_principal: "700534.05",
+      stage: "IN_DEFAULT",
+      dpd: 258,
+      bucket: "90+",
+      open_alerts: 0,
+      next_due_date: "2027-01-01",
+      total_past_due: "289116.90",
+      rm,
+    },
+  ],
+};
+
+const source = {
+  field_id: "f-grace",
+  document_id: "doc-note",
+  filename: "Verde_Canyon_Promissory_Note.pdf",
+  doc_type: "PROMISSORY_NOTE",
+  page: 2,
+  source_text: "ten (10) days",
+  highlight: { page: 2, width: 612, height: 792, boxes: [{ x0: 10, top: 10, x1: 50, bottom: 20 }] },
+};
+
+export const LOAN_C: Loan360 = {
+  id: "c",
+  loan_number: "4100-0117",
+  borrower: "Verde Canyon Foods Co.",
+  status: "ACTIVE",
+  stage: "EARLY_DELINQUENCY",
+  dpd: 14,
+  bucket: "1-29",
+  rm,
+  as_of: "2026-12-15",
+  funding_date: "2022-02-15",
+  ledger_linked: true,
+  ledger_found: true,
+  data_issues: [],
+  figures: {
+    original_principal: "1250000.00",
+    outstanding_principal: "1083773.69",
+    principal_repaid: "166226.31",
+    pct_repaid: "13.30",
+    interest_paid: "300000.00",
+    annual_rate: "6.5",
+    default_rate: "10.5",
+    next_installment: {
+      number: 58,
+      due_date: "2027-01-01",
+      payment: "9319.66",
+      interest: "5851.76",
+      principal: "3467.90",
+      interest_pct: "62.79",
+      principal_pct: "37.21",
+    },
+    total_past_due: "9785.64",
+    past_due_installments: "9319.66",
+    unpaid_late_charges: "465.98",
+    days_to_maturity: 76,
+    maturity_date: "2027-03-01",
+    payoff: "1092849.63",
+    balloon: { number: 60, due_date: "2027-03-01", amount: "1079183.97" },
+    last_contact: null,
+  },
+  panels: [
+    {
+      id: "terms",
+      title: "Terms",
+      items: [
+        {
+          key: "grace_days",
+          label: "Grace period (days)",
+          value: "10",
+          value_type: "int",
+          corrected: false,
+          original_value: "10",
+          source,
+        },
+      ],
+    },
+  ],
+  documents: [
+    {
+      id: "doc-note",
+      filename: "Verde_Canyon_Promissory_Note.pdf",
+      size_bytes: 1000,
+      sha256: "x",
+      page_count: 3,
+      doc_type: "PROMISSORY_NOTE",
+      doc_type_confidence: 0.98,
+      doc_type_confirmed_by: null,
+      state: "EXTRACTED",
+      failure_reason: null,
+      late_arrival: false,
+    },
+  ],
+  intake_id: "intake-c",
+  activated_at: "2026-12-10T10:00:00Z",
+  activated_by: "u-ops-01",
+};
+
+function row(n: number, extra: Partial<ScheduleRow> = {}): ScheduleRow {
+  return {
+    number: n,
+    due_date: `2026-${String(((n - 1) % 12) + 1).padStart(2, "0")}-01`,
+    opening_balance: "1100000.00",
+    payment: "9319.66",
+    interest: "5870.44",
+    principal: "3449.22",
+    closing_balance: "1096550.78",
+    interest_pct: "62.99",
+    principal_pct: "37.01",
+    status: "PAID",
+    paid_date: "2026-01-01",
+    days_late: 0,
+    applied: "9319.66",
+    late_charge: "0.00",
+    late_charge_paid: "0.00",
+    balloon: false,
+    ...extra,
+  };
+}
+
+export const SCHEDULE_C: Schedule = {
+  as_of: "2026-12-15",
+  ledger_found: true,
+  totals: { interest: "379043.91", principal: "1250000.00", payments: "1629043.91" },
+  rows: [
+    row(50, { status: "PAID_LATE", paid_date: "2026-05-16", days_late: 15, late_charge: "465.98" }),
+    row(57, { status: "PAST_DUE", paid_date: null, days_late: null, applied: "0.00" }),
+    row(60, {
+      status: "UPCOMING",
+      paid_date: null,
+      days_late: null,
+      applied: "0.00",
+      payment: "1079183.97",
+      principal: "1073332.21",
+      closing_balance: "0.00",
+      balloon: true,
+    }),
+  ],
+};

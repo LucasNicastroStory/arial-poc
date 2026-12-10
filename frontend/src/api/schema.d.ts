@@ -338,8 +338,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List Loans */
-        get: operations["list_loans_api_v1_loans_get"];
+        /** Portfolio */
+        get: operations["portfolio_api_v1_loans_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -355,8 +355,131 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get Loan */
-        get: operations["get_loan_api_v1_loans__loan_id__get"];
+        /** Loan360 */
+        get: operations["loan360_api_v1_loans__loan_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Schedule */
+        get: operations["schedule_api_v1_loans__loan_id__schedule_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/schedule.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Schedule Csv */
+        get: operations["schedule_csv_api_v1_loans__loan_id__schedule_csv_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payments */
+        get: operations["payments_api_v1_loans__loan_id__payments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/payoff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Payoff */
+        get: operations["payoff_api_v1_loans__loan_id__payoff_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Contacts */
+        get: operations["contacts_api_v1_loans__loan_id__contacts_get"];
+        put?: never;
+        /** Add Contact */
+        post: operations["add_contact_api_v1_loans__loan_id__contacts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/contacts/{contact_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit Contact */
+        patch: operations["edit_contact_api_v1_loans__loan_id__contacts__contact_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/loans/{loan_id}/brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Brief
+         * @description AG-03 brief from the facts payload; regenerated when the facts change (FR-210).
+         */
+        get: operations["brief_api_v1_loans__loan_id__brief_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -460,6 +583,18 @@ export interface components {
             /** Prompt Version */
             prompt_version: string | null;
         };
+        /** BalloonOut */
+        BalloonOut: {
+            /** Number */
+            number: number;
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Amount */
+            amount: string;
+        };
         /** Body_upload_api_v1_intakes__intake_id__documents_post */
         Body_upload_api_v1_intakes__intake_id__documents_post: {
             /**
@@ -478,6 +613,50 @@ export interface components {
             x1: number;
             /** Bottom */
             bottom: number;
+        };
+        /** BriefOut */
+        BriefOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Points */
+            points: components["schemas"]["BriefPointOut"][];
+            /** Model Id */
+            model_id: string;
+            /** Prompt Version */
+            prompt_version: string;
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /** Dropped */
+            dropped: number;
+        };
+        /** BriefPointOut */
+        BriefPointOut: {
+            /** Text */
+            text: string;
+            /** Sources */
+            sources: components["schemas"]["BriefSourceOut"][];
+        };
+        /** BriefSourceOut */
+        BriefSourceOut: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "document" | "figure" | "alert";
+            /** Ref */
+            ref: string;
+            /** Label */
+            label: string;
+            /** Document Id */
+            document_id?: string | null;
+            /** Page */
+            page?: number | null;
         };
         /** CompletenessOut */
         CompletenessOut: {
@@ -498,6 +677,23 @@ export interface components {
              * @enum {string}
              */
             mail: "up" | "down";
+        };
+        /** ContactIn */
+        ContactIn: {
+            /** Role */
+            role: string;
+            /** Name */
+            name?: string | null;
+            /** Organisation */
+            organisation?: string | null;
+            /** Title */
+            title?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Address */
+            address?: string | null;
         };
         /** ContactOut */
         ContactOut: {
@@ -520,6 +716,47 @@ export interface components {
             phone: string | null;
             /** Address */
             address: string | null;
+            /** Is Notice */
+            is_notice: boolean;
+            /**
+             * Origin
+             * @enum {string}
+             */
+            origin: "EXTRACTED" | "USER";
+            /** Original */
+            original: {
+                [key: string]: string | null;
+            } | null;
+            /** Updated By */
+            updated_by: string | null;
+            /** Updated At */
+            updated_at: string | null;
+            /** Sources */
+            sources: components["schemas"]["SourceOut"][];
+        };
+        /** ContactPatch */
+        ContactPatch: {
+            /** Role */
+            role?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Organisation */
+            organisation?: string | null;
+            /** Title */
+            title?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Address */
+            address?: string | null;
+        };
+        /** DataIssueOut */
+        DataIssueOut: {
+            /** Transaction Id */
+            transaction_id: string;
+            /** Message */
+            message: string;
         };
         /** DeclineIn */
         DeclineIn: {
@@ -669,30 +906,6 @@ export interface components {
             /** Boxes */
             boxes: components["schemas"]["BoxOut"][];
         };
-        /** InstallmentOut */
-        InstallmentOut: {
-            /** Number */
-            number: number;
-            /**
-             * Due Date
-             * Format: date
-             */
-            due_date: string;
-            /** Opening Balance */
-            opening_balance: string;
-            /** Payment */
-            payment: string;
-            /** Interest */
-            interest: string;
-            /** Principal */
-            principal: string;
-            /** Closing Balance */
-            closing_balance: string;
-            /** Interest Pct */
-            interest_pct: string;
-            /** Principal Pct */
-            principal_pct: string;
-        };
         /** IntakeOut */
         IntakeOut: {
             /**
@@ -731,6 +944,42 @@ export interface components {
             /** Decline Reason */
             decline_reason: string | null;
         };
+        /** KeyFiguresOut */
+        KeyFiguresOut: {
+            /** Original Principal */
+            original_principal: string;
+            /** Outstanding Principal */
+            outstanding_principal: string;
+            /** Principal Repaid */
+            principal_repaid: string;
+            /** Pct Repaid */
+            pct_repaid: string;
+            /** Interest Paid */
+            interest_paid: string;
+            /** Annual Rate */
+            annual_rate: string;
+            /** Default Rate */
+            default_rate: string | null;
+            next_installment: components["schemas"]["NextInstallmentOut"] | null;
+            /** Total Past Due */
+            total_past_due: string;
+            /** Past Due Installments */
+            past_due_installments: string;
+            /** Unpaid Late Charges */
+            unpaid_late_charges: string;
+            /** Days To Maturity */
+            days_to_maturity: number;
+            /**
+             * Maturity Date
+             * Format: date
+             */
+            maturity_date: string;
+            /** Payoff */
+            payoff: string;
+            balloon: components["schemas"]["BalloonOut"] | null;
+            /** Last Contact */
+            last_contact: string | null;
+        };
         /** LateFileOut */
         LateFileOut: {
             /** Filename */
@@ -738,36 +987,19 @@ export interface components {
             /** Doc Hint */
             doc_hint: string;
         };
-        /** LoanListItem */
-        LoanListItem: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Loan Number */
-            loan_number: string;
-            /** Borrower */
-            borrower: string;
-            /**
-             * Status
-             * @constant
-             */
-            status: "ACTIVE";
-            /** Principal */
-            principal: string;
-            /** Annual Rate */
-            annual_rate: string;
-            /**
-             * Activated At
-             * Format: date-time
-             */
-            activated_at: string;
-            /** Activated By */
-            activated_by: string;
+        /** LateSummaryOut */
+        LateSummaryOut: {
+            /** Late Installments 12M */
+            late_installments_12m: number;
+            /** Assessed */
+            assessed: string;
+            /** Paid */
+            paid: string;
+            /** Unpaid */
+            unpaid: string;
         };
-        /** LoanSummaryOut */
-        LoanSummaryOut: {
+        /** Loan360Out */
+        Loan360Out: {
             /**
              * Id
              * Format: uuid
@@ -782,35 +1014,37 @@ export interface components {
              * @constant
              */
             status: "ACTIVE";
-            /** Principal */
-            principal: string;
-            /** Annual Rate */
-            annual_rate: string;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "PAID_OFF" | "IN_DEFAULT" | "DEFAULT_PENDING_APPROVAL" | "DEFAULT_REVIEW" | "DELINQUENT" | "EARLY_DELINQUENCY" | "MATURING" | "ONBOARDING" | "PERFORMING";
+            /** Dpd */
+            dpd: number;
+            /**
+             * Bucket
+             * @enum {string}
+             */
+            bucket: "CURRENT" | "1-29" | "30-59" | "60-89" | "90+";
+            rm: components["schemas"]["UserRef"] | null;
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
             /** Funding Date */
             funding_date: string | null;
-            /** Rm User Id */
-            rm_user_id: string | null;
-            /** Terms */
-            terms: {
-                [key: string]: string;
-            };
-            /** Agreement */
-            agreement: {
-                [key: string]: string;
-            };
-            /** Contacts */
-            contacts: components["schemas"]["ContactOut"][];
-            /** Documents */
-            documents: components["schemas"]["DocumentOut"][];
             /** Ledger Linked */
             ledger_linked: boolean;
-            /** Ledger Transaction Count */
-            ledger_transaction_count: number;
-            /**
-             * Stage Evaluation
-             * @constant
-             */
-            stage_evaluation: "PENDING";
+            /** Ledger Found */
+            ledger_found: boolean;
+            /** Data Issues */
+            data_issues: components["schemas"]["DataIssueOut"][];
+            figures: components["schemas"]["KeyFiguresOut"];
+            /** Panels */
+            panels: components["schemas"]["PanelOut"][];
+            /** Documents */
+            documents: components["schemas"]["DocumentOut"][];
             /**
              * Intake Id
              * Format: uuid
@@ -823,8 +1057,6 @@ export interface components {
             activated_at: string;
             /** Activated By */
             activated_by: string;
-            /** Schedule */
-            schedule: components["schemas"]["InstallmentOut"][];
         };
         /** MeOut */
         MeOut: {
@@ -847,6 +1079,138 @@ export interface components {
             doc_type: string;
             /** Reason */
             reason: string;
+        };
+        /** NextInstallmentOut */
+        NextInstallmentOut: {
+            /** Number */
+            number: number;
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Payment */
+            payment: string;
+            /** Interest */
+            interest: string;
+            /** Principal */
+            principal: string;
+            /** Interest Pct */
+            interest_pct: string;
+            /** Principal Pct */
+            principal_pct: string;
+        };
+        /** PanelOut */
+        PanelOut: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Items */
+            items: components["schemas"]["TermOut"][];
+        };
+        /** PastDueOut */
+        PastDueOut: {
+            /** Installments */
+            installments: number[];
+            /** Installment Amount */
+            installment_amount: string;
+            /** Late Charges */
+            late_charges: string;
+            /** Total */
+            total: string;
+            /** Dpd */
+            dpd: number;
+            /**
+             * Bucket
+             * @enum {string}
+             */
+            bucket: "CURRENT" | "1-29" | "30-59" | "60-89" | "90+";
+        };
+        /** PaymentsOut */
+        PaymentsOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Ledger Found */
+            ledger_found: boolean;
+            /** Transactions */
+            transactions: components["schemas"]["TxnOut"][];
+            late_summary: components["schemas"]["LateSummaryOut"];
+            past_due: components["schemas"]["PastDueOut"];
+            /** Issues */
+            issues: components["schemas"]["DataIssueOut"][];
+        };
+        /** PayoffOut */
+        PayoffOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Outstanding Principal */
+            outstanding_principal: string;
+            /** Unpaid Scheduled Interest */
+            unpaid_scheduled_interest: string;
+            /** Per Diem */
+            per_diem: string;
+            /** Days Accrued */
+            days_accrued: number;
+            /** Accrued Interest */
+            accrued_interest: string;
+            /** Unpaid Late Charges */
+            unpaid_late_charges: string;
+            /** Total */
+            total: string;
+            /** Label */
+            label: string;
+        };
+        /** PortfolioOut */
+        PortfolioOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Rows */
+            rows: components["schemas"]["PortfolioRowOut"][];
+            /** Queue Waiting */
+            queue_waiting: number;
+        };
+        /** PortfolioRowOut */
+        PortfolioRowOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Loan Number */
+            loan_number: string;
+            /** Borrower */
+            borrower: string;
+            /** Outstanding Principal */
+            outstanding_principal: string;
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "PAID_OFF" | "IN_DEFAULT" | "DEFAULT_PENDING_APPROVAL" | "DEFAULT_REVIEW" | "DELINQUENT" | "EARLY_DELINQUENCY" | "MATURING" | "ONBOARDING" | "PERFORMING";
+            /** Dpd */
+            dpd: number;
+            /**
+             * Bucket
+             * @enum {string}
+             */
+            bucket: "CURRENT" | "1-29" | "30-59" | "60-89" | "90+";
+            /** Open Alerts */
+            open_alerts: number;
+            /** Next Due Date */
+            next_due_date: string | null;
+            /** Total Past Due */
+            total_past_due: string;
+            rm: components["schemas"]["UserRef"] | null;
         };
         /** QueuePackageOut */
         QueuePackageOut: {
@@ -890,6 +1254,130 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** ScheduleOut */
+        ScheduleOut: {
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Ledger Found */
+            ledger_found: boolean;
+            totals: components["schemas"]["ScheduleTotalsOut"];
+            /** Rows */
+            rows: components["schemas"]["ScheduleRowOut"][];
+        };
+        /** ScheduleRowOut */
+        ScheduleRowOut: {
+            /** Number */
+            number: number;
+            /**
+             * Due Date
+             * Format: date
+             */
+            due_date: string;
+            /** Opening Balance */
+            opening_balance: string;
+            /** Payment */
+            payment: string;
+            /** Interest */
+            interest: string;
+            /** Principal */
+            principal: string;
+            /** Closing Balance */
+            closing_balance: string;
+            /** Interest Pct */
+            interest_pct: string;
+            /** Principal Pct */
+            principal_pct: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "PAID" | "PAID_LATE" | "PAST_DUE" | "PARTIALLY_PAID" | "DUE_TODAY" | "UPCOMING";
+            /** Paid Date */
+            paid_date: string | null;
+            /** Days Late */
+            days_late: number | null;
+            /** Applied */
+            applied: string;
+            /** Late Charge */
+            late_charge: string;
+            /** Late Charge Paid */
+            late_charge_paid: string;
+            /** Balloon */
+            balloon: boolean;
+        };
+        /** ScheduleTotalsOut */
+        ScheduleTotalsOut: {
+            /** Interest */
+            interest: string;
+            /** Principal */
+            principal: string;
+            /** Payments */
+            payments: string;
+        };
+        /**
+         * SourceOut
+         * @description Where a value came from: document, page and highlighted text (FR-203).
+         */
+        SourceOut: {
+            /**
+             * Field Id
+             * Format: uuid
+             */
+            field_id: string;
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            /** Filename */
+            filename: string;
+            /** Doc Type */
+            doc_type: string;
+            /** Page */
+            page: number;
+            /** Source Text */
+            source_text: string;
+            highlight: components["schemas"]["HighlightOut"] | null;
+        };
+        /** TermOut */
+        TermOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+            /** Value Type */
+            value_type: string;
+            /** Corrected */
+            corrected: boolean;
+            /** Original Value */
+            original_value: string;
+            source: components["schemas"]["SourceOut"];
+        };
+        /** TxnOut */
+        TxnOut: {
+            /** Id */
+            id: string;
+            /**
+             * Effective Date
+             * Format: date
+             */
+            effective_date: string;
+            /** Type */
+            type: string;
+            /** Amount */
+            amount: string;
+            /** Installment */
+            installment: number;
+            /** Applied */
+            applied: string;
+            /** Excess */
+            excess: string;
+        };
         /** UserOut */
         UserOut: {
             /** Id */
@@ -905,6 +1393,13 @@ export interface components {
             email: string;
             /** Phone */
             phone: string | null;
+        };
+        /** UserRef */
+        UserRef: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -1454,7 +1949,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LoanSummaryOut"];
+                    "application/json": components["schemas"]["Loan360Out"];
                 };
             };
             /** @description Validation Error */
@@ -1569,9 +2064,15 @@ export interface operations {
             };
         };
     };
-    list_loans_api_v1_loans_get: {
+    portfolio_api_v1_loans_get: {
         parameters: {
-            query?: never;
+            query?: {
+                stage?: string[] | null;
+                rm?: string | null;
+                has_alerts?: boolean | null;
+                sort?: string;
+                order?: string;
+            };
             header?: {
                 "x-user-id"?: string | null;
             };
@@ -1586,7 +2087,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LoanListItem"][];
+                    "application/json": components["schemas"]["PortfolioOut"];
                 };
             };
             /** @description Validation Error */
@@ -1600,7 +2101,7 @@ export interface operations {
             };
         };
     };
-    get_loan_api_v1_loans__loan_id__get: {
+    loan360_api_v1_loans__loan_id__get: {
         parameters: {
             query?: never;
             header?: {
@@ -1619,7 +2120,281 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LoanSummaryOut"];
+                    "application/json": components["schemas"]["Loan360Out"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    schedule_api_v1_loans__loan_id__schedule_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScheduleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    schedule_csv_api_v1_loans__loan_id__schedule_csv_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The schedule as CSV */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    payments_api_v1_loans__loan_id__payments_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    payoff_api_v1_loans__loan_id__payoff_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayoffOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    contacts_api_v1_loans__loan_id__contacts_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_contact_api_v1_loans__loan_id__contacts_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_contact_api_v1_loans__loan_id__contacts__contact_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+                contact_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContactPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    brief_api_v1_loans__loan_id__brief_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-user-id"?: string | null;
+            };
+            path: {
+                loan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BriefOut"];
                 };
             };
             /** @description Validation Error */

@@ -79,3 +79,42 @@ export const CONTACT_LABELS: Record<string, string> = {
   INSURANCE_AGENT: "Insurance agent",
   BANK_RM: "Relationship manager",
 };
+
+export const STAGE_LABELS: Record<string, string> = {
+  PAID_OFF: "Paid off",
+  IN_DEFAULT: "In default",
+  DEFAULT_PENDING_APPROVAL: "Default pending approval",
+  DEFAULT_REVIEW: "Default review",
+  DELINQUENT: "Delinquent",
+  EARLY_DELINQUENCY: "Early delinquency",
+  MATURING: "Maturing",
+  ONBOARDING: "Onboarding",
+  PERFORMING: "Performing",
+};
+
+/** Journey stages in BR-301 order, most severe first. */
+export const STAGE_ORDER = [
+  "PAID_OFF",
+  "IN_DEFAULT",
+  "DEFAULT_PENDING_APPROVAL",
+  "DEFAULT_REVIEW",
+  "DELINQUENT",
+  "EARLY_DELINQUENCY",
+  "MATURING",
+  "ONBOARDING",
+  "PERFORMING",
+] as const;
+
+export const INSTALLMENT_LABELS: Record<string, string> = {
+  PAID: "Paid",
+  PAID_LATE: "Paid late",
+  PAST_DUE: "Past due",
+  PARTIALLY_PAID: "Partly paid",
+  DUE_TODAY: "Due today",
+  UPCOMING: "Upcoming",
+};
+
+export const TXN_LABELS: Record<string, string> = {
+  INSTALLMENT_PAYMENT: "Installment payment",
+  LATE_CHARGE_PAYMENT: "Late charge payment",
+};

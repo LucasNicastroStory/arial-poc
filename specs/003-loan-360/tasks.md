@@ -36,16 +36,16 @@ Tests come before the code they test. Every task names the requirements it cover
 
 ## Phase 5: Web app (User Stories 2 to 8)
 
-- [ ] T019 [US2] Portfolio page with filters, sorting, queue banner, row links in `frontend/src/features/portfolio/PortfolioPage.tsx` with Vitest
-- [ ] T020 [US3] Loan 360 page: header, key figures with as-of, terms and panels with source links, data issues, no-payment-data warning, brief, in `frontend/src/features/loan360/`
-- [ ] T021 [US3] Source drawer reusing the F1 page viewer (FR-203)
-- [ ] T022 [US5] Schedule tab: table with status, paid date, days late, balloon label, totals, CSV download, and the SVG chart (FR-206)
-- [ ] T023 [US6] [US7] Payments tab with late summary and past-due split; payoff panel with the estimate label
-- [ ] T024 [US4] Contacts tab: notice labels, source document, edit and add forms for allowed roles, original values shown
-- [ ] T025 Routes and navigation: Portfolio is the home for all roles except the ops analyst (who keeps the intake queue); the F1 loan summary is replaced by Loan 360
+- [X] T019 [US2] Portfolio page with filters, sorting, queue banner, row links in `frontend/src/features/portfolio/PortfolioPage.tsx` with Vitest
+- [X] T020 [US3] Loan 360 page: header, key figures with as-of, terms and panels with source links, data issues, no-payment-data warning, brief, in `frontend/src/features/loan360/`
+- [X] T021 [US3] Source drawer reusing the F1 page viewer (FR-203)
+- [X] T022 [US5] Schedule tab: table with status, paid date, days late, balloon label, totals, CSV download, and the SVG chart (FR-206)
+- [X] T023 [US6] [US7] Payments tab with late summary and past-due split; payoff panel with the estimate label
+- [X] T024 [US4] Contacts tab: notice labels, source document, edit and add forms for allowed roles, original values shown
+- [X] T025 Routes and navigation: Portfolio is the home for all roles except the ops analyst (who keeps the intake queue); the F1 loan summary is replaced by Loan 360
 
 ## Phase 6: End-to-end and polish
 
-- [ ] T026 Playwright: demo steps 1, 7, 8 (portfolio, Loan C Loan 360, schedule and chart, CSV), contact edit, and axe on the portfolio and Loan 360 tabs in `frontend/e2e/loan360.spec.ts`
+- [X] T026 Playwright: demo steps 1, 7, 8 (portfolio, Loan C Loan 360, schedule and chart, CSV), contact edit, and axe on the portfolio and Loan 360 tabs in `frontend/e2e/loan360.spec.ts`
 - [ ] T027 Regenerate `docs/openapi.json` and the frontend types; docs: architecture, runbook steps 1, 7, 8, README status, CHANGELOG 0.3.0
 - [ ] T028 Run quickstart sections 1 to 6 on a fresh reset, record results, map every FR, BR and US to its tests

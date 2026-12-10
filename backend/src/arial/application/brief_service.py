@@ -262,15 +262,21 @@ class BriefService:
     @staticmethod
     def _point(p: BriefPoint, facts: Facts) -> dict[str, Any]:
         sources: list[dict[str, Any]] = []
-        seen: set[tuple[str, str]] = set()
+        seen: set[tuple[str, ...]] = set()
         for key in p.fact_keys:
             fact = facts.get(key)
             if fact is None:
                 continue
             src = fact.source
-            if (src.kind, src.ref) in seen:
+            # one link per document page, one tag per figure
+            ident = (
+                ("document", src.document_id or "", str(src.page))
+                if src.kind == "document"
+                else (src.kind, src.ref)
+            )
+            if ident in seen:
                 continue
-            seen.add((src.kind, src.ref))
+            seen.add(ident)
             sources.append(
                 {
                     "kind": src.kind,
