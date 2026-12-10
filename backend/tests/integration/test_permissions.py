@@ -1,4 +1,4 @@
-"""Every F1 route as every role and as no user (FR-903, FR-905, SC-005)."""
+"""Every route as every role and as no user (FR-903, FR-905; F1 SC-005, F2 SC-007)."""
 
 from __future__ import annotations
 
@@ -38,6 +38,14 @@ ROUTES: list[tuple[str, str, Action | None, dict[str, object] | None]] = [
     ("get", f"/documents/{U}/pages/1", Action.LOAN_READ, None),
     ("get", "/loans", Action.LOAN_READ, None),
     ("get", f"/loans/{U}", Action.LOAN_READ, None),
+    ("get", f"/loans/{U}/schedule", Action.LOAN_READ, None),
+    ("get", f"/loans/{U}/schedule.csv", Action.LOAN_READ, None),
+    ("get", f"/loans/{U}/payments", Action.LOAN_READ, None),
+    ("get", f"/loans/{U}/payoff", Action.LOAN_READ, None),
+    ("get", f"/loans/{U}/brief", Action.LOAN_READ, None),
+    ("get", f"/loans/{U}/contacts", Action.LOAN_READ, None),
+    ("post", f"/loans/{U}/contacts", Action.CONTACT_EDIT, {"role": "BANK_RM", "name": "X"}),
+    ("patch", f"/loans/{U}/contacts/{U}", Action.CONTACT_EDIT, {"phone": "1"}),
     ("get", f"/loans/{U}/audit", Action.AUDIT_READ, None),
     ("get", f"/loans/{U}/audit/export", Action.AUDIT_READ, None),
     ("put", "/system/as-of", Action.AS_OF_WRITE, {"as_of": "2026-12-15"}),

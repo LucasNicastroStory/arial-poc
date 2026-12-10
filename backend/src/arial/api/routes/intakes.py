@@ -9,21 +9,28 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, UploadFile
 from fastapi.responses import JSONResponse
 
 from arial.adapters.db.models import User
-from arial.api import views
-from arial.api.deps import ContainerDep, EngineDep, IdemDep, RequestIdDep, SessionDep, require
+from arial.api import loan_views, views
+from arial.api.deps import (
+    ClockDep,
+    ContainerDep,
+    EngineDep,
+    IdemDep,
+    RequestIdDep,
+    SessionDep,
+    require,
+)
 from arial.api.schemas import (
     DeclineIn,
     DocTypeIn,
     DocumentOut,
     FieldOut,
     IntakeOut,
-    LoanSummaryOut,
+    Loan360Out,
     ResolutionIn,
 )
-from arial.api.services import intake_service, run_processing
+from arial.api.services import intake_service, loan_service, run_processing
 from arial.application.audit import Actor
 from arial.application.errors import Invalid
-from arial.application.loan_service import LoanService
 from arial.application.permissions import Action
 
 router = APIRouter(tags=["intake"])
@@ -186,12 +193,13 @@ def resolve(
     return response
 
 
-@router.post("/intakes/{intake_id}/activate", response_model=LoanSummaryOut, status_code=201)
+@router.post("/intakes/{intake_id}/activate", response_model=Loan360Out, status_code=201)
 def activate(
     intake_id: uuid.UUID,
     user: Writer,
     session: SessionDep,
     c: ContainerDep,
+    clock: ClockDep,
     idem: IdemDep,
     rid: RequestIdDep,
 ) -> JSONResponse:
@@ -200,8 +208,8 @@ def activate(
     svc = intake_service(session, c, rid)
     loan = svc.activate(intake_id, Actor.user(user.id))
     session.flush()
-    summary = LoanService(session, c.ledger).summary(loan.id)
-    response = idem.respond(201, views.loan_summary(summary))
+    loans = loan_service(session, c, clock)
+    response = idem.respond(201, loan_views.loan360(loans, loans.context(loan)))
     session.commit()
     return response
 

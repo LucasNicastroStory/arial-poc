@@ -18,8 +18,9 @@ def test_seeding_activates_ten_loans_as_seed(
 ) -> None:
     result = seed_portfolio(clean_db, container)
     assert result.activated == list(SEEDED) and result.failed == []
-    loans = api.get("/loans").json()
-    assert len(loans) == 10 and all(x["activated_by"] == "seed" for x in loans)
+    rows = api.get("/loans").json()["rows"]
+    assert len(rows) == 10
+    assert all(api.get(f"/loans/{x['id']}").json()["activated_by"] == "seed" for x in rows)
     with clean_db.connect() as conn:
         actors = set(
             conn.execute(text("SELECT DISTINCT actor_type, actor_id FROM audit_events")).all()
@@ -38,7 +39,7 @@ def test_seeded_schedules_match_fixtures(api: Api, clean_db: Engine, container: 
             ).all()
         )
     for loan_id, key in keys.items():
-        schedule = api.get(f"/loans/{loan_id}").json()["schedule"]
+        schedule = api.get(f"/loans/{loan_id}/schedule").json()["rows"]
         expected = expected_schedule(key)
         assert [(r["due_date"], r["payment"]) for r in schedule] == [
             (e["due_date"], e["payment"]) for e in expected

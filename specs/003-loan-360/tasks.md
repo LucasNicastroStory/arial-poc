@@ -14,25 +14,25 @@ Tests come before the code they test. Every task names the requirements it cover
 
 ## Phase 2: Storage and seeding
 
-- [ ] T006 Models and migration `0003_loan360`: `default_cases`, `loan_briefs`, contact columns, constraints per data-model.md, in `backend/src/arial/adapters/db/models.py` and `backend/migrations/versions/0003_loan360.py`
-- [ ] T007 Seed the default cases for H and I (audited as `seed`) in `backend/src/arial/seed/portfolio.py`; integration test in `backend/tests/integration/test_seed_portfolio.py`
-- [ ] T008 Add `CONTACT_EDIT` to `backend/src/arial/application/permissions.py` and the route matrix test
+- [X] T006 Models and migration `0003_loan360`: `default_cases`, `loan_briefs`, contact columns, constraints per data-model.md, in `backend/src/arial/adapters/db/models.py` and `backend/migrations/versions/0003_loan360.py`
+- [X] T007 Seed the default cases for H and I (audited as `seed`) in `backend/src/arial/seed/portfolio.py`; integration test in `backend/tests/integration/test_seed_portfolio.py`
+- [X] T008 Add `CONTACT_EDIT` to `backend/src/arial/application/permissions.py` and the route matrix test
 
 ## Phase 3: Services and API (User Stories 2 to 7)
 
-- [ ] T009 [US2] [US3] Integration tests for `GET /loans` (filters, sorting, ten loans, all nine stages) and `GET /loans/{id}` (Loan A and C figures, sources on every term, as_of) in `backend/tests/integration/test_loan360.py`
-- [ ] T010 [US2] [US3] Loan service: snapshot assembly from loan terms, ledger port, default cases and clock; portfolio rows; Loan 360 view with terms and panels and their sources, in `backend/src/arial/application/loan_service.py`
-- [ ] T011 [US5] [US6] [US7] Integration tests for schedule JSON and CSV, payments and payoff (Loans A, B, C) in `backend/tests/integration/test_loan360.py`
-- [ ] T012 [US5] [US6] [US7] Routes `GET /loans`, `/loans/{id}`, `/schedule`, `/schedule.csv`, `/payments`, `/payoff` in `backend/src/arial/api/routes/loans.py`, schemas and views
-- [ ] T013 [US4] Integration tests for contacts: list, add, edit (original kept, audit before/after), `.example` rule, 403 for credit officer and auditor, in `backend/tests/integration/test_contacts.py`
-- [ ] T014 [US4] Contact service and routes `GET/POST /loans/{id}/contacts`, `PATCH /loans/{id}/contacts/{contact_id}`
-- [ ] T015 [US3] "No payment data" (FR-211): a loan with no ledger file shows `ledger_found: false`; test with a temporary ledger directory
+- [X] T009 [US2] [US3] Integration tests for `GET /loans` (filters, sorting, ten loans, all nine stages) and `GET /loans/{id}` (Loan A and C figures, sources on every term, as_of) in `backend/tests/integration/test_loan360.py`
+- [X] T010 [US2] [US3] Loan service: snapshot assembly from loan terms, ledger port, default cases and clock; portfolio rows; Loan 360 view with terms and panels and their sources, in `backend/src/arial/application/loan_service.py`
+- [X] T011 [US5] [US6] [US7] Integration tests for schedule JSON and CSV, payments and payoff (Loans A, B, C) in `backend/tests/integration/test_loan360.py`
+- [X] T012 [US5] [US6] [US7] Routes `GET /loans`, `/loans/{id}`, `/schedule`, `/schedule.csv`, `/payments`, `/payoff` in `backend/src/arial/api/routes/loans.py`, schemas and views
+- [X] T013 [US4] Integration tests for contacts: list, add, edit (original kept, audit before/after), `.example` rule, 403 for credit officer and auditor, in `backend/tests/integration/test_contacts.py`
+- [X] T014 [US4] Contact service and routes `GET/POST /loans/{id}/contacts`, `PATCH /loans/{id}/contacts/{contact_id}`
+- [X] T015 [US3] "No payment data" (FR-211): a loan with no ledger file shows `ledger_found: false`; test with a temporary ledger directory
 
 ## Phase 4: Loan brief (User Story 8, FR-210)
 
-- [ ] T016 [US8] Unit tests: facts payload for Loan C; template writer gives 5 to 8 points with sources; fact check drops a point with an unknown amount or date, in `backend/tests/unit/domain/test_brief.py`
-- [ ] T017 [US8] Implement facts payload and fact check in `backend/src/arial/domain/brief.py`, `BriefWriter` port, `TemplateBriefWriter`, `GeminiBriefWriter` with prompt `ag03-brief-v1`
-- [ ] T018 [US8] Brief service with cache by facts hash and audit on write; `GET /loans/{id}/brief`; integration test that a second read does not re-audit and an as-of change does
+- [X] T016 [US8] Unit tests: facts payload for Loan C; template writer gives 5 to 8 points with sources; fact check drops a point with an unknown amount or date, in `backend/tests/unit/domain/test_brief.py`
+- [X] T017 [US8] Implement facts payload and fact check in `backend/src/arial/domain/brief.py`, `BriefWriter` port, `TemplateBriefWriter`, `GeminiBriefWriter` with prompt `ag03-brief-v1`
+- [X] T018 [US8] Brief service with cache by facts hash and audit on write; `GET /loans/{id}/brief`; integration test that a second read does not re-audit and an as-of change does
 
 ## Phase 5: Web app (User Stories 2 to 8)
 

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import datetime as dt
+import json
+from dataclasses import dataclass, field
 
 from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
-from arial.adapters.db.models import Loan
+from arial.adapters.db.models import DefaultCase, Loan
 from arial.application.audit import SEED, AuditWriter
 from arial.application.intake_service import Adapters, IntakeService
 from arial.bootstrap import Container
@@ -19,6 +21,7 @@ class SeedResult:
     activated: list[str]
     skipped: list[str]
     failed: list[tuple[str, str]]
+    cases: list[str] = field(default_factory=list)
 
 
 def seed_portfolio(engine: Engine, c: Container) -> SeedResult:
@@ -65,7 +68,60 @@ def seed_portfolio(engine: Engine, c: Container) -> SeedResult:
                 svc.activate(intake.id, SEED)
                 session.commit()
                 activated.append(package.key)
-    return SeedResult(activated, skipped, failed)
+    return SeedResult(activated, skipped, failed, seed_default_cases(engine, c))
+
+
+def seed_default_cases(engine: Engine, c: Container) -> list[str]:
+    """Seeded default cases (04 section 6.5: Loan H pending, Loan I approved). Safe to repeat."""
+    path = c.seed_dir / "default_cases.json"
+    if not path.is_file():
+        return []
+    raw: dict[str, dict[str, str]] = json.loads(path.read_text(encoding="utf-8"))
+    seeded: list[str] = []
+    with Session(engine) as session:
+        audit = AuditWriter(session)
+        for key, case in sorted(raw.items()):
+            loan_file = json.loads((c.seed_dir / "loans" / f"{key}.json").read_text("utf-8"))
+            loan = session.scalar(select(Loan).where(Loan.loan_number == loan_file["loanNumber"]))
+            if loan is None:
+                continue
+            if session.scalar(select(DefaultCase.id).where(DefaultCase.loan_id == loan.id)):
+                continue
+            approved = case.get("approved")
+            row = DefaultCase(
+                loan_id=loan.id,
+                status="APPROVED" if approved else "PENDING_APPROVAL",
+                reason=case["reason"],
+                initiated_by=case["by"],
+                initiated_on=dt.date.fromisoformat(case["initiated"]),
+                decided_by=case.get("approver"),
+                decided_on=dt.date.fromisoformat(approved) if approved else None,
+                decision_reason=case.get("approveReason"),
+                notice_sent_on=(
+                    dt.date.fromisoformat(case["noticeSent"]) if case.get("noticeSent") else None
+                ),
+                notice_method=case.get("method"),
+            )
+            session.add(row)
+            session.flush()
+            audit.record(
+                SEED,
+                "DEFAULT_CASE_SEEDED",
+                entity="default_case",
+                entity_id=row.id,
+                loan_id=loan.id,
+                after={
+                    "status": row.status,
+                    "initiated_by": row.initiated_by,
+                    "initiated_on": case["initiated"],
+                    "decided_by": row.decided_by,
+                    "decided_on": approved,
+                    "notice_sent_on": case.get("noticeSent"),
+                },
+            )
+            seeded.append(key)
+        session.commit()
+    return seeded
 
 
 def _all_keys(c: Container) -> list[str]:

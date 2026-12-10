@@ -1,4 +1,4 @@
-"""Database models (specs/002-doc-intake-activation/data-model.md); the migrations match."""
+"""Database models (specs/00x-*/data-model.md); the migrations match."""
 
 from __future__ import annotations
 
@@ -75,6 +75,8 @@ CONTACT_ROLES = (
     "INSURANCE_AGENT",
     "BANK_RM",
 )
+CONTACT_ORIGINS = ("EXTRACTED", "USER")
+DEFAULT_CASE_STATUSES = ("PENDING_APPROVAL", "APPROVED", "REJECTED", "WITHDRAWN")
 MAX_FILE_BYTES = 25 * 1024 * 1024
 
 
@@ -265,7 +267,11 @@ class Loan(Base):
 
 class Contact(Base):
     __tablename__ = "contacts"
-    __table_args__ = (CheckConstraint(_in("role", CONTACT_ROLES), name="contacts_role_allowed"),)
+    __table_args__ = (
+        CheckConstraint(_in("role", CONTACT_ROLES), name="contacts_role_allowed"),
+        CheckConstraint(_in("origin", CONTACT_ORIGINS), name="contacts_origin_allowed"),
+        CheckConstraint("email IS NULL OR email LIKE '%.example'", name="contacts_email_synthetic"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     loan_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("loans.id"), nullable=False)
@@ -279,6 +285,59 @@ class Contact(Base):
     source_field_ids: Mapped[list[uuid.UUID]] = mapped_column(
         ARRAY(Uuid), nullable=False, default=list
     )
+    origin: Mapped[str] = mapped_column(
+        String, nullable=False, default="EXTRACTED", server_default="EXTRACTED"
+    )
+    original: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    updated_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    updated_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class DefaultCase(Base):
+    """Payment default cases (BR-401 to BR-405). Read-only in F2; F4 writes them."""
+
+    __tablename__ = "default_cases"
+    __table_args__ = (
+        CheckConstraint(_in("status", DEFAULT_CASE_STATUSES), name="default_cases_status_allowed"),
+        CheckConstraint("length(reason) >= 3", name="default_cases_reason_present"),
+        Index(
+            "default_cases_one_live_per_loan",
+            "loan_id",
+            unique=True,
+            postgresql_where=text("status IN ('PENDING_APPROVAL', 'APPROVED')"),
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    loan_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("loans.id"), nullable=False)
+    status: Mapped[str] = mapped_column(String, nullable=False)
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    initiated_by: Mapped[str] = mapped_column(ForeignKey("users.id"), nullable=False)
+    initiated_on: Mapped[dt.date] = mapped_column(Date, nullable=False)
+    decided_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    decided_on: Mapped[dt.date | None] = mapped_column(Date)
+    decision_reason: Mapped[str | None] = mapped_column(Text)
+    notice_sent_on: Mapped[dt.date | None] = mapped_column(Date)
+    notice_method: Mapped[str | None] = mapped_column(String)
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class LoanBrief(Base):
+    """Cached AG-03 briefs, one per loan and facts payload (FR-210)."""
+
+    __tablename__ = "loan_briefs"
+    __table_args__ = (UniqueConstraint("loan_id", "facts_hash", name="loan_briefs_one_per_facts"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    loan_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("loans.id"), nullable=False)
+    facts_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    as_of: Mapped[dt.date] = mapped_column(Date, nullable=False)
+    points: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False)
+    dropped: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, nullable=False, default=list)
+    model_id: Mapped[str] = mapped_column(String, nullable=False)
+    model_version: Mapped[str] = mapped_column(String, nullable=False)
+    prompt_version: Mapped[str] = mapped_column(String, nullable=False)
+    created_at: Mapped[dt.datetime] = _now()
 
 
 class AuditEvent(Base):

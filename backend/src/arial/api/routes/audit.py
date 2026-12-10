@@ -14,7 +14,7 @@ from arial.api import views
 from arial.api.deps import ContainerDep, SessionDep, require
 from arial.api.schemas import AuditEventOut
 from arial.application.audit import loan_timeline
-from arial.application.loan_service import LoanService
+from arial.application.loan_service import get_loan
 from arial.application.permissions import Action
 
 router = APIRouter(tags=["audit"])
@@ -22,7 +22,7 @@ Auditor = Annotated[User, Depends(require(Action.AUDIT_READ))]
 
 
 def _events(session: SessionDep, c: ContainerDep, loan_id: uuid.UUID) -> list[AuditEventOut]:
-    loan = LoanService(session, c.ledger).get(loan_id)
+    loan = get_loan(session, loan_id)
     return [views.audit_event(e) for e in loan_timeline(session, loan.id, [loan.intake_id])]
 
 
@@ -35,7 +35,7 @@ def timeline(
 
 @router.get("/loans/{loan_id}/audit/export", response_model=list[AuditEventOut])
 def export(loan_id: uuid.UUID, _: Auditor, session: SessionDep, c: ContainerDep) -> JSONResponse:
-    loan = LoanService(session, c.ledger).get(loan_id)
+    loan = get_loan(session, loan_id)
     events = _events(session, c, loan_id)
     return JSONResponse(
         jsonable_encoder(events),

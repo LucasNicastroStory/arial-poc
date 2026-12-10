@@ -19,6 +19,7 @@ def main() -> int:
     result = seed_portfolio(engine, container)
     done, present = len(result.activated), len(result.skipped)
     print(f"[arial] seed loans: {done} activated, {present} already present")
+    print(f"[arial] seed default cases: {len(result.cases)} added")
     for key, reason in result.failed:
         print(f"[arial] seed loan {key} not loaded: {reason}", file=sys.stderr)
     return 1 if result.failed else 0

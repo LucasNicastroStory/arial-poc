@@ -30,9 +30,10 @@ def test_activate_loan_c(api: Api) -> None:
     assert r.status_code == 201, r.text
     loan = r.json()
     assert loan["loan_number"] == "4100-0117" and loan["status"] == "ACTIVE"
-    assert loan["ledger_linked"] is True and loan["ledger_transaction_count"] == 57
-    assert loan["stage_evaluation"] == "PENDING"
-    schedule = loan["schedule"]
+    assert loan["ledger_linked"] is True and loan["ledger_found"] is True
+    payments = api.get(f"/loans/{loan['id']}/payments").json()
+    assert len(payments["transactions"]) == 57
+    schedule = api.get(f"/loans/{loan['id']}/schedule").json()["rows"]
     expected = expected_schedule("C")
     assert len(schedule) == 60
     for got, exp in zip(schedule, expected, strict=True):
@@ -43,7 +44,7 @@ def test_activate_loan_c(api: Api) -> None:
             exp["principal"],
         )
     assert schedule[-1]["payment"] == "1079183.97"
-    roles = {c["role"] for c in loan["contacts"]}
+    roles = {c["role"] for c in api.get(f"/loans/{loan['id']}/contacts").json()}
     assert roles == {
         "BORROWER_PRIMARY",
         "BORROWER_SECONDARY",
@@ -55,17 +56,17 @@ def test_activate_loan_c(api: Api) -> None:
         "BANK_RM",
     }
     assert len(loan["documents"]) == 7
-    assert loan["rm_user_id"] == "u-rm-01"
+    assert loan["rm"]["id"] == "u-rm-01"
     assert api.intake(iid)["status"] == "ACTIVE"
-    assert api.get(f"/loans/{loan['id']}").json()["schedule"] == schedule
 
 
 def test_no_payment_data_when_ledger_has_no_record(api: Api, clean_db: Engine, container) -> None:  # type: ignore[no-untyped-def]
     container.ledger.get_transactions = lambda n: None
     iid = api.to_review("L")["id"]
     loan = api.post(f"/intakes/{iid}/activate").json()
-    assert loan["ledger_linked"] is False and loan["ledger_transaction_count"] == 0
-    assert len(loan["schedule"]) == len(expected_schedule("L"))
+    assert loan["ledger_linked"] is False and loan["ledger_found"] is False
+    schedule = api.get(f"/loans/{loan['id']}/schedule").json()["rows"]
+    assert len(schedule) == len(expected_schedule("L"))
 
 
 def test_duplicate_loan_number_is_refused(api: Api) -> None:

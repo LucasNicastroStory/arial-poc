@@ -4,13 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from arial.adapters.db.models import AuditEvent, Contact, Document, ExtractedField, FlagRow, Intake
+from arial.adapters.db.models import AuditEvent, Document, ExtractedField, FlagRow, Intake
 from arial.agents.field_specs import FIELD_SPECS
 from arial.api import schemas as s
 from arial.application.intake_service import IntakeService, QueueEntry
-from arial.application.loan_service import LoanSummary
 from arial.domain.intake.flags import ACCEPTABLE, FlagCode
-from arial.domain.money import money_str
 
 DOC_ORDER = list(FIELD_SPECS)
 
@@ -150,48 +148,6 @@ def _field(r: ExtractedField, d: Document, flags: list[FlagRow]) -> s.FieldOut:
         source_text=r.source_text,
         highlight=s.HighlightOut.model_validate(r.highlight) if r.highlight else None,
         flags=[flag(f) for f in flags],
-    )
-
-
-def contact(c: Contact) -> s.ContactOut:
-    return s.ContactOut.model_validate(c, from_attributes=True)
-
-
-def loan_summary(x: LoanSummary) -> s.LoanSummaryOut:
-    loan = x.loan
-    return s.LoanSummaryOut(
-        id=loan.id,
-        loan_number=loan.loan_number,
-        borrower=loan.borrower_legal_name,
-        status="ACTIVE",
-        principal=money_str(loan.principal),
-        annual_rate=f"{loan.annual_rate.normalize():f}",
-        funding_date=loan.funding_date,
-        rm_user_id=loan.rm_user_id,
-        terms=loan.terms,
-        agreement=loan.agreement,
-        contacts=[contact(c) for c in x.contacts],
-        documents=[document(d) for d in x.documents],
-        ledger_linked=loan.ledger_linked,
-        ledger_transaction_count=x.ledger_transaction_count,
-        stage_evaluation="PENDING",
-        intake_id=loan.intake_id,
-        activated_at=loan.activated_at,
-        activated_by=loan.activated_by,
-        schedule=[
-            s.InstallmentOut(
-                number=r.number,
-                due_date=r.due_date,
-                opening_balance=money_str(r.opening_balance),
-                payment=money_str(r.payment),
-                interest=money_str(r.interest),
-                principal=money_str(r.principal),
-                closing_balance=money_str(r.closing_balance),
-                interest_pct=f"{r.interest_pct:.2f}",
-                principal_pct=f"{r.principal_pct:.2f}",
-            )
-            for r in x.schedule
-        ],
     )
 
 
