@@ -6,11 +6,11 @@ Tests come before the code they test. Every task names the requirements it cover
 
 ## Phase 1: Domain engine (User Story 1, BR-202 to BR-208, BR-301)
 
-- [ ] T001 [US1] Golden test: snapshot for all sixteen loans equals every field of `expected_values_2026-12-15.json` (except alerts), including stage and stage history, in `backend/tests/unit/domain/test_servicing_golden.py` (SC-001)
-- [ ] T002 [P] [US1] Unit tests for BR-202 edge cases (payment after D ignored, overpayment issue, partial payment, late-charge overpayment, unknown installment) and BR-203 boundaries (last grace day, due today) in `backend/tests/unit/domain/test_servicing.py`
-- [ ] T003 [P] [US1] Property tests: applied amounts never exceed scheduled amounts; outstanding + repaid = principal; status set is consistent with paid date in `backend/tests/unit/domain/test_servicing_properties.py`
-- [ ] T004 [US1] Implement `backend/src/arial/domain/servicing.py` (BR-202 to BR-208)
-- [ ] T005 [US1] Implement `backend/src/arial/domain/stage.py` (BR-301 stage and history) and stage unit tests in `backend/tests/unit/domain/test_stage.py` (time travel: Loan C on 2027-01-12 is `DELINQUENT`)
+- [X] T001 [US1] Golden test: snapshot for all sixteen loans equals every field of `expected_values_2026-12-15.json` (except alerts), including stage and stage history, in `backend/tests/unit/domain/test_servicing_golden.py` (SC-001)
+- [X] T002 [P] [US1] Unit tests for BR-202 edge cases (payment after D ignored, overpayment issue, partial payment, late-charge overpayment, unknown installment) and BR-203 boundaries (last grace day, due today) in `backend/tests/unit/domain/test_servicing.py`
+- [X] T003 [P] [US1] Property tests: applied amounts never exceed scheduled amounts; outstanding + repaid = principal; status set is consistent with paid date in `backend/tests/unit/domain/test_servicing_properties.py`
+- [X] T004 [US1] Implement `backend/src/arial/domain/servicing.py` (BR-202 to BR-208)
+- [X] T005 [US1] Implement `backend/src/arial/domain/stage.py` (BR-301 stage and history) and stage unit tests in `backend/tests/unit/domain/test_stage.py` (time travel: Loan C on 2027-01-12 is `DELINQUENT`)
 
 ## Phase 2: Storage and seeding
 
