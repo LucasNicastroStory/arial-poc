@@ -54,6 +54,26 @@ minutes on a typical connection. SC-001's 10-minute limit holds.
 4. Set `SMTP_HOST=smtp.gmail.com` and `ARIAL_ENV=demo`, then start the service. Expect it to refuse
    to start with a message about the mail host.
 
+### Section 3 results (T035, 2026-12-10)
+
+Every `ci.yml` job's commands, run locally on the build sandbox:
+
+| Job | Result |
+|---|---|
+| `backend-quality` | Pass: ruff check and format, mypy strict (39 files), import-linter 2 contracts kept |
+| `backend-tests` | Pass: 51 tests; coverage 85.5% against the 80% gate |
+| `migrations` | Pass: upgrade head, downgrade base, upgrade head |
+| `frontend-quality` | Pass: eslint, prettier, tsc |
+| `frontend-tests` | Pass: 3 Vitest tests; production build |
+| `security` | Pass: gitleaks (full history) no leaks; pip-audit and pnpm audit no known vulnerabilities |
+| `seed-sync` | Pass |
+| `synthetic-data` | Pass: 277 files, 0 problems |
+| `e2e` (Playwright against the running stack) | Pass: 1 test |
+
+Pre-commit: blocks a `.env` file ("`.env` files must never be committed...") and blocks a staged
+file holding a planted Slack bot token (gitleaks rule `slack-bot-token`). Step 2 (a failing PR
+blocks the merge) needs the branch protection settings in CONTRIBUTING.md applied on GitHub.
+
 ## 4. Handover readiness (User Story 4, SC-005)
 
 1. Check that README, CONTRIBUTING, CHANGELOG, NOTICE, `.env.example`, `docs/demo-runbook.md` and

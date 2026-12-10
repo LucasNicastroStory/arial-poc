@@ -126,11 +126,13 @@ def test_committed_pdfs_cover_every_recording() -> None:
 
 @needs_weasyprint
 def test_committed_pdfs_have_the_generated_text(generated: Path) -> None:
-    # Fonts can differ between the API image and this machine, so compare text, not bytes.
+    # Font versions can differ between the API image and this machine, which can move line
+    # breaks, so compare the words on each page rather than the bytes or the raw lines.
+    def words(pdf: Path) -> list[list[str]]:
+        return [text.replace("-\n", "-").split() for text in _texts(pdf)]
+
     for committed in sorted((REPO / "seed" / "pdf").rglob("*.pdf")):
         fresh = generated / committed.relative_to(REPO / "seed" / "pdf")
         if filecmp.cmp(committed, fresh, shallow=False):
             continue
-        assert _texts(committed) == _texts(fresh), (
-            f"{committed.name} is out of date: run make generate"
-        )
+        assert words(committed) == words(fresh), f"{committed.name} is stale: run make generate"

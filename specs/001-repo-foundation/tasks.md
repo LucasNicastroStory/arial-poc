@@ -106,17 +106,17 @@ Web app layout: `backend/src/arial/`, `backend/tests/`, `frontend/src/`, `seed/`
 
 ### Tests for User Story 3
 
-- [ ] T028 [P] [US3] Unit tests for `tools/check_synthetic.py` (accepts `00-` tax IDs and `.example` emails, rejects others) in `backend/tests/unit/test_check_synthetic.py` (FR-017)
+- [X] T028 [P] [US3] Unit tests for `tools/check_synthetic.py` (accepts `00-` tax IDs and `.example` emails, rejects others) in `backend/tests/unit/test_check_synthetic.py` (FR-017)
 
 ### Implementation for User Story 3
 
-- [ ] T029 [P] [US3] Create `.pre-commit-config.yaml` (ruff, mypy, prettier, eslint, gitleaks, end-of-file-fixer, trailing-whitespace, check-added-large-files excluding `seed/pdf/`, local hook blocking `.env`) and `.gitleaks.toml` (FR-012)
-- [ ] T030 [P] [US3] Implement `tools/check_synthetic.py` over `seed/` (FR-017)
-- [ ] T031 [US3] Create `.github/workflows/ci.yml` with jobs `backend-quality`, `backend-tests` (Postgres 16 service), `migrations` (up, down, up), `frontend-quality`, `frontend-tests` (Vitest and build), `security` (gitleaks, pip-audit, pnpm audit), `seed-sync` and `synthetic-data` (FR-010)
-- [ ] T032 [P] [US3] Create `.github/workflows/e2e.yml` (Compose up, then a Playwright smoke test of the shell page in `frontend/e2e/shell.spec.ts`) and `.github/workflows/codeql.yml`
-- [ ] T033 [P] [US3] Create `.github/dependabot.yml` (pip, npm, github-actions, docker, weekly), `.github/CODEOWNERS`, `.github/pull_request_template.md` (05 section 4 checklist) and `.github/ISSUE_TEMPLATE/bug.yml` and `task.yml`
-- [ ] T034 [US3] Add the `test`, `e2e`, `lint`, `fmt`, `docs`, `sync-seed` and `check-seed` targets to `Makefile` (FR-003)
-- [ ] T035 [US3] Run every `ci.yml` job's commands locally and record the results; confirm pre-commit blocks a `.env` file and a planted secret (SC-004)
+- [X] T029 [P] [US3] Create `.pre-commit-config.yaml` (ruff, mypy, prettier, eslint, gitleaks, end-of-file-fixer, trailing-whitespace, check-added-large-files excluding `seed/pdf/`, local hook blocking `.env`) and `.gitleaks.toml` (FR-012)
+- [X] T030 [P] [US3] Implement `tools/check_synthetic.py` over `seed/` (FR-017)
+- [X] T031 [US3] Create `.github/workflows/ci.yml` with jobs `backend-quality`, `backend-tests` (Postgres 16 service), `migrations` (up, down, up), `frontend-quality`, `frontend-tests` (Vitest and build), `security` (gitleaks, pip-audit, pnpm audit), `seed-sync` and `synthetic-data` (FR-010)
+- [X] T032 [P] [US3] Create `.github/workflows/e2e.yml` (Compose up, then a Playwright smoke test of the shell page in `frontend/e2e/shell.spec.ts`) and `.github/workflows/codeql.yml`
+- [X] T033 [P] [US3] Create `.github/dependabot.yml` (uv for Python so `uv.lock` updates too, npm, github-actions, docker, docker-compose, weekly), `.github/CODEOWNERS`, `.github/pull_request_template.md` (05 section 4 checklist) and `.github/ISSUE_TEMPLATE/bug.yml` and `task.yml`
+- [X] T034 [US3] Add the `test`, `e2e`, `lint`, `fmt`, `docs`, `sync-seed` and `check-seed` targets to `Makefile` (FR-003)
+- [X] T035 [US3] Run every `ci.yml` job's commands locally and record the results; confirm pre-commit blocks a `.env` file and a planted secret (SC-004)
 
 **Checkpoint**: Every gate runs locally and is ready to run on GitHub once the repository is connected.
 
