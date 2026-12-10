@@ -71,7 +71,7 @@ Web app layout: `backend/src/arial/`, `backend/tests/`, `frontend/src/`, `seed/`
 - [ ] T019 [US1] Implement the FastAPI app in `backend/src/arial/api/main.py` with `backend/src/arial/api/routes/health.py` (database `SELECT 1`, Mailpit `/readyz`, version, as-of) and `backend/src/arial/api/routes/system.py` (FR-004, FR-005)
 - [ ] T020 [P] [US1] Implement the shell page in `frontend/src/app/App.tsx` and `frontend/src/app/HealthPanel.tsx`, with a typed client in `frontend/src/api/client.ts` and a Vitest test in `frontend/src/app/App.test.tsx` covering all-up and one-down states (FR-004)
 - [ ] T021 [US1] Implement the `demo`, `stop`, `reset` and `seed` targets in `Makefile`, with the Docker-running check and the printed addresses from `contracts/make-targets.md` (FR-002, FR-003)
-- [ ] T022 [US1] Run quickstart section 1, steps 1 to 6, and record cold and warm start times in `specs/001-repo-foundation/quickstart.md` (SC-001)
+- [ ] T022 [US1] Run quickstart section 1, steps 1 to 6, record cold and warm start times in `specs/001-repo-foundation/quickstart.md` (SC-001), and confirm every container runs as a non-root user; add a `container-users` check to `Makefile` that fails if any service's process runs as UID 0 (FR-016, analysis finding)
 
 **Checkpoint**: The demo environment starts with one command and shows health.
 
