@@ -13,7 +13,9 @@ from arial.config import get_settings
 
 @lru_cache(maxsize=4)
 def engine_for(url: str) -> Engine:
-    return create_engine(url, pool_pre_ping=True, future=True)
+    # A short connect timeout keeps the health check fast when the database is down.
+    connect_args = {"connect_timeout": 2} if url.startswith("postgresql") else {}
+    return create_engine(url, pool_pre_ping=True, future=True, connect_args=connect_args)
 
 
 def get_engine() -> Engine:

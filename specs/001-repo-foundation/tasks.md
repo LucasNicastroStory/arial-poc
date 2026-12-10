@@ -61,17 +61,17 @@ Web app layout: `backend/src/arial/`, `backend/tests/`, `frontend/src/`, `seed/`
 
 ### Tests for User Story 1
 
-- [ ] T015 [P] [US1] Unit tests for the mail-host guard and invalid configuration in `backend/tests/unit/test_config.py` (FR-013, FR-014)
-- [ ] T016 [P] [US1] Integration tests for `GET /api/v1/health` (database up and down, mail up and down) and `GET /api/v1/system/as-of`, checked against `contracts/api-f0.openapi.yaml`, in `backend/tests/integration/test_health.py` (FR-004, FR-005)
-- [ ] T017 [P] [US1] Integration test that seeding twice leaves exactly five users, in `backend/tests/integration/test_seed.py` (FR-006)
+- [X] T015 [P] [US1] Unit tests for the mail-host guard and invalid configuration in `backend/tests/unit/test_config.py` (FR-013, FR-014)
+- [X] T016 [P] [US1] Integration tests for `GET /api/v1/health` (database up and down, mail up and down), `GET /api/v1/system/as-of` and `GET /api/v1/users`, checked against `contracts/api-f0.openapi.yaml`, in `backend/tests/integration/test_health.py` (FR-004, FR-005)
+- [X] T017 [P] [US1] Integration test that seeding twice leaves exactly five users, in `backend/tests/integration/test_seed.py` (FR-006)
 
 ### Implementation for User Story 1
 
-- [ ] T018 [US1] Implement the idempotent seed loader for `seed/users.json` (upsert by `id`) in `backend/src/arial/seed/__main__.py` (FR-006)
-- [ ] T019 [US1] Implement the FastAPI app in `backend/src/arial/api/main.py` with `backend/src/arial/api/routes/health.py` (database `SELECT 1`, Mailpit `/readyz`, version, as-of) and `backend/src/arial/api/routes/system.py` (FR-004, FR-005)
-- [ ] T020 [P] [US1] Implement the shell page in `frontend/src/app/App.tsx` and `frontend/src/app/HealthPanel.tsx`, with a typed client in `frontend/src/api/client.ts` and a Vitest test in `frontend/src/app/App.test.tsx` covering all-up and one-down states (FR-004)
-- [ ] T021 [US1] Implement the `demo`, `stop`, `reset` and `seed` targets in `Makefile`, with the Docker-running check and the printed addresses from `contracts/make-targets.md` (FR-002, FR-003)
-- [ ] T022 [US1] Run quickstart section 1, steps 1 to 6, record cold and warm start times in `specs/001-repo-foundation/quickstart.md` (SC-001), and confirm every container runs as a non-root user; add a `container-users` check to `Makefile` that fails if any service's process runs as UID 0 (FR-016, analysis finding)
+- [X] T018 [US1] Implement the idempotent seed loader for `seed/users.json` (upsert by `id`) in `backend/src/arial/seed/__main__.py` (FR-006)
+- [X] T019 [US1] Implement the FastAPI app in `backend/src/arial/api/main.py` with `backend/src/arial/api/routes/health.py` (database `SELECT 1`, Mailpit `/readyz`, version, as-of) `backend/src/arial/api/routes/system.py` (FR-004, FR-005) and `backend/src/arial/api/routes/users.py` (read-only list of seed users for the shell page; added during implementation because the US1 independent test needs it and the contract lacked it)
+- [X] T020 [P] [US1] Implement the shell page in `frontend/src/app/App.tsx` and `frontend/src/app/HealthPanel.tsx`, with a typed client in `frontend/src/api/client.ts` and a Vitest test in `frontend/src/app/App.test.tsx` covering all-up and one-down states and the seed user list (FR-004)
+- [X] T021 [US1] Implement the `demo`, `stop`, `reset` and `seed` targets in `Makefile`, with the Docker-running check and the printed addresses from `contracts/make-targets.md` (FR-002, FR-003)
+- [X] T022 [US1] Run quickstart section 1, steps 1 to 6, record cold and warm start times in `specs/001-repo-foundation/quickstart.md` (SC-001), and confirm every container runs as a non-root user; add a `container-users` check to `Makefile` that fails if any service's process runs as UID 0 (FR-016, analysis finding)
 
 **Checkpoint**: The demo environment starts with one command and shows health.
 

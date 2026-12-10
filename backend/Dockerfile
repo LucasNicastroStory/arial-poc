@@ -10,9 +10,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 
 # Optional extra CA certificates for TLS-inspecting networks (see docker/certs/README.md),
-# then the system libraries WeasyPrint needs to render PDFs.
+# then the system libraries WeasyPrint needs to render PDFs. Packages come over HTTPS.
 COPY docker/certs/ /usr/local/share/ca-certificates/extra/
 RUN update-ca-certificates \
+ && sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
  && apt-get update \
  && apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core \
  && rm -rf /var/lib/apt/lists/* \

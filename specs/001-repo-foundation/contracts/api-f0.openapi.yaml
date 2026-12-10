@@ -28,8 +28,28 @@ paths:
                 required: [as_of]
                 properties:
                   as_of: { type: string, format: date, examples: ["2026-12-15"] }
+  /users:
+    get:
+      summary: The seed users, for the shell page (US1 independent test). F1 adds roles and the switcher.
+      responses:
+        "200":
+          description: Users ordered by id
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/User" }
 components:
   schemas:
+    User:
+      type: object
+      required: [id, name, role, email]
+      properties:
+        id: { type: string, examples: ["u-ops-01"] }
+        name: { type: string }
+        role: { type: string, enum: [ops_analyst, rm, collections, credit_officer, auditor] }
+        email: { type: string }
+        phone: { type: [string, "null"] }
     Health:
       type: object
       required: [status, components, version, as_of]
