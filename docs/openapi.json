@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ARIAL API",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "paths": {
     "/api/v1/health": {
@@ -1046,7 +1046,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LoanSummaryOut"
+                  "$ref": "#/components/schemas/Loan360Out"
                 }
               }
             }
@@ -1268,9 +1268,81 @@
         "tags": [
           "loans"
         ],
-        "summary": "List Loans",
-        "operationId": "list_loans_api_v1_loans_get",
+        "summary": "Portfolio",
+        "operationId": "portfolio_api_v1_loans_get",
         "parameters": [
+          {
+            "name": "stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Stage"
+            }
+          },
+          {
+            "name": "rm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rm"
+            }
+          },
+          {
+            "name": "has_alerts",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Has Alerts"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "loan_number",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(asc|desc)$",
+              "default": "asc",
+              "title": "Order"
+            }
+          },
           {
             "name": "x-user-id",
             "in": "header",
@@ -1294,11 +1366,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/LoanListItem"
-                  },
-                  "title": "Response List Loans Api V1 Loans Get"
+                  "$ref": "#/components/schemas/PortfolioOut"
                 }
               }
             }
@@ -1321,8 +1389,8 @@
         "tags": [
           "loans"
         ],
-        "summary": "Get Loan",
-        "operationId": "get_loan_api_v1_loans__loan_id__get",
+        "summary": "Loan360",
+        "operationId": "loan360_api_v1_loans__loan_id__get",
         "parameters": [
           {
             "name": "loan_id",
@@ -1357,7 +1425,525 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LoanSummaryOut"
+                  "$ref": "#/components/schemas/Loan360Out"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/loans/{loan_id}/schedule": {
+      "get": {
+        "tags": [
+          "loans"
+        ],
+        "summary": "Schedule",
+        "operationId": "schedule_api_v1_loans__loan_id__schedule_get",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/loans/{loan_id}/schedule.csv": {
+      "get": {
+        "tags": [
+          "loans"
+        ],
+        "summary": "Schedule Csv",
+        "operationId": "schedule_csv_api_v1_loans__loan_id__schedule_csv_get",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The schedule as CSV",
+            "content": {
+              "text/csv": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/loans/{loan_id}/payments": {
+      "get": {
+        "tags": [
+          "loans"
+        ],
+        "summary": "Payments",
+        "operationId": "payments_api_v1_loans__loan_id__payments_get",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/loans/{loan_id}/payoff": {
+      "get": {
+        "tags": [
+          "loans"
+        ],
+        "summary": "Payoff",
+        "operationId": "payoff_api_v1_loans__loan_id__payoff_get",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayoffOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/loans/{loan_id}/contacts": {
+      "get": {
+        "tags": [
+          "loans"
+        ],
+        "summary": "Contacts",
+        "operationId": "contacts_api_v1_loans__loan_id__contacts_get",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContactOut"
+                  },
+                  "title": "Response Contacts Api V1 Loans  Loan Id  Contacts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "loans"
+        ],
+        "summary": "Add Contact",
+        "operationId": "add_contact_api_v1_loans__loan_id__contacts_post",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/loans/{loan_id}/contacts/{contact_id}": {
+      "patch": {
+        "tags": [
+          "loans"
+        ],
+        "summary": "Edit Contact",
+        "operationId": "edit_contact_api_v1_loans__loan_id__contacts__contact_id__patch",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "contact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Contact Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/loans/{loan_id}/brief": {
+      "get": {
+        "tags": [
+          "loans"
+        ],
+        "summary": "Brief",
+        "description": "AG-03 brief from the facts payload; regenerated when the facts change (FR-210).",
+        "operationId": "brief_api_v1_loans__loan_id__brief_get",
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Loan Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BriefOut"
                 }
               }
             }
@@ -1669,6 +2255,30 @@
         ],
         "title": "AuditEventOut"
       },
+      "BalloonOut": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Due Date"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "due_date",
+          "amount"
+        ],
+        "title": "BalloonOut"
+      },
       "Body_upload_api_v1_intakes__intake_id__documents_post": {
         "properties": {
           "file": {
@@ -1711,6 +2321,121 @@
           "bottom"
         ],
         "title": "BoxOut"
+      },
+      "BriefOut": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/BriefPointOut"
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "prompt_version": {
+            "type": "string",
+            "title": "Prompt Version"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "dropped": {
+            "type": "integer",
+            "title": "Dropped"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "points",
+          "model_id",
+          "prompt_version",
+          "generated_at",
+          "dropped"
+        ],
+        "title": "BriefOut"
+      },
+      "BriefPointOut": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/BriefSourceOut"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "sources"
+        ],
+        "title": "BriefPointOut"
+      },
+      "BriefSourceOut": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "document",
+              "figure",
+              "alert"
+            ],
+            "title": "Kind"
+          },
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "document_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Id"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "ref",
+          "label"
+        ],
+        "title": "BriefSourceOut"
       },
       "CompletenessOut": {
         "properties": {
@@ -1757,6 +2482,91 @@
           "mail"
         ],
         "title": "Components"
+      },
+      "ContactIn": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "organisation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisation"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "title": "ContactIn"
       },
       "ContactOut": {
         "properties": {
@@ -1834,6 +2644,69 @@
               }
             ],
             "title": "Address"
+          },
+          "is_notice": {
+            "type": "boolean",
+            "title": "Is Notice"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "EXTRACTED",
+              "USER"
+            ],
+            "title": "Origin"
+          },
+          "original": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated By"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Sources"
           }
         },
         "type": "object",
@@ -1845,9 +2718,122 @@
           "title",
           "email",
           "phone",
-          "address"
+          "address",
+          "is_notice",
+          "origin",
+          "original",
+          "updated_by",
+          "updated_at",
+          "sources"
         ],
         "title": "ContactOut"
+      },
+      "ContactPatch": {
+        "properties": {
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "organisation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisation"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          }
+        },
+        "type": "object",
+        "title": "ContactPatch"
+      },
+      "DataIssueOut": {
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "title": "Transaction Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "transaction_id",
+          "message"
+        ],
+        "title": "DataIssueOut"
       },
       "DeclineIn": {
         "properties": {
@@ -2282,60 +3268,6 @@
         ],
         "title": "HighlightOut"
       },
-      "InstallmentOut": {
-        "properties": {
-          "number": {
-            "type": "integer",
-            "title": "Number"
-          },
-          "due_date": {
-            "type": "string",
-            "format": "date",
-            "title": "Due Date"
-          },
-          "opening_balance": {
-            "type": "string",
-            "title": "Opening Balance"
-          },
-          "payment": {
-            "type": "string",
-            "title": "Payment"
-          },
-          "interest": {
-            "type": "string",
-            "title": "Interest"
-          },
-          "principal": {
-            "type": "string",
-            "title": "Principal"
-          },
-          "closing_balance": {
-            "type": "string",
-            "title": "Closing Balance"
-          },
-          "interest_pct": {
-            "type": "string",
-            "title": "Interest Pct"
-          },
-          "principal_pct": {
-            "type": "string",
-            "title": "Principal Pct"
-          }
-        },
-        "type": "object",
-        "required": [
-          "number",
-          "due_date",
-          "opening_balance",
-          "payment",
-          "interest",
-          "principal",
-          "closing_balance",
-          "interest_pct",
-          "principal_pct"
-        ],
-        "title": "InstallmentOut"
-      },
       "IntakeOut": {
         "properties": {
           "id": {
@@ -2474,6 +3406,122 @@
         ],
         "title": "IntakeOut"
       },
+      "KeyFiguresOut": {
+        "properties": {
+          "original_principal": {
+            "type": "string",
+            "title": "Original Principal"
+          },
+          "outstanding_principal": {
+            "type": "string",
+            "title": "Outstanding Principal"
+          },
+          "principal_repaid": {
+            "type": "string",
+            "title": "Principal Repaid"
+          },
+          "pct_repaid": {
+            "type": "string",
+            "title": "Pct Repaid"
+          },
+          "interest_paid": {
+            "type": "string",
+            "title": "Interest Paid"
+          },
+          "annual_rate": {
+            "type": "string",
+            "title": "Annual Rate"
+          },
+          "default_rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Rate"
+          },
+          "next_installment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NextInstallmentOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "total_past_due": {
+            "type": "string",
+            "title": "Total Past Due"
+          },
+          "past_due_installments": {
+            "type": "string",
+            "title": "Past Due Installments"
+          },
+          "unpaid_late_charges": {
+            "type": "string",
+            "title": "Unpaid Late Charges"
+          },
+          "days_to_maturity": {
+            "type": "integer",
+            "title": "Days To Maturity"
+          },
+          "maturity_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Maturity Date"
+          },
+          "payoff": {
+            "type": "string",
+            "title": "Payoff"
+          },
+          "balloon": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BalloonOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_contact": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Contact"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original_principal",
+          "outstanding_principal",
+          "principal_repaid",
+          "pct_repaid",
+          "interest_paid",
+          "annual_rate",
+          "default_rate",
+          "next_installment",
+          "total_past_due",
+          "past_due_installments",
+          "unpaid_late_charges",
+          "days_to_maturity",
+          "maturity_date",
+          "payoff",
+          "balloon",
+          "last_contact"
+        ],
+        "title": "KeyFiguresOut"
+      },
       "LateFileOut": {
         "properties": {
           "filename": {
@@ -2492,58 +3540,35 @@
         ],
         "title": "LateFileOut"
       },
-      "LoanListItem": {
+      "LateSummaryOut": {
         "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
+          "late_installments_12m": {
+            "type": "integer",
+            "title": "Late Installments 12M"
           },
-          "loan_number": {
+          "assessed": {
             "type": "string",
-            "title": "Loan Number"
+            "title": "Assessed"
           },
-          "borrower": {
+          "paid": {
             "type": "string",
-            "title": "Borrower"
+            "title": "Paid"
           },
-          "status": {
+          "unpaid": {
             "type": "string",
-            "const": "ACTIVE",
-            "title": "Status"
-          },
-          "principal": {
-            "type": "string",
-            "title": "Principal"
-          },
-          "annual_rate": {
-            "type": "string",
-            "title": "Annual Rate"
-          },
-          "activated_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Activated At"
-          },
-          "activated_by": {
-            "type": "string",
-            "title": "Activated By"
+            "title": "Unpaid"
           }
         },
         "type": "object",
         "required": [
-          "id",
-          "loan_number",
-          "borrower",
-          "status",
-          "principal",
-          "annual_rate",
-          "activated_at",
-          "activated_by"
+          "late_installments_12m",
+          "assessed",
+          "paid",
+          "unpaid"
         ],
-        "title": "LoanListItem"
+        "title": "LateSummaryOut"
       },
-      "LoanSummaryOut": {
+      "Loan360Out": {
         "properties": {
           "id": {
             "type": "string",
@@ -2563,13 +3588,50 @@
             "const": "ACTIVE",
             "title": "Status"
           },
-          "principal": {
+          "stage": {
             "type": "string",
-            "title": "Principal"
+            "enum": [
+              "PAID_OFF",
+              "IN_DEFAULT",
+              "DEFAULT_PENDING_APPROVAL",
+              "DEFAULT_REVIEW",
+              "DELINQUENT",
+              "EARLY_DELINQUENCY",
+              "MATURING",
+              "ONBOARDING",
+              "PERFORMING"
+            ],
+            "title": "Stage"
           },
-          "annual_rate": {
+          "dpd": {
+            "type": "integer",
+            "title": "Dpd"
+          },
+          "bucket": {
             "type": "string",
-            "title": "Annual Rate"
+            "enum": [
+              "CURRENT",
+              "1-29",
+              "30-59",
+              "60-89",
+              "90+"
+            ],
+            "title": "Bucket"
+          },
+          "rm": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
           },
           "funding_date": {
             "anyOf": [
@@ -2583,37 +3645,30 @@
             ],
             "title": "Funding Date"
           },
-          "rm_user_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Rm User Id"
+          "ledger_linked": {
+            "type": "boolean",
+            "title": "Ledger Linked"
           },
-          "terms": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "type": "object",
-            "title": "Terms"
+          "ledger_found": {
+            "type": "boolean",
+            "title": "Ledger Found"
           },
-          "agreement": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "type": "object",
-            "title": "Agreement"
-          },
-          "contacts": {
+          "data_issues": {
             "items": {
-              "$ref": "#/components/schemas/ContactOut"
+              "$ref": "#/components/schemas/DataIssueOut"
             },
             "type": "array",
-            "title": "Contacts"
+            "title": "Data Issues"
+          },
+          "figures": {
+            "$ref": "#/components/schemas/KeyFiguresOut"
+          },
+          "panels": {
+            "items": {
+              "$ref": "#/components/schemas/PanelOut"
+            },
+            "type": "array",
+            "title": "Panels"
           },
           "documents": {
             "items": {
@@ -2621,19 +3676,6 @@
             },
             "type": "array",
             "title": "Documents"
-          },
-          "ledger_linked": {
-            "type": "boolean",
-            "title": "Ledger Linked"
-          },
-          "ledger_transaction_count": {
-            "type": "integer",
-            "title": "Ledger Transaction Count"
-          },
-          "stage_evaluation": {
-            "type": "string",
-            "const": "PENDING",
-            "title": "Stage Evaluation"
           },
           "intake_id": {
             "type": "string",
@@ -2648,13 +3690,6 @@
           "activated_by": {
             "type": "string",
             "title": "Activated By"
-          },
-          "schedule": {
-            "items": {
-              "$ref": "#/components/schemas/InstallmentOut"
-            },
-            "type": "array",
-            "title": "Schedule"
           }
         },
         "type": "object",
@@ -2663,23 +3698,23 @@
           "loan_number",
           "borrower",
           "status",
-          "principal",
-          "annual_rate",
+          "stage",
+          "dpd",
+          "bucket",
+          "rm",
+          "as_of",
           "funding_date",
-          "rm_user_id",
-          "terms",
-          "agreement",
-          "contacts",
-          "documents",
           "ledger_linked",
-          "ledger_transaction_count",
-          "stage_evaluation",
+          "ledger_found",
+          "data_issues",
+          "figures",
+          "panels",
+          "documents",
           "intake_id",
           "activated_at",
-          "activated_by",
-          "schedule"
+          "activated_by"
         ],
-        "title": "LoanSummaryOut"
+        "title": "Loan360Out"
       },
       "MeOut": {
         "properties": {
@@ -2739,6 +3774,344 @@
           "reason"
         ],
         "title": "MissingOut"
+      },
+      "NextInstallmentOut": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Due Date"
+          },
+          "payment": {
+            "type": "string",
+            "title": "Payment"
+          },
+          "interest": {
+            "type": "string",
+            "title": "Interest"
+          },
+          "principal": {
+            "type": "string",
+            "title": "Principal"
+          },
+          "interest_pct": {
+            "type": "string",
+            "title": "Interest Pct"
+          },
+          "principal_pct": {
+            "type": "string",
+            "title": "Principal Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "due_date",
+          "payment",
+          "interest",
+          "principal",
+          "interest_pct",
+          "principal_pct"
+        ],
+        "title": "NextInstallmentOut"
+      },
+      "PanelOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TermOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "items"
+        ],
+        "title": "PanelOut"
+      },
+      "PastDueOut": {
+        "properties": {
+          "installments": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Installments"
+          },
+          "installment_amount": {
+            "type": "string",
+            "title": "Installment Amount"
+          },
+          "late_charges": {
+            "type": "string",
+            "title": "Late Charges"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "dpd": {
+            "type": "integer",
+            "title": "Dpd"
+          },
+          "bucket": {
+            "type": "string",
+            "enum": [
+              "CURRENT",
+              "1-29",
+              "30-59",
+              "60-89",
+              "90+"
+            ],
+            "title": "Bucket"
+          }
+        },
+        "type": "object",
+        "required": [
+          "installments",
+          "installment_amount",
+          "late_charges",
+          "total",
+          "dpd",
+          "bucket"
+        ],
+        "title": "PastDueOut"
+      },
+      "PaymentsOut": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "ledger_found": {
+            "type": "boolean",
+            "title": "Ledger Found"
+          },
+          "transactions": {
+            "items": {
+              "$ref": "#/components/schemas/TxnOut"
+            },
+            "type": "array",
+            "title": "Transactions"
+          },
+          "late_summary": {
+            "$ref": "#/components/schemas/LateSummaryOut"
+          },
+          "past_due": {
+            "$ref": "#/components/schemas/PastDueOut"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/DataIssueOut"
+            },
+            "type": "array",
+            "title": "Issues"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "ledger_found",
+          "transactions",
+          "late_summary",
+          "past_due",
+          "issues"
+        ],
+        "title": "PaymentsOut"
+      },
+      "PayoffOut": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "outstanding_principal": {
+            "type": "string",
+            "title": "Outstanding Principal"
+          },
+          "unpaid_scheduled_interest": {
+            "type": "string",
+            "title": "Unpaid Scheduled Interest"
+          },
+          "per_diem": {
+            "type": "string",
+            "title": "Per Diem"
+          },
+          "days_accrued": {
+            "type": "integer",
+            "title": "Days Accrued"
+          },
+          "accrued_interest": {
+            "type": "string",
+            "title": "Accrued Interest"
+          },
+          "unpaid_late_charges": {
+            "type": "string",
+            "title": "Unpaid Late Charges"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "outstanding_principal",
+          "unpaid_scheduled_interest",
+          "per_diem",
+          "days_accrued",
+          "accrued_interest",
+          "unpaid_late_charges",
+          "total",
+          "label"
+        ],
+        "title": "PayoffOut"
+      },
+      "PortfolioOut": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioRowOut"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "queue_waiting": {
+            "type": "integer",
+            "title": "Queue Waiting"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "rows",
+          "queue_waiting"
+        ],
+        "title": "PortfolioOut"
+      },
+      "PortfolioRowOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "loan_number": {
+            "type": "string",
+            "title": "Loan Number"
+          },
+          "borrower": {
+            "type": "string",
+            "title": "Borrower"
+          },
+          "outstanding_principal": {
+            "type": "string",
+            "title": "Outstanding Principal"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "PAID_OFF",
+              "IN_DEFAULT",
+              "DEFAULT_PENDING_APPROVAL",
+              "DEFAULT_REVIEW",
+              "DELINQUENT",
+              "EARLY_DELINQUENCY",
+              "MATURING",
+              "ONBOARDING",
+              "PERFORMING"
+            ],
+            "title": "Stage"
+          },
+          "dpd": {
+            "type": "integer",
+            "title": "Dpd"
+          },
+          "bucket": {
+            "type": "string",
+            "enum": [
+              "CURRENT",
+              "1-29",
+              "30-59",
+              "60-89",
+              "90+"
+            ],
+            "title": "Bucket"
+          },
+          "open_alerts": {
+            "type": "integer",
+            "title": "Open Alerts"
+          },
+          "next_due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Due Date"
+          },
+          "total_past_due": {
+            "type": "string",
+            "title": "Total Past Due"
+          },
+          "rm": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "loan_number",
+          "borrower",
+          "outstanding_principal",
+          "stage",
+          "dpd",
+          "bucket",
+          "open_alerts",
+          "next_due_date",
+          "total_past_due",
+          "rm"
+        ],
+        "title": "PortfolioRowOut"
       },
       "QueuePackageOut": {
         "properties": {
@@ -2900,6 +4273,310 @@
         ],
         "title": "ResolutionIn"
       },
+      "ScheduleOut": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          },
+          "ledger_found": {
+            "type": "boolean",
+            "title": "Ledger Found"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/ScheduleTotalsOut"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleRowOut"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "ledger_found",
+          "totals",
+          "rows"
+        ],
+        "title": "ScheduleOut"
+      },
+      "ScheduleRowOut": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Due Date"
+          },
+          "opening_balance": {
+            "type": "string",
+            "title": "Opening Balance"
+          },
+          "payment": {
+            "type": "string",
+            "title": "Payment"
+          },
+          "interest": {
+            "type": "string",
+            "title": "Interest"
+          },
+          "principal": {
+            "type": "string",
+            "title": "Principal"
+          },
+          "closing_balance": {
+            "type": "string",
+            "title": "Closing Balance"
+          },
+          "interest_pct": {
+            "type": "string",
+            "title": "Interest Pct"
+          },
+          "principal_pct": {
+            "type": "string",
+            "title": "Principal Pct"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PAID",
+              "PAID_LATE",
+              "PAST_DUE",
+              "PARTIALLY_PAID",
+              "DUE_TODAY",
+              "UPCOMING"
+            ],
+            "title": "Status"
+          },
+          "paid_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid Date"
+          },
+          "days_late": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Late"
+          },
+          "applied": {
+            "type": "string",
+            "title": "Applied"
+          },
+          "late_charge": {
+            "type": "string",
+            "title": "Late Charge"
+          },
+          "late_charge_paid": {
+            "type": "string",
+            "title": "Late Charge Paid"
+          },
+          "balloon": {
+            "type": "boolean",
+            "title": "Balloon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "due_date",
+          "opening_balance",
+          "payment",
+          "interest",
+          "principal",
+          "closing_balance",
+          "interest_pct",
+          "principal_pct",
+          "status",
+          "paid_date",
+          "days_late",
+          "applied",
+          "late_charge",
+          "late_charge_paid",
+          "balloon"
+        ],
+        "title": "ScheduleRowOut"
+      },
+      "ScheduleTotalsOut": {
+        "properties": {
+          "interest": {
+            "type": "string",
+            "title": "Interest"
+          },
+          "principal": {
+            "type": "string",
+            "title": "Principal"
+          },
+          "payments": {
+            "type": "string",
+            "title": "Payments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "interest",
+          "principal",
+          "payments"
+        ],
+        "title": "ScheduleTotalsOut"
+      },
+      "SourceOut": {
+        "properties": {
+          "field_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Field Id"
+          },
+          "document_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Document Id"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "doc_type": {
+            "type": "string",
+            "title": "Doc Type"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "source_text": {
+            "type": "string",
+            "title": "Source Text"
+          },
+          "highlight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HighlightOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "field_id",
+          "document_id",
+          "filename",
+          "doc_type",
+          "page",
+          "source_text",
+          "highlight"
+        ],
+        "title": "SourceOut",
+        "description": "Where a value came from: document, page and highlighted text (FR-203)."
+      },
+      "TermOut": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "value_type": {
+            "type": "string",
+            "title": "Value Type"
+          },
+          "corrected": {
+            "type": "boolean",
+            "title": "Corrected"
+          },
+          "original_value": {
+            "type": "string",
+            "title": "Original Value"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "value",
+          "value_type",
+          "corrected",
+          "original_value",
+          "source"
+        ],
+        "title": "TermOut"
+      },
+      "TxnOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "effective_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Effective Date"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          },
+          "installment": {
+            "type": "integer",
+            "title": "Installment"
+          },
+          "applied": {
+            "type": "string",
+            "title": "Applied"
+          },
+          "excess": {
+            "type": "string",
+            "title": "Excess"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "effective_date",
+          "type",
+          "amount",
+          "installment",
+          "applied",
+          "excess"
+        ],
+        "title": "TxnOut"
+      },
       "UserOut": {
         "properties": {
           "id": {
@@ -2946,6 +4623,24 @@
           "phone"
         ],
         "title": "UserOut"
+      },
+      "UserRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "UserRef"
       },
       "ValidationError": {
         "properties": {

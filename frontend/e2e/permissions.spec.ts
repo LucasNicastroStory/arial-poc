@@ -16,8 +16,8 @@ test("an RM cannot see the queue or start an intake", async ({ page, request }) 
 test("only the credit officer and auditor see the audit tab", async ({ page }) => {
   await page.goto("/system");
   await page.getByLabel("Acting user").selectOption("u-aud-01");
-  await page.getByRole("link", { name: "Loans" }).click();
-  await page.getByRole("link", { name: "4100-0231" }).click();
+  await page.getByRole("link", { name: "Portfolio" }).click();
+  await page.getByRole("link", { name: "Copperline Fabrication, Inc." }).click();
   await page.getByRole("tab", { name: "Audit" }).click();
   await expect(page.getByText("Loan activated")).toBeVisible();
   await page.getByLabel("Acting user").selectOption("u-ops-01");

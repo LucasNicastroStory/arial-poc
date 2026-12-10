@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 import { ApiError } from "../api/client";
-import { STATUS_LABELS } from "../lib/format";
+import {
+  INSTALLMENT_LABELS,
+  STAGE_LABELS,
+  STATUS_LABELS,
+  formatIsoDate as formatAsOf,
+} from "../lib/format";
 
 const TONE: Record<string, string> = {
   ACTIVE: "ok",
@@ -50,4 +55,52 @@ export function ErrorNotice({ error }: { error: unknown }) {
 
 export function Loading({ what }: { what: string }) {
   return <p className="empty">Loading {what}…</p>;
+}
+
+const STAGE_TONE: Record<string, string> = {
+  PAID_OFF: "muted",
+  IN_DEFAULT: "danger",
+  DEFAULT_PENDING_APPROVAL: "danger",
+  DEFAULT_REVIEW: "danger",
+  DELINQUENT: "warn",
+  EARLY_DELINQUENCY: "warn",
+  MATURING: "info",
+  ONBOARDING: "info",
+  PERFORMING: "ok",
+};
+
+/** Journey stage (BR-301). The label always carries the meaning; tone only supports it. */
+export function StageChip({ stage }: { stage: string }) {
+  return (
+    <span className={`chip ${STAGE_TONE[stage] ?? "muted"}`} data-testid="stage">
+      {STAGE_LABELS[stage] ?? stage}
+    </span>
+  );
+}
+
+const INSTALLMENT_TONE: Record<string, string> = {
+  PAID: "ok",
+  PAID_LATE: "warn",
+  PAST_DUE: "danger",
+  PARTIALLY_PAID: "danger",
+  DUE_TODAY: "info",
+  UPCOMING: "muted",
+};
+
+export function InstallmentChip({ status }: { status: string }) {
+  return (
+    <span className={`chip ${INSTALLMENT_TONE[status] ?? "muted"}`}>
+      {INSTALLMENT_LABELS[status] ?? status}
+    </span>
+  );
+}
+
+/** "Figures as of 15 Dec 2026" (FR-212). */
+export function AsOfNote({ asOf, children }: { asOf: string; children?: ReactNode }) {
+  return (
+    <p className="asof-note">
+      Figures as of <strong>{formatAsOf(asOf)}</strong>
+      {children}
+    </p>
+  );
 }

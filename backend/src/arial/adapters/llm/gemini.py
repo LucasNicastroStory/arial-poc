@@ -51,6 +51,19 @@ class GeminiLLM:
         from google.genai import types
 
         contents: list[Any] = [types.Part.from_bytes(data=pdf, mime_type="application/pdf"), prompt]
+        return self._call(contents, prompt_version, response_schema)
+
+    def generate_json(
+        self, *, prompt_version: str, prompt: str, response_schema: dict[str, Any]
+    ) -> LLMResponse:
+        """A text-only structured call (AG-03 brief, AG-04 outreach)."""
+        return self._call([prompt], prompt_version, response_schema)
+
+    def _call(
+        self, contents: list[Any], prompt_version: str, response_schema: dict[str, Any]
+    ) -> LLMResponse:
+        from google.genai import types
+
         response = self._client.models.generate_content(
             model=self._model,
             contents=contents,

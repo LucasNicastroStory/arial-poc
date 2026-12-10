@@ -163,6 +163,18 @@ class InstallmentOut(BaseModel):
     principal_pct: str
 
 
+class SourceOut(BaseModel):
+    """Where a value came from: document, page and highlighted text (FR-203)."""
+
+    field_id: uuid.UUID
+    document_id: uuid.UUID
+    filename: str
+    doc_type: str
+    page: int
+    source_text: str
+    highlight: HighlightOut | None
+
+
 class ContactOut(BaseModel):
     id: uuid.UUID
     role: str
@@ -172,39 +184,250 @@ class ContactOut(BaseModel):
     email: str | None
     phone: str | None
     address: str | None
+    is_notice: bool
+    origin: Literal["EXTRACTED", "USER"]
+    original: dict[str, str | None] | None
+    updated_by: str | None
+    updated_at: dt.datetime | None
+    sources: list[SourceOut]
 
 
-class LoanListItem(BaseModel):
+class ContactIn(BaseModel):
+    role: str
+    name: str | None = Field(default=None, max_length=200)
+    organisation: str | None = Field(default=None, max_length=200)
+    title: str | None = Field(default=None, max_length=200)
+    email: str | None = Field(default=None, max_length=200)
+    phone: str | None = Field(default=None, max_length=50)
+    address: str | None = Field(default=None, max_length=500)
+
+
+class ContactPatch(BaseModel):
+    role: str | None = None
+    name: str | None = Field(default=None, max_length=200)
+    organisation: str | None = Field(default=None, max_length=200)
+    title: str | None = Field(default=None, max_length=200)
+    email: str | None = Field(default=None, max_length=200)
+    phone: str | None = Field(default=None, max_length=50)
+    address: str | None = Field(default=None, max_length=500)
+
+
+class UserRef(BaseModel):
+    id: str
+    name: str
+
+
+Stage = Literal[
+    "PAID_OFF",
+    "IN_DEFAULT",
+    "DEFAULT_PENDING_APPROVAL",
+    "DEFAULT_REVIEW",
+    "DELINQUENT",
+    "EARLY_DELINQUENCY",
+    "MATURING",
+    "ONBOARDING",
+    "PERFORMING",
+]
+Bucket = Literal["CURRENT", "1-29", "30-59", "60-89", "90+"]
+
+
+class PortfolioRowOut(BaseModel):
+    id: uuid.UUID
+    loan_number: str
+    borrower: str
+    outstanding_principal: Money
+    stage: Stage
+    dpd: int
+    bucket: Bucket
+    open_alerts: int
+    next_due_date: dt.date | None
+    total_past_due: Money
+    rm: UserRef | None
+
+
+class PortfolioOut(BaseModel):
+    as_of: dt.date
+    rows: list[PortfolioRowOut]
+    queue_waiting: int
+
+
+class NextInstallmentOut(BaseModel):
+    number: int
+    due_date: dt.date
+    payment: Money
+    interest: Money
+    principal: Money
+    interest_pct: str
+    principal_pct: str
+
+
+class BalloonOut(BaseModel):
+    number: int
+    due_date: dt.date
+    amount: Money
+
+
+class KeyFiguresOut(BaseModel):
+    original_principal: Money
+    outstanding_principal: Money
+    principal_repaid: Money
+    pct_repaid: str
+    interest_paid: Money
+    annual_rate: str
+    default_rate: str | None
+    next_installment: NextInstallmentOut | None
+    total_past_due: Money
+    past_due_installments: Money
+    unpaid_late_charges: Money
+    days_to_maturity: int
+    maturity_date: dt.date
+    payoff: Money
+    balloon: BalloonOut | None
+    last_contact: dt.date | None
+
+
+class TermOut(BaseModel):
+    key: str
+    label: str
+    value: str
+    value_type: str
+    corrected: bool
+    original_value: str
+    source: SourceOut
+
+
+class PanelOut(BaseModel):
+    id: str
+    title: str
+    items: list[TermOut]
+
+
+class DataIssueOut(BaseModel):
+    transaction_id: str
+    message: str
+
+
+class Loan360Out(BaseModel):
     id: uuid.UUID
     loan_number: str
     borrower: str
     status: Literal["ACTIVE"]
-    principal: Money
-    annual_rate: str
-    activated_at: dt.datetime
-    activated_by: str
-
-
-class LoanSummaryOut(BaseModel):
-    id: uuid.UUID
-    loan_number: str
-    borrower: str
-    status: Literal["ACTIVE"]
-    principal: Money
-    annual_rate: str
+    stage: Stage
+    dpd: int
+    bucket: Bucket
+    rm: UserRef | None
+    as_of: dt.date
     funding_date: dt.date | None
-    rm_user_id: str | None
-    terms: dict[str, str]
-    agreement: dict[str, str]
-    contacts: list[ContactOut]
-    documents: list[DocumentOut]
     ledger_linked: bool
-    ledger_transaction_count: int
-    stage_evaluation: Literal["PENDING"]
+    ledger_found: bool
+    data_issues: list[DataIssueOut]
+    figures: KeyFiguresOut
+    panels: list[PanelOut]
+    documents: list[DocumentOut]
     intake_id: uuid.UUID
     activated_at: dt.datetime
     activated_by: str
-    schedule: list[InstallmentOut]
+
+
+class ScheduleRowOut(BaseModel):
+    number: int
+    due_date: dt.date
+    opening_balance: Money
+    payment: Money
+    interest: Money
+    principal: Money
+    closing_balance: Money
+    interest_pct: str
+    principal_pct: str
+    status: Literal["PAID", "PAID_LATE", "PAST_DUE", "PARTIALLY_PAID", "DUE_TODAY", "UPCOMING"]
+    paid_date: dt.date | None
+    days_late: int | None
+    applied: Money
+    late_charge: Money
+    late_charge_paid: Money
+    balloon: bool
+
+
+class ScheduleTotalsOut(BaseModel):
+    interest: Money
+    principal: Money
+    payments: Money
+
+
+class ScheduleOut(BaseModel):
+    as_of: dt.date
+    ledger_found: bool
+    totals: ScheduleTotalsOut
+    rows: list[ScheduleRowOut]
+
+
+class TxnOut(BaseModel):
+    id: str
+    effective_date: dt.date
+    type: str
+    amount: Money
+    installment: int
+    applied: Money
+    excess: Money
+
+
+class LateSummaryOut(BaseModel):
+    late_installments_12m: int
+    assessed: Money
+    paid: Money
+    unpaid: Money
+
+
+class PastDueOut(BaseModel):
+    installments: list[int]
+    installment_amount: Money
+    late_charges: Money
+    total: Money
+    dpd: int
+    bucket: Bucket
+
+
+class PaymentsOut(BaseModel):
+    as_of: dt.date
+    ledger_found: bool
+    transactions: list[TxnOut]
+    late_summary: LateSummaryOut
+    past_due: PastDueOut
+    issues: list[DataIssueOut]
+
+
+class PayoffOut(BaseModel):
+    as_of: dt.date
+    outstanding_principal: Money
+    unpaid_scheduled_interest: Money
+    per_diem: Money
+    days_accrued: int
+    accrued_interest: Money
+    unpaid_late_charges: Money
+    total: Money
+    label: str
+
+
+class BriefSourceOut(BaseModel):
+    kind: Literal["document", "figure", "alert"]
+    ref: str
+    label: str
+    document_id: uuid.UUID | None = None
+    page: int | None = None
+
+
+class BriefPointOut(BaseModel):
+    text: str
+    sources: list[BriefSourceOut]
+
+
+class BriefOut(BaseModel):
+    as_of: dt.date
+    points: list[BriefPointOut]
+    model_id: str
+    prompt_version: str
+    generated_at: dt.datetime
+    dropped: int
 
 
 class AuditEventOut(BaseModel):

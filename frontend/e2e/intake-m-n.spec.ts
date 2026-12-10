@@ -19,7 +19,7 @@ test("Loan M: correct the stated installment, then activate", async ({ page }) =
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("All flags resolved")).toBeVisible();
   await page.getByRole("button", { name: "Activate loan" }).click();
-  await expect(page.getByText("Loan 4100-0578")).toBeVisible();
+  await expect(page.locator(".loan-header")).toContainText("Loan 4100-0578");
 });
 
 // Demo step 19: unsupported terms keep activation disabled; the intake is declined with a reason.

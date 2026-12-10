@@ -6,6 +6,8 @@ import datetime as dt
 from dataclasses import dataclass
 from typing import Any, Protocol
 
+from arial.domain.brief import BriefPoint, Facts
+
 
 class Clock(Protocol):
     """Supplies the as-of date. Domain code never reads the system clock (Constitution III)."""
@@ -157,3 +159,18 @@ class LedgerTxn:
 class ServicingLedger(Protocol):
     def get_transactions(self, loan_number: str) -> list[LedgerTxn] | None:
         """Read-only. None when the ledger has no record of the loan number."""
+
+
+@dataclass(frozen=True)
+class WrittenBrief:
+    points: list[BriefPoint]
+    model_id: str
+    model_version: str
+    prompt_version: str
+
+
+class Writer(Protocol):
+    """Writes text from a facts payload only (AG-03 brief; AG-04 outreach in F3)."""
+
+    def brief(self, facts: Facts) -> WrittenBrief:
+        """Write 5 to 8 points, each naming the fact keys it relies on."""

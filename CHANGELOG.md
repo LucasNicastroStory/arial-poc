@@ -6,6 +6,34 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+
+F2 Loan 360 workspace (`specs/003-loan-360/`).
+
+### Added
+
+- Domain engine: payment application, installment status, delinquency and buckets, late
+  charges, payoff estimate, days to maturity, default rate (BR-202 to BR-208) and the journey
+  stage with its history (BR-301), proved against every value in
+  `expected_values_2026-12-15.json` for all sixteen loans.
+- Portfolio with stage, DPD, open alerts, next due date and RM; filters and sorting; a banner
+  for packages waiting in the intake queue.
+- Loan 360: header, key figures with the as-of date, every extracted term with a link to its
+  source page, payoff breakdown, and a loan brief whose amounts and dates are checked against
+  its facts.
+- Schedule tab with status, paid date and days late, balloon label, totals, a principal and
+  interest chart with the balance below, and CSV export.
+- Payments tab with ledger history, late-payment summary and the past-due split; a "No payment
+  data" warning when the ledger has no record.
+- Contacts: add and edit (ops, RM, collections) with the extracted values kept and every change
+  audited; demo emails must end in `.example`.
+- Seeded default cases for Loans H (pending) and I (approved) so their stages are right.
+
+### Changed
+
+- Activation returns the Loan 360 view. The loans list and summary pages are replaced by the
+  portfolio and Loan 360.
+
 ## [0.2.0] - 2026-12-10
 
 F1 Document intake and loan activation (`specs/002-doc-intake-activation/`).

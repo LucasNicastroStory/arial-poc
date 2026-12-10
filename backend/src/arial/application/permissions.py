@@ -11,6 +11,7 @@ class Action(StrEnum):
     LOAN_READ = "LOAN_READ"
     AUDIT_READ = "AUDIT_READ"
     AS_OF_WRITE = "AS_OF_WRITE"
+    CONTACT_EDIT = "CONTACT_EDIT"
 
 
 ALL_ROLES = frozenset({"ops_analyst", "rm", "collections", "credit_officer", "auditor"})
@@ -21,6 +22,7 @@ ROLE_ACTIONS: dict[Action, frozenset[str]] = {
     Action.LOAN_READ: ALL_ROLES,
     Action.AUDIT_READ: frozenset({"credit_officer", "auditor"}),
     Action.AS_OF_WRITE: ALL_ROLES,
+    Action.CONTACT_EDIT: frozenset({"ops_analyst", "rm", "collections"}),
 }
 
 

@@ -11,10 +11,21 @@ export type IntakeDocument = S["DocumentOut"];
 export type Field = S["FieldOut"];
 export type Flag = S["FlagOut"];
 export type Highlight = S["HighlightOut"];
-export type LoanSummary = S["LoanSummaryOut"];
-export type LoanListItem = S["LoanListItem"];
-export type Installment = S["InstallmentOut"];
+export type Loan360 = S["Loan360Out"];
+export type Portfolio = S["PortfolioOut"];
+export type PortfolioRow = S["PortfolioRowOut"];
+export type Stage = PortfolioRow["stage"];
+export type Panel = S["PanelOut"];
+export type Term = S["TermOut"];
+export type Source = S["SourceOut"];
+export type Schedule = S["ScheduleOut"];
+export type ScheduleRow = S["ScheduleRowOut"];
+export type Payments = S["PaymentsOut"];
+export type Payoff = S["PayoffOut"];
+export type Brief = S["BriefOut"];
 export type Contact = S["ContactOut"];
+export type ContactIn = S["ContactIn"];
+export type ContactPatch = S["ContactPatch"];
 export type AuditEvent = S["AuditEventOut"];
 export type Resolution = S["ResolutionIn"];
 export type DocType = S["DocTypeIn"]["doc_type"];
@@ -92,11 +103,19 @@ export const api = {
   fields: (id: string) => get<Field[]>(`/intakes/${id}/fields`),
   resolve: (id: string, flagId: string, body: Resolution) =>
     post<Field[]>(`/intakes/${id}/flags/${flagId}/resolve`, body),
-  activate: (id: string) => post<LoanSummary>(`/intakes/${id}/activate`),
+  activate: (id: string) => post<Loan360>(`/intakes/${id}/activate`),
   decline: (id: string, reason: string) => post<Intake>(`/intakes/${id}/decline`, { reason }),
 
-  loans: () => get<LoanListItem[]>("/loans"),
-  loan: (id: string) => get<LoanSummary>(`/loans/${id}`),
+  portfolio: () => get<Portfolio>("/loans"),
+  loan: (id: string) => get<Loan360>(`/loans/${id}`),
+  schedule: (id: string) => get<Schedule>(`/loans/${id}/schedule`),
+  payments: (id: string) => get<Payments>(`/loans/${id}/payments`),
+  payoff: (id: string) => get<Payoff>(`/loans/${id}/payoff`),
+  brief: (id: string) => get<Brief>(`/loans/${id}/brief`),
+  contacts: (id: string) => get<Contact[]>(`/loans/${id}/contacts`),
+  addContact: (id: string, body: ContactIn) => post<Contact>(`/loans/${id}/contacts`, body),
+  editContact: (id: string, contactId: string, body: ContactPatch) =>
+    request<Contact>("PATCH", `/loans/${id}/contacts/${contactId}`, body),
   audit: (id: string) => get<AuditEvent[]>(`/loans/${id}/audit`),
 };
 

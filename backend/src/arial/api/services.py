@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session
 
 from arial.application.audit import Actor, AuditWriter
 from arial.application.intake_service import Adapters, IntakeService
+from arial.application.loan_service import LoanService
+from arial.application.ports import Clock
 from arial.bootstrap import Container
 
 log = logging.getLogger("arial.intake")
@@ -21,6 +23,10 @@ def adapters(c: Container) -> Adapters:
 
 def intake_service(session: Session, c: Container, request_id: str | None = None) -> IntakeService:
     return IntakeService(session, adapters(c), AuditWriter(session, request_id))
+
+
+def loan_service(session: Session, c: Container, clock: Clock) -> LoanService:
+    return LoanService(session, c.ledger, clock)
 
 
 def run_processing(engine: Engine, c: Container, intake_id: uuid.UUID, actor_id: str) -> None:

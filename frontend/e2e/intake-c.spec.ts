@@ -46,7 +46,7 @@ test("Loan C: incomplete, late guaranty, two flags, activate", async ({ page }) 
 
   await page.getByRole("button", { name: "Activate loan" }).click();
   await expect(page.getByRole("heading", { name: "Verde Canyon Foods Co." })).toBeVisible();
-  await expect(page.getByText("Loan 4100-0117")).toBeVisible();
-  await expect(page.getByText("1,079,183.97")).toBeVisible(); // the balloon
-  await expect(page.getByRole("tab", { name: "Schedule (60)" })).toBeVisible();
+  await expect(page.locator(".loan-header")).toContainText("Loan 4100-0117");
+  await expect(page.getByText(/balloon 1,079,183.97/)).toBeVisible();
+  await expect(page.getByTestId("stage")).toHaveText("Early delinquency");
 });

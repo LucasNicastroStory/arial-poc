@@ -23,8 +23,8 @@ from tests.fixtures_support import SEED
 
 OPS, RM, COL, CO, AUD = "u-ops-01", "u-rm-01", "u-col-01", "u-co-01", "u-aud-01"
 TABLES = (
-    "flags, extracted_fields, contacts, documents, loans, intakes, audit_events, "
-    "idempotency_keys, system_settings"
+    "loan_briefs, default_cases, flags, extracted_fields, contacts, documents, loans, intakes, "
+    "audit_events, idempotency_keys, system_settings"
 )
 
 

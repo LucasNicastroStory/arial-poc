@@ -13,7 +13,7 @@ async function check(page: import("@playwright/test").Page) {
   ).toEqual([]);
 }
 
-test("queue, intake, data review and loan pages pass axe", async ({ page }) => {
+test("queue, intake, data review, portfolio and Loan 360 pages pass axe", async ({ page }) => {
   await page.goto("/intake");
   await expect(page.getByRole("heading", { name: "Intake queue" })).toBeVisible();
   await check(page);
@@ -29,8 +29,24 @@ test("queue, intake, data review and loan pages pass axe", async ({ page }) => {
   await expect(page.getByText("1 field needs attention")).toBeVisible();
   await check(page);
 
-  await page.getByRole("link", { name: "Loans" }).click();
-  await page.getByRole("link", { name: "4100-0231" }).click();
-  await expect(page.getByRole("tab", { name: /Schedule/ })).toBeVisible();
+  await page.getByRole("link", { name: "Portfolio" }).click();
+  await expect(page.getByRole("heading", { name: "Portfolio" })).toBeVisible();
+  await check(page);
+  await page.getByRole("link", { name: "Copperline Fabrication, Inc." }).click();
+  await expect(page.getByRole("heading", { name: "Loan brief" })).toBeVisible();
+  await expect(page.getByRole("listitem").first()).toBeVisible();
+  await check(page);
+  for (const tab of ["Schedule", "Payments", "Contacts", "Documents"]) {
+    await page.getByRole("tab", { name: new RegExp(`^${tab}`) }).click();
+    await expect(page.getByRole("tab", { name: new RegExp(`^${tab}`) })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await page.waitForLoadState("networkidle");
+    await check(page);
+  }
+  await page.getByRole("tab", { name: "Overview" }).click();
+  await page.getByRole("button", { name: /source of Principal$/ }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
   await check(page);
 });
