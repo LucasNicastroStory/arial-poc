@@ -47,15 +47,30 @@ class PdfPages:
             doc.close()
 
     def locate(self, pdf: bytes, page: int, text: str) -> Highlight | None:
+        return self.locate_many(pdf, [(page, text)])[0]
+
+    def locate_many(self, pdf: bytes, items: list[tuple[int, str]]) -> list[Highlight | None]:
+        results: list[Highlight | None] = []
+        words_by_page: dict[int, list[dict[str, Any]]] = {}
         with pdfplumber.open(io.BytesIO(pdf)) as doc:
-            if not 1 <= page <= len(doc.pages):
-                return None
-            p = doc.pages[page - 1]
-            words = p.extract_words(keep_blank_chars=False, use_text_flow=True)
-            boxes = _find(words, normalize(text))
-            if boxes is None:
-                return None
-            return Highlight(page=page, width=float(p.width), height=float(p.height), boxes=boxes)
+            for page, text in items:
+                if not 1 <= page <= len(doc.pages):
+                    results.append(None)
+                    continue
+                p = doc.pages[page - 1]
+                if page not in words_by_page:
+                    words_by_page[page] = p.extract_words(
+                        keep_blank_chars=False, use_text_flow=True
+                    )
+                boxes = _find(words_by_page[page], normalize(text))
+                results.append(
+                    None
+                    if boxes is None
+                    else Highlight(
+                        page=page, width=float(p.width), height=float(p.height), boxes=boxes
+                    )
+                )
+        return results
 
 
 def _find(words: list[dict[str, Any]], target: str) -> tuple[Box, ...] | None:

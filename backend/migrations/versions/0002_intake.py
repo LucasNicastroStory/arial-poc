@@ -240,6 +240,7 @@ def upgrade() -> None:
         sa.Column("page", sa.Integer(), nullable=False),
         sa.Column("source_text", sa.Text(), nullable=False),
         sa.Column("source_found", sa.Boolean(), nullable=False),
+        sa.Column("highlight", postgresql.JSONB(astext_type=sa.Text()), nullable=True),
         sa.Column("corrected_by", sa.String(), nullable=True),
         sa.Column("corrected_at", sa.DateTime(timezone=True), nullable=True),
         sa.CheckConstraint(

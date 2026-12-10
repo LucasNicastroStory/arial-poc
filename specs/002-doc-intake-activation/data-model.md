@@ -81,6 +81,7 @@ before `ACTIVE` and needs a reason; it frees the queue package to be started aga
 | `page` | integer | 1-based |
 | `source_text` | text | |
 | `source_found` | boolean | Result of the R3 check |
+| `highlight` | jsonb null | Boxes for the source text on its page, found once at extraction (research R6) |
 | `corrected_by`, `corrected_at` | text null, timestamptz null | |
 
 Unique on (`document_id`, `key`).

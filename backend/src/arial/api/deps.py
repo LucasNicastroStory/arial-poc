@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import uuid
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
@@ -12,6 +13,7 @@ from typing import Annotated
 from fastapi import Depends, Header, Request
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session
+from starlette.datastructures import UploadFile as StarletteUploadFile
 
 from arial.adapters.clock.settings import SettingsClock
 from arial.adapters.db.models import User
@@ -143,8 +145,26 @@ async def idempotency_dep(
     user: Annotated[User, Depends(current_user)],
     idempotency_key: Annotated[str | None, Header(max_length=200)] = None,
 ) -> Idempotency:
-    body = await request.body()
+    if request.headers.get("content-type", "").startswith("multipart/form-data"):
+        body = await _form_fingerprint(request)
+    else:
+        body = await request.body()
     return Idempotency(session, user.id, idempotency_key, request.method, request.url.path, body)
+
+
+async def _form_fingerprint(request: Request) -> bytes:
+    """Multipart bodies are parsed by FastAPI first; fingerprint the parsed form instead."""
+    digest = hashlib.sha256()
+    form = await request.form()
+    for name, value in sorted(form.multi_items(), key=lambda kv: kv[0]):
+        digest.update(name.encode() + b"=")
+        if isinstance(value, StarletteUploadFile):
+            data = await value.read()
+            await value.seek(0)
+            digest.update((value.filename or "").encode() + b":" + data)
+        else:
+            digest.update(str(value).encode())
+    return digest.digest()
 
 
 SettingsDep = Annotated[Settings, Depends(settings_dep)]

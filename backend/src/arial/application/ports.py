@@ -109,6 +109,9 @@ class PageRenderer(Protocol):
     def locate(self, pdf: bytes, page: int, text: str) -> Highlight | None:
         """Where `text` appears on `page`, or None if it does not."""
 
+    def locate_many(self, pdf: bytes, items: list[tuple[int, str]]) -> list[Highlight | None]:
+        """`locate` for many (page, text) pairs, opening the PDF once."""
+
 
 @dataclass(frozen=True)
 class PackageFile:

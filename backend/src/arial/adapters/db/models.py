@@ -192,6 +192,7 @@ class ExtractedField(Base):
     page: Mapped[int] = mapped_column(Integer, nullable=False)
     source_text: Mapped[str] = mapped_column(Text, nullable=False)
     source_found: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    highlight: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     corrected_by: Mapped[str | None] = mapped_column(String)
     corrected_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
 
