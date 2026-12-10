@@ -1,7 +1,7 @@
 :root {
   --ink: #16202b;
   --ink-2: #4a5866;
-  --ink-3: #6f7d8a;
+  --ink-3: #5a6672;
   --line: #dfe4ea;
   --bg: #f6f7f9;
   --panel: #ffffff;
@@ -366,7 +366,8 @@ button:focus-visible,
 a:focus-visible,
 select:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+[role="region"]:focus-visible {
   outline: 2px solid #f0b429;
   outline-offset: 2px;
 }

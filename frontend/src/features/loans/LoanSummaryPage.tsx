@@ -113,7 +113,7 @@ export function LoanSummaryPage() {
 
 function Schedule({ loan }: { loan: LoanSummary }) {
   return (
-    <div className="scroll">
+    <div className="scroll" tabIndex={0} role="region" aria-label="Payment schedule (scrollable)">
       <table className="schedule">
         <thead>
           <tr>
@@ -151,10 +151,7 @@ function Schedule({ loan }: { loan: LoanSummary }) {
               <td className="num">{formatMoney(r.principal)}</td>
               <td className="num">{formatMoney(r.closing_balance)}</td>
               <td>
-                <span
-                  className="split"
-                  aria-label={`${r.interest_pct}% interest, ${r.principal_pct}% principal`}
-                >
+                <span className="split" aria-hidden="true">
                   <span className="i" style={{ width: `${r.interest_pct}%` }} />
                 </span>
                 <span className="sub">

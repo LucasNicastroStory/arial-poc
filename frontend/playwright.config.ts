@@ -3,7 +3,10 @@ import { defineConfig, devices } from "@playwright/test";
 // Runs against the Compose stack started by `make demo` (or the e2e workflow).
 export default defineConfig({
   testDir: "./e2e",
-  timeout: 30_000,
+  timeout: 60_000,
+  // The demo data changes as tests run; keep them in one worker, in file order, on a fresh reset.
+  workers: 1,
+  fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {

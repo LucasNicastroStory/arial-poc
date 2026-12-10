@@ -69,7 +69,7 @@ export function ResolveForm({
               type="button"
               className="small secondary"
               onClick={() => setMode("accept")}
-              aria-label={`Accept ${label} with a reason`}
+              aria-label={`Accept with reason: ${label}`}
             >
               Accept with reason
             </button>

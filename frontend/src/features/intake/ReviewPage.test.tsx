@@ -90,7 +90,7 @@ describe("data review", () => {
       expect(calls.some((c) => c.path === "/intakes/i-c/flags/f1/resolve")).toBe(true),
     );
     const card = screen.getByTestId("flagged-insured_name");
-    fireEvent.click(within(card).getByRole("button", { name: "Accept insured with a reason" }));
+    fireEvent.click(within(card).getByRole("button", { name: "Accept with reason: insured" }));
     const accept = within(card).getByRole("button", { name: "Accept" });
     expect(accept).toBeDisabled();
     fireEvent.change(within(card).getByLabelText("Reason for accepting"), {

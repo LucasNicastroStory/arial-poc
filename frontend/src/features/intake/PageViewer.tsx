@@ -26,7 +26,12 @@ export function PageViewer({
       <figcaption>
         <span className="strong">{filename}</span> · page {page}
       </figcaption>
-      <div className="page-frame">
+      <div
+        className="page-frame"
+        tabIndex={0}
+        role="region"
+        aria-label={`${filename}, page ${page} (scrollable)`}
+      >
         {image.data ? (
           <div
             className="page"
