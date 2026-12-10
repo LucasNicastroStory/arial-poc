@@ -1,0 +1,1289 @@
+{
+ "A": {
+  "loanNumber": "4100-0231",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "119516.17",
+  "dueCount": 22,
+  "dpd": 0,
+  "bucket": "CURRENT",
+  "pastDue": [],
+  "pastDueInstallments": "0.00",
+  "feesAssessed": "0.00",
+  "feesPaid": "0.00",
+  "feesUnpaid": "0.00",
+  "totalPastDue": "0.00",
+  "late12": 0,
+  "outstanding": "4047117.99",
+  "principalRepaid": "1952882.01",
+  "pctRepaid": "32.55",
+  "unpaidSchedInterest": "0.00",
+  "perDiem": "815.04",
+  "daysSinceDue": 14,
+  "accrued": "11410.56",
+  "payoff": "4058528.55",
+  "next": {
+   "k": 23,
+   "due": "2027-01-01",
+   "payment": "119516.17",
+   "interest": "24451.34",
+   "principal": "95064.83",
+   "ip": "20.46",
+   "pp": "79.54"
+  },
+  "first": {
+   "payment": "119516.17",
+   "interest": "36250.00",
+   "principal": "83266.17",
+   "ip": "30.33",
+   "pp": "69.67"
+  },
+  "final": {
+   "k": 60,
+   "due": "2030-02-01",
+   "payment": "119516.04",
+   "balloon": false
+  },
+  "totalInterest": "1170970.07",
+  "totalPayments": "7170970.07",
+  "daysToMaturity": 1144,
+  "defaultRate": "11.25",
+  "stage": "PERFORMING",
+  "history": [
+   [
+    "ONBOARDING",
+    "2025-01-15"
+   ],
+   [
+    "PERFORMING",
+    "2025-03-01"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-08",
+    "anchor": "2027-01-10",
+    "due": "2027-01-10",
+    "severity": "WARNING",
+    "owner": "rm"
+   }
+  ]
+ },
+ "B": {
+  "loanNumber": "4100-0388",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "37526.60",
+  "dueCount": 18,
+  "dpd": 105,
+  "bucket": "90+",
+  "pastDue": [
+   15,
+   16,
+   17,
+   18
+  ],
+  "pastDueInstallments": "150106.40",
+  "feesAssessed": "11257.98",
+  "feesPaid": "0.00",
+  "feesUnpaid": "11257.98",
+  "totalPastDue": "161364.38",
+  "late12": 6,
+  "outstanding": "2087967.39",
+  "principalRepaid": "312032.61",
+  "pctRepaid": "13.00",
+  "unpaidSchedInterest": "55421.82",
+  "perDiem": "469.79",
+  "daysSinceDue": 14,
+  "accrued": "6577.06",
+  "payoff": "2161224.25",
+  "next": {
+   "k": 19,
+   "due": "2027-01-01",
+   "payment": "37526.60",
+   "interest": "13454.66",
+   "principal": "24071.94",
+   "ip": "35.85",
+   "pp": "64.15"
+  },
+  "first": {
+   "payment": "37526.60",
+   "interest": "16200.00",
+   "principal": "21326.60",
+   "ip": "43.17",
+   "pp": "56.83"
+  },
+  "final": {
+   "k": 84,
+   "due": "2032-06-01",
+   "payment": "37526.39",
+   "balloon": false
+  },
+  "totalInterest": "752234.19",
+  "totalPayments": "3152234.19",
+  "daysToMaturity": 1995,
+  "defaultRate": "13.10",
+  "stage": "DEFAULT_REVIEW",
+  "history": [
+   [
+    "ONBOARDING",
+    "2025-06-02"
+   ],
+   [
+    "PERFORMING",
+    "2025-07-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-07-02"
+   ],
+   [
+    "PERFORMING",
+    "2026-07-18"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-08-02"
+   ],
+   [
+    "PERFORMING",
+    "2026-08-29"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-09-02"
+   ],
+   [
+    "DELINQUENT",
+    "2026-10-01"
+   ],
+   [
+    "DEFAULT_REVIEW",
+    "2026-11-30"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-06",
+    "anchor": "15",
+    "due": "2026-12-15",
+    "severity": "CRITICAL",
+    "owner": "collections"
+   }
+  ]
+ },
+ "D": {
+  "loanNumber": "4100-0452",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "16991.89",
+  "dueCount": 0,
+  "dpd": 0,
+  "bucket": "CURRENT",
+  "pastDue": [],
+  "pastDueInstallments": "0.00",
+  "feesAssessed": "0.00",
+  "feesPaid": "0.00",
+  "feesUnpaid": "0.00",
+  "totalPastDue": "0.00",
+  "late12": 0,
+  "outstanding": "850000.00",
+  "principalRepaid": "0.00",
+  "pctRepaid": "0.00",
+  "unpaidSchedInterest": "0.00",
+  "perDiem": "174.72",
+  "daysSinceDue": 14,
+  "accrued": "2446.08",
+  "payoff": "852446.08",
+  "next": {
+   "k": 1,
+   "due": "2027-01-01",
+   "payment": "16991.89",
+   "interest": "5241.67",
+   "principal": "11750.22",
+   "ip": "30.85",
+   "pp": "69.15"
+  },
+  "first": {
+   "payment": "16991.89",
+   "interest": "5241.67",
+   "principal": "11750.22",
+   "ip": "30.85",
+   "pp": "69.15"
+  },
+  "final": {
+   "k": 60,
+   "due": "2031-12-01",
+   "payment": "16992.20",
+   "balloon": false
+  },
+  "totalInterest": "169513.71",
+  "totalPayments": "1019513.71",
+  "daysToMaturity": 1812,
+  "defaultRate": "11.40",
+  "stage": "ONBOARDING",
+  "history": [
+   [
+    "ONBOARDING",
+    "2026-12-01"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-01",
+    "anchor": "activation",
+    "due": "2026-12-20",
+    "severity": "INFO",
+    "owner": "rm"
+   }
+  ]
+ },
+ "E": {
+  "loanNumber": "4100-0076",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "7779.70",
+  "dueCount": 58,
+  "dpd": 0,
+  "bucket": "CURRENT",
+  "pastDue": [],
+  "pastDueInstallments": "0.00",
+  "feesAssessed": "0.00",
+  "feesPaid": "0.00",
+  "feesUnpaid": "0.00",
+  "totalPastDue": "0.00",
+  "late12": 0,
+  "outstanding": "15438.97",
+  "principalRepaid": "384561.03",
+  "pctRepaid": "96.14",
+  "unpaidSchedInterest": "0.00",
+  "perDiem": "2.68",
+  "daysSinceDue": 14,
+  "accrued": "37.52",
+  "payoff": "15476.49",
+  "next": {
+   "k": 59,
+   "due": "2027-01-01",
+   "payment": "7779.70",
+   "interest": "80.41",
+   "principal": "7699.29",
+   "ip": "1.03",
+   "pp": "98.97"
+  },
+  "first": {
+   "payment": "7779.70",
+   "interest": "2083.33",
+   "principal": "5696.37",
+   "ip": "26.78",
+   "pp": "73.22"
+  },
+  "final": {
+   "k": 60,
+   "due": "2027-02-01",
+   "payment": "7779.99",
+   "balloon": false
+  },
+  "totalInterest": "66782.29",
+  "totalPayments": "466782.29",
+  "daysToMaturity": 48,
+  "defaultRate": "10.25",
+  "stage": "MATURING",
+  "history": [
+   [
+    "ONBOARDING",
+    "2022-01-20"
+   ],
+   [
+    "PERFORMING",
+    "2022-03-01"
+   ],
+   [
+    "MATURING",
+    "2026-11-03"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-07",
+    "anchor": "2027-02-01",
+    "due": "2026-12-03",
+    "severity": "WARNING",
+    "owner": "rm"
+   }
+  ]
+ },
+ "F": {
+  "loanNumber": "4100-0519",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "7323.88",
+  "dueCount": 20,
+  "dpd": 14,
+  "bucket": "1-29",
+  "pastDue": [
+   20
+  ],
+  "pastDueInstallments": "7323.88",
+  "feesAssessed": "0.00",
+  "feesPaid": "0.00",
+  "feesUnpaid": "0.00",
+  "totalPastDue": "7323.88",
+  "late12": 0,
+  "outstanding": "192541.55",
+  "principalRepaid": "107458.45",
+  "pctRepaid": "35.82",
+  "unpaidSchedInterest": "1283.61",
+  "perDiem": "42.79",
+  "daysSinceDue": 14,
+  "accrued": "599.06",
+  "payoff": "194424.22",
+  "next": {
+   "k": 21,
+   "due": "2027-01-01",
+   "payment": "7323.88",
+   "interest": "1243.34",
+   "principal": "6080.54",
+   "ip": "16.98",
+   "pp": "83.02"
+  },
+  "first": {
+   "payment": "7323.88",
+   "interest": "2000.00",
+   "principal": "5323.88",
+   "ip": "27.31",
+   "pp": "72.69"
+  },
+  "final": {
+   "k": 48,
+   "due": "2029-04-01",
+   "payment": "7323.72",
+   "balloon": false
+  },
+  "totalInterest": "51546.08",
+  "totalPayments": "351546.08",
+  "daysToMaturity": 838,
+  "defaultRate": "12.00",
+  "stage": "EARLY_DELINQUENCY",
+  "history": [
+   [
+    "ONBOARDING",
+    "2025-03-28"
+   ],
+   [
+    "PERFORMING",
+    "2025-05-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-12-02"
+   ]
+  ],
+  "alerts": []
+ },
+ "G": {
+  "loanNumber": "4100-0264",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "27831.52",
+  "dueCount": 35,
+  "dpd": 44,
+  "bucket": "30-59",
+  "pastDue": [
+   34,
+   35
+  ],
+  "pastDueInstallments": "55663.04",
+  "feesAssessed": "2783.16",
+  "feesPaid": "0.00",
+  "feesUnpaid": "2783.16",
+  "totalPastDue": "58446.20",
+  "late12": 2,
+  "outstanding": "1206046.94",
+  "principalRepaid": "593953.06",
+  "pctRepaid": "33.00",
+  "unpaidSchedInterest": "15448.66",
+  "perDiem": "259.64",
+  "daysSinceDue": 14,
+  "accrued": "3634.96",
+  "payoff": "1227913.72",
+  "next": {
+   "k": 36,
+   "due": "2027-01-01",
+   "payment": "27831.52",
+   "interest": "7529.34",
+   "principal": "20302.18",
+   "ip": "27.05",
+   "pp": "72.95"
+  },
+  "first": {
+   "payment": "27831.52",
+   "interest": "11625.00",
+   "principal": "16206.52",
+   "ip": "41.77",
+   "pp": "58.23"
+  },
+  "final": {
+   "k": 84,
+   "due": "2031-01-01",
+   "payment": "27830.98",
+   "balloon": false
+  },
+  "totalInterest": "537847.14",
+  "totalPayments": "2337847.14",
+  "daysToMaturity": 1478,
+  "defaultRate": "11.75",
+  "stage": "DELINQUENT",
+  "history": [
+   [
+    "ONBOARDING",
+    "2023-12-15"
+   ],
+   [
+    "PERFORMING",
+    "2024-02-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-11-02"
+   ],
+   [
+    "DELINQUENT",
+    "2026-12-01"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-04",
+    "anchor": "34",
+    "due": "2026-12-15",
+    "severity": "HIGH",
+    "owner": "collections"
+   }
+  ]
+ },
+ "H": {
+  "loanNumber": "4100-0197",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "49716.61",
+  "dueCount": 31,
+  "dpd": 136,
+  "bucket": "90+",
+  "pastDue": [
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "pastDueInstallments": "248583.05",
+  "feesAssessed": "12429.15",
+  "feesPaid": "0.00",
+  "feesUnpaid": "12429.15",
+  "totalPastDue": "261012.20",
+  "late12": 5,
+  "outstanding": "2390448.27",
+  "principalRepaid": "809551.73",
+  "pctRepaid": "25.30",
+  "unpaidSchedInterest": "76433.84",
+  "perDiem": "524.57",
+  "daysSinceDue": 14,
+  "accrued": "7343.98",
+  "payoff": "2486655.24",
+  "next": {
+   "k": 32,
+   "due": "2027-01-01",
+   "payment": "49716.61",
+   "interest": "14603.80",
+   "principal": "35112.81",
+   "ip": "29.37",
+   "pp": "70.63"
+  },
+  "first": {
+   "payment": "49716.61",
+   "interest": "21066.67",
+   "principal": "28649.94",
+   "ip": "42.37",
+   "pp": "57.63"
+  },
+  "final": {
+   "k": 84,
+   "due": "2031-05-01",
+   "payment": "49716.25",
+   "balloon": false
+  },
+  "totalInterest": "976194.88",
+  "totalPayments": "4176194.88",
+  "daysToMaturity": 1598,
+  "defaultRate": "12.90",
+  "stage": "DEFAULT_PENDING_APPROVAL",
+  "history": [
+   [
+    "ONBOARDING",
+    "2024-04-25"
+   ],
+   [
+    "PERFORMING",
+    "2024-06-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-08-02"
+   ],
+   [
+    "DELINQUENT",
+    "2026-08-31"
+   ],
+   [
+    "DEFAULT_REVIEW",
+    "2026-10-30"
+   ],
+   [
+    "DEFAULT_PENDING_APPROVAL",
+    "2026-12-11"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-06",
+    "anchor": "27",
+    "due": "2026-12-15",
+    "severity": "CRITICAL",
+    "owner": "collections"
+   }
+  ]
+ },
+ "I": {
+  "loanNumber": "4100-0141",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "30594.38",
+  "dueCount": 44,
+  "dpd": 258,
+  "bucket": "90+",
+  "pastDue": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "pastDueInstallments": "275349.42",
+  "feesAssessed": "13767.48",
+  "feesPaid": "0.00",
+  "feesUnpaid": "13767.48",
+  "totalPastDue": "289116.90",
+  "late12": 9,
+  "outstanding": "700534.05",
+  "principalRepaid": "799465.95",
+  "pctRepaid": "53.30",
+  "unpaidSchedInterest": "36862.03",
+  "perDiem": "160.54",
+  "daysSinceDue": 14,
+  "accrued": "2247.56",
+  "payoff": "753411.12",
+  "next": {
+   "k": 45,
+   "due": "2027-01-01",
+   "payment": "30594.38",
+   "interest": "3176.57",
+   "principal": "27417.81",
+   "ip": "10.38",
+   "pp": "89.62"
+  },
+  "first": {
+   "payment": "30594.38",
+   "interest": "10312.50",
+   "principal": "20281.88",
+   "ip": "33.71",
+   "pp": "66.29"
+  },
+  "final": {
+   "k": 60,
+   "due": "2028-04-01",
+   "payment": "30594.18",
+   "balloon": false
+  },
+  "totalInterest": "335662.60",
+  "totalPayments": "1835662.60",
+  "daysToMaturity": 473,
+  "defaultRate": "13.25",
+  "stage": "IN_DEFAULT",
+  "history": [
+   [
+    "ONBOARDING",
+    "2023-03-30"
+   ],
+   [
+    "PERFORMING",
+    "2023-05-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-04-02"
+   ],
+   [
+    "DELINQUENT",
+    "2026-05-01"
+   ],
+   [
+    "DEFAULT_REVIEW",
+    "2026-06-30"
+   ],
+   [
+    "DEFAULT_PENDING_APPROVAL",
+    "2026-08-03"
+   ],
+   [
+    "IN_DEFAULT",
+    "2026-08-05"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-08",
+    "anchor": "2027-01-01",
+    "due": "2027-01-01",
+    "severity": "WARNING",
+    "owner": "rm"
+   }
+  ]
+ },
+ "J": {
+  "loanNumber": "4100-0022",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "7690.73",
+  "dueCount": 36,
+  "dpd": 0,
+  "bucket": "CURRENT",
+  "pastDue": [],
+  "pastDueInstallments": "0.00",
+  "feesAssessed": "0.00",
+  "feesPaid": "0.00",
+  "feesUnpaid": "0.00",
+  "totalPastDue": "0.00",
+  "late12": 0,
+  "outstanding": "0.00",
+  "principalRepaid": "250000.00",
+  "pctRepaid": "100.00",
+  "unpaidSchedInterest": "0.00",
+  "perDiem": "0.00",
+  "daysSinceDue": 75,
+  "accrued": "0.00",
+  "payoff": "0.00",
+  "next": null,
+  "first": {
+   "payment": "7690.73",
+   "interest": "1406.25",
+   "principal": "6284.48",
+   "ip": "18.29",
+   "pp": "81.71"
+  },
+  "final": {
+   "k": 36,
+   "due": "2026-10-01",
+   "payment": "7690.70",
+   "balloon": false
+  },
+  "totalInterest": "26866.25",
+  "totalPayments": "276866.25",
+  "daysToMaturity": -75,
+  "defaultRate": "10.75",
+  "stage": "PAID_OFF",
+  "history": [
+   [
+    "ONBOARDING",
+    "2023-10-05"
+   ],
+   [
+    "PERFORMING",
+    "2023-11-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-04-02"
+   ],
+   [
+    "PERFORMING",
+    "2026-04-09"
+   ],
+   [
+    "MATURING",
+    "2026-07-03"
+   ],
+   [
+    "PAID_OFF",
+    "2026-10-01"
+   ]
+  ],
+  "alerts": []
+ },
+ "K": {
+  "loanNumber": "4100-0333",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "14384.53",
+  "dueCount": 27,
+  "dpd": 75,
+  "bucket": "60-89",
+  "pastDue": [
+   25,
+   26,
+   27
+  ],
+  "pastDueInstallments": "43153.59",
+  "feesAssessed": "2157.69",
+  "feesPaid": "0.00",
+  "feesUnpaid": "2157.69",
+  "totalPastDue": "45311.28",
+  "late12": 3,
+  "outstanding": "724719.48",
+  "principalRepaid": "225280.52",
+  "pctRepaid": "23.71",
+  "unpaidSchedInterest": "12684.20",
+  "perDiem": "142.93",
+  "daysSinceDue": 14,
+  "accrued": "2001.02",
+  "payoff": "741562.39",
+  "next": {
+   "k": 28,
+   "due": "2027-01-01",
+   "payment": "14384.53",
+   "interest": "4107.65",
+   "principal": "10276.88",
+   "ip": "28.56",
+   "pp": "71.44"
+  },
+  "first": {
+   "payment": "14384.53",
+   "interest": "5620.83",
+   "principal": "8763.70",
+   "ip": "39.08",
+   "pp": "60.92"
+  },
+  "final": {
+   "k": 84,
+   "due": "2031-09-01",
+   "payment": "14384.59",
+   "balloon": false
+  },
+  "totalInterest": "258300.58",
+  "totalPayments": "1208300.58",
+  "daysToMaturity": 1721,
+  "defaultRate": "11.10",
+  "stage": "DELINQUENT",
+  "history": [
+   [
+    "ONBOARDING",
+    "2024-08-20"
+   ],
+   [
+    "PERFORMING",
+    "2024-10-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-10-02"
+   ],
+   [
+    "DELINQUENT",
+    "2026-10-31"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-05",
+    "anchor": "25",
+    "due": "2026-12-15",
+    "severity": "HIGH",
+    "owner": "collections"
+   },
+   {
+    "rule": "AL-09",
+    "anchor": "PTP",
+    "due": "2026-12-15",
+    "severity": "HIGH",
+    "owner": "collections"
+   }
+  ]
+ },
+ "C": {
+  "loanNumber": "4100-0117",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [
+   {
+    "code": "LOW_CONFIDENCE",
+    "field": "PROMISSORY_NOTE.grace_days",
+    "message": "Confidence 0.84 is below 0.90 (BR-102)"
+   },
+   {
+    "code": "INSURED_NAME_MISMATCH",
+    "field": "INSURANCE_CERTIFICATE.insured_name",
+    "message": "Insured name differs from the borrower \u201cVerde Canyon Foods Co.\u201d (BR-103f)"
+   }
+  ],
+  "pmt": "9319.66",
+  "dueCount": 57,
+  "dpd": 14,
+  "bucket": "1-29",
+  "pastDue": [
+   57
+  ],
+  "pastDueInstallments": "9319.66",
+  "feesAssessed": "931.96",
+  "feesPaid": "465.98",
+  "feesUnpaid": "465.98",
+  "totalPastDue": "9785.64",
+  "late12": 2,
+  "outstanding": "1083773.69",
+  "principalRepaid": "166226.31",
+  "pctRepaid": "13.30",
+  "unpaidSchedInterest": "5870.44",
+  "perDiem": "195.68",
+  "daysSinceDue": 14,
+  "accrued": "2739.52",
+  "payoff": "1092849.63",
+  "next": {
+   "k": 58,
+   "due": "2027-01-01",
+   "payment": "9319.66",
+   "interest": "5851.76",
+   "principal": "3467.90",
+   "ip": "62.79",
+   "pp": "37.21"
+  },
+  "first": {
+   "payment": "9319.66",
+   "interest": "6770.83",
+   "principal": "2548.83",
+   "ip": "72.65",
+   "pp": "27.35"
+  },
+  "final": {
+   "k": 60,
+   "due": "2027-03-01",
+   "payment": "1079183.97",
+   "balloon": true
+  },
+  "totalInterest": "379043.91",
+  "totalPayments": "1629043.91",
+  "daysToMaturity": 76,
+  "defaultRate": "10.50",
+  "stage": "EARLY_DELINQUENCY",
+  "history": [
+   [
+    "ONBOARDING",
+    "2022-02-15"
+   ],
+   [
+    "PERFORMING",
+    "2022-04-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-05-02"
+   ],
+   [
+    "PERFORMING",
+    "2026-05-16"
+   ],
+   [
+    "MATURING",
+    "2026-12-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-12-02"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-03",
+    "anchor": "57",
+    "due": "2026-12-15",
+    "severity": "WARNING",
+    "owner": "rm"
+   },
+   {
+    "rule": "AL-07",
+    "anchor": "2027-03-01",
+    "due": "2026-12-31",
+    "severity": "WARNING",
+    "owner": "rm"
+   }
+  ]
+ },
+ "L": {
+  "loanNumber": "4100-0561",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "12854.72",
+  "dueCount": 0,
+  "dpd": 0,
+  "bucket": "CURRENT",
+  "pastDue": [],
+  "pastDueInstallments": "0.00",
+  "feesAssessed": "0.00",
+  "feesPaid": "0.00",
+  "feesUnpaid": "0.00",
+  "totalPastDue": "0.00",
+  "late12": 0,
+  "outstanding": "640000.00",
+  "principalRepaid": "0.00",
+  "pctRepaid": "0.00",
+  "unpaidSchedInterest": "0.00",
+  "perDiem": "135.11",
+  "daysSinceDue": 27,
+  "accrued": "3647.97",
+  "payoff": "643647.97",
+  "next": {
+   "k": 1,
+   "due": "2026-12-20",
+   "payment": "12854.72",
+   "interest": "4053.33",
+   "principal": "8801.39",
+   "ip": "31.53",
+   "pp": "68.47"
+  },
+  "first": {
+   "payment": "12854.72",
+   "interest": "4053.33",
+   "principal": "8801.39",
+   "ip": "31.53",
+   "pp": "68.47"
+  },
+  "final": {
+   "k": 60,
+   "due": "2031-11-20",
+   "payment": "12854.85",
+   "balloon": false
+  },
+  "totalInterest": "131283.33",
+  "totalPayments": "771283.33",
+  "daysToMaturity": 1801,
+  "defaultRate": "11.60",
+  "stage": "ONBOARDING",
+  "history": [
+   [
+    "ONBOARDING",
+    "2026-11-18"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-01",
+    "anchor": "activation",
+    "due": "2026-12-20",
+    "severity": "INFO",
+    "owner": "rm"
+   },
+   {
+    "rule": "AL-02",
+    "anchor": "1",
+    "due": "2026-12-17",
+    "severity": "INFO",
+    "owner": "rm"
+   }
+  ]
+ },
+ "M": {
+  "loanNumber": "4100-0578",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [
+   {
+    "code": "INSTALLMENT_MISMATCH",
+    "field": "PROMISSORY_NOTE.stated_installment",
+    "message": "Stated installment differs from computed 16,548.23 by more than 1.00 (BR-103c)"
+   }
+  ],
+  "pmt": "16548.23",
+  "dueCount": 15,
+  "dpd": 0,
+  "bucket": "CURRENT",
+  "pastDue": [],
+  "pastDueInstallments": "0.00",
+  "feesAssessed": "0.00",
+  "feesPaid": "0.00",
+  "feesUnpaid": "0.00",
+  "totalPastDue": "0.00",
+  "late12": 0,
+  "outstanding": "940322.80",
+  "principalRepaid": "159677.20",
+  "pctRepaid": "14.52",
+  "unpaidSchedInterest": "0.00",
+  "perDiem": "180.23",
+  "daysSinceDue": 14,
+  "accrued": "2523.22",
+  "payoff": "942846.02",
+  "next": {
+   "k": 16,
+   "due": "2027-01-01",
+   "payment": "16548.23",
+   "interest": "5406.86",
+   "principal": "11141.37",
+   "ip": "32.67",
+   "pp": "67.33"
+  },
+  "first": {
+   "payment": "16548.23",
+   "interest": "6325.00",
+   "principal": "10223.23",
+   "ip": "38.22",
+   "pp": "61.78"
+  },
+  "final": {
+   "k": 84,
+   "due": "2032-09-01",
+   "payment": "16547.94",
+   "balloon": false
+  },
+  "totalInterest": "290051.03",
+  "totalPayments": "1390051.03",
+  "daysToMaturity": 2087,
+  "defaultRate": "10.90",
+  "stage": "PERFORMING",
+  "history": [
+   [
+    "ONBOARDING",
+    "2025-08-12"
+   ],
+   [
+    "PERFORMING",
+    "2025-10-01"
+   ]
+  ],
+  "alerts": []
+ },
+ "N": {
+  "loanNumber": "4100-0590",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [
+   {
+    "code": "UNSUPPORTED",
+    "field": "PROMISSORY_NOTE.rate_type",
+    "message": "\u201cVariable (1-month SOFR + 2.75%)\u201d is not supported in the POC; expected Fixed (BR-104)"
+   },
+   {
+    "code": "UNSUPPORTED",
+    "field": "PROMISSORY_NOTE.day_count",
+    "message": "\u201cActual/360\u201d is not supported in the POC; expected 30/360 (BR-104)"
+   }
+  ],
+  "pmt": "39649.59",
+  "dueCount": 13,
+  "dpd": 0,
+  "bucket": "CURRENT",
+  "pastDue": [],
+  "pastDueInstallments": "0.00",
+  "feesAssessed": "0.00",
+  "feesPaid": "0.00",
+  "feesUnpaid": "0.00",
+  "totalPastDue": "0.00",
+  "late12": 0,
+  "outstanding": "1624240.85",
+  "principalRepaid": "375759.15",
+  "pctRepaid": "18.79",
+  "unpaidSchedInterest": "0.00",
+  "perDiem": "318.08",
+  "daysSinceDue": 14,
+  "accrued": "4453.12",
+  "payoff": "1628693.97",
+  "next": {
+   "k": 14,
+   "due": "2027-01-01",
+   "payment": "39649.59",
+   "interest": "9542.41",
+   "principal": "30107.18",
+   "ip": "24.07",
+   "pp": "75.93"
+  },
+  "first": {
+   "payment": "39649.59",
+   "interest": "11750.00",
+   "principal": "27899.59",
+   "ip": "29.63",
+   "pp": "70.37"
+  },
+  "final": {
+   "k": 60,
+   "due": "2030-11-01",
+   "payment": "39649.96",
+   "balloon": false
+  },
+  "totalInterest": "378975.77",
+  "totalPayments": "2378975.77",
+  "daysToMaturity": 1417,
+  "defaultRate": "11.05",
+  "stage": "PERFORMING",
+  "history": [
+   [
+    "ONBOARDING",
+    "2025-11-03"
+   ],
+   [
+    "PERFORMING",
+    "2025-12-01"
+   ]
+  ],
+  "alerts": []
+ },
+ "O": {
+  "loanNumber": "4100-0603",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [
+   {
+    "code": "AMOUNT_MISMATCH",
+    "field": "LOAN_AGREEMENT.loan_amount",
+    "message": "Loan amount differs from the note principal 1,150,000.00 (BR-103b)"
+   }
+  ],
+  "pmt": "19800.20",
+  "dueCount": 30,
+  "dpd": 0,
+  "bucket": "CURRENT",
+  "pastDue": [],
+  "pastDueInstallments": "0.00",
+  "feesAssessed": "0.00",
+  "feesPaid": "0.00",
+  "feesUnpaid": "0.00",
+  "totalPastDue": "0.00",
+  "late12": 0,
+  "outstanding": "731292.57",
+  "principalRepaid": "418707.43",
+  "pctRepaid": "36.41",
+  "unpaidSchedInterest": "0.00",
+  "perDiem": "149.31",
+  "daysSinceDue": 14,
+  "accrued": "2090.34",
+  "payoff": "733382.91",
+  "next": {
+   "k": 31,
+   "due": "2027-01-01",
+   "payment": "19800.20",
+   "interest": "4479.17",
+   "principal": "15321.03",
+   "ip": "22.62",
+   "pp": "77.38"
+  },
+  "first": {
+   "payment": "19800.20",
+   "interest": "7043.75",
+   "principal": "12756.45",
+   "ip": "35.57",
+   "pp": "64.43"
+  },
+  "final": {
+   "k": 72,
+   "due": "2030-06-01",
+   "payment": "19800.45",
+   "balloon": false
+  },
+  "totalInterest": "275614.65",
+  "totalPayments": "1425614.65",
+  "daysToMaturity": 1264,
+  "defaultRate": "11.35",
+  "stage": "PERFORMING",
+  "history": [
+   [
+    "ONBOARDING",
+    "2024-05-10"
+   ],
+   [
+    "PERFORMING",
+    "2024-07-01"
+   ]
+  ],
+  "alerts": [
+   {
+    "rule": "AL-08",
+    "anchor": "2026-12-01",
+    "due": "2026-12-01",
+    "severity": "WARNING",
+    "owner": "rm"
+   }
+  ]
+ },
+ "P": {
+  "loanNumber": "4100-0615",
+  "asOf": "2026-12-15",
+  "expectedFlagsAtIntake": [],
+  "pmt": "6532.09",
+  "dueCount": 41,
+  "dpd": 0,
+  "bucket": "CURRENT",
+  "pastDue": [],
+  "pastDueInstallments": "0.00",
+  "feesAssessed": "653.20",
+  "feesPaid": "326.60",
+  "feesUnpaid": "326.60",
+  "totalPastDue": "326.60",
+  "late12": 2,
+  "outstanding": "616221.06",
+  "principalRepaid": "103778.94",
+  "pctRepaid": "14.41",
+  "unpaidSchedInterest": "0.00",
+  "perDiem": "122.39",
+  "daysSinceDue": 14,
+  "accrued": "1713.46",
+  "payoff": "618261.12",
+  "next": {
+   "k": 42,
+   "due": "2027-01-01",
+   "payment": "6532.09",
+   "interest": "3671.65",
+   "principal": "2860.44",
+   "ip": "56.21",
+   "pp": "43.79"
+  },
+  "first": {
+   "payment": "6532.09",
+   "interest": "4290.00",
+   "principal": "2242.09",
+   "ip": "65.68",
+   "pp": "34.32"
+  },
+  "final": {
+   "k": 60,
+   "due": "2028-07-01",
+   "payment": "565389.57",
+   "balloon": true
+  },
+  "totalInterest": "230782.88",
+  "totalPayments": "950782.88",
+  "daysToMaturity": 564,
+  "defaultRate": "11.15",
+  "stage": "PERFORMING",
+  "history": [
+   [
+    "ONBOARDING",
+    "2023-06-22"
+   ],
+   [
+    "PERFORMING",
+    "2023-08-01"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-07-02"
+   ],
+   [
+    "PERFORMING",
+    "2026-07-14"
+   ],
+   [
+    "EARLY_DELINQUENCY",
+    "2026-10-02"
+   ],
+   [
+    "PERFORMING",
+    "2026-10-12"
+   ]
+  ],
+  "alerts": []
+ }
+}

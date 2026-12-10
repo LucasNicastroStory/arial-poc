@@ -1,0 +1,108 @@
+{
+ "file": {
+  "filename": "GilaRiverSupply_Certificate_of_Insurance.pdf",
+  "bytes": 238056,
+  "sha256": "9dcb8502c03d7b84a67fbb6b1d3ae4991e56dc424cfd95f887567ec368df9c0d"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "INSURANCE_CERTIFICATE",
+  "confidence": 0.99,
+  "rationale": "Title block and clause structure match a certificate of insurance."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "insured_name",
+    "label": "Insured",
+    "type": "text",
+    "value": "Gila River Builders Supply Co.",
+    "confidence": 0.91,
+    "page": 1,
+    "source_text": "INSURED: Gila River Builders Supply Co."
+   },
+   {
+    "key": "carrier",
+    "label": "Carrier",
+    "type": "text",
+    "value": "Copper State Insurance Group",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "INSURER A: Copper State Insurance Group"
+   },
+   {
+    "key": "policy_number",
+    "label": "Policy number",
+    "type": "text",
+    "value": "GL-90314",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "POLICY NUMBER: GL-90314"
+   },
+   {
+    "key": "coverage_type",
+    "label": "Coverage",
+    "type": "text",
+    "value": "Property and general liability",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "TYPE OF INSURANCE: Property and general liability"
+   },
+   {
+    "key": "effective_date",
+    "label": "Policy effective",
+    "type": "date",
+    "value": "2026-06-01",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "POLICY EFF: June 1, 2026"
+   },
+   {
+    "key": "expiry_date",
+    "label": "Policy expiry",
+    "type": "date",
+    "value": "2027-06-01",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "POLICY EXP: June 1, 2027"
+   },
+   {
+    "key": "loss_payee",
+    "label": "Lender is loss payee",
+    "type": "bool",
+    "value": "Yes",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Lender named as lender loss payee: Yes"
+   },
+   {
+    "key": "agent_name",
+    "label": "Agent",
+    "type": "text",
+    "value": "Lori Chen, Copper State Insurance Group",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "PRODUCER: Lori Chen, Copper State Insurance Group"
+   },
+   {
+    "key": "agent_email",
+    "label": "Agent email",
+    "type": "text",
+    "value": "lchen@copperstate.example",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "E-MAIL: lchen@copperstate.example"
+   },
+   {
+    "key": "agent_phone",
+    "label": "Agent phone",
+    "type": "text",
+    "value": "(602) 555-0190",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "PHONE: (602) 555-0190"
+   }
+  ]
+ }
+}

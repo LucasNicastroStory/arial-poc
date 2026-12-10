@@ -1,0 +1,54 @@
+{
+ "file": {
+  "filename": "VerdeCanyon_Closing_Statement.pdf",
+  "bytes": 182623,
+  "sha256": "5d37dd9173f689826aa5cd428e01af15c3db54addc9f09f2abff9ca625f24f6d"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "CLOSING_STATEMENT",
+  "confidence": 0.93,
+  "rationale": "Title block and clause structure match a closing statement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Borrower",
+    "type": "text",
+    "value": "Verde Canyon Foods Co.",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Borrower: Verde Canyon Foods Co."
+   },
+   {
+    "key": "funding_date",
+    "label": "Funding date",
+    "type": "date",
+    "value": "2022-02-15",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "Funding date: February 15, 2022"
+   },
+   {
+    "key": "amount_disbursed",
+    "label": "Amount disbursed",
+    "type": "money",
+    "value": "1243750.00",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "Amount disbursed to Borrower: $1,243,750.00"
+   },
+   {
+    "key": "closing_fees",
+    "label": "Closing fees",
+    "type": "money",
+    "value": "6250.00",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "Closing fees paid at funding: $6,250.00"
+   }
+  ]
+ }
+}

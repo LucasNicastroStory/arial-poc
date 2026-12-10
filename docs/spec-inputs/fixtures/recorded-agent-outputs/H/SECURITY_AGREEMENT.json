@@ -1,0 +1,45 @@
+{
+ "file": {
+  "filename": "BajadaHospitality_Security_Agreement.pdf",
+  "bytes": 190542,
+  "sha256": "2039557aea0a4dd262e0daf73e582e597803d8e24954c42e6c39f5b7da75a3e5"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "SECURITY_AGREEMENT",
+  "confidence": 0.94,
+  "rationale": "Title block and clause structure match a security agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Debtor",
+    "type": "text",
+    "value": "Bajada Hospitality Group LLC",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "Debtor: Bajada Hospitality Group LLC"
+   },
+   {
+    "key": "collateral_description",
+    "label": "Collateral",
+    "type": "text",
+    "value": "all furniture, fixtures, equipment and room revenue.",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "Debtor grants Secured Party a security interest in all furniture, fixtures, equipment and room revenue."
+   },
+   {
+    "key": "ucc_filing",
+    "label": "UCC filing",
+    "type": "text",
+    "value": "AZ 2024-0052214",
+    "confidence": 0.98,
+    "page": 2,
+    "source_text": "UCC financing statement filed as AZ 2024-0052214"
+   }
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+  "key": "L",
+  "loanNumber": "4100-0561",
+  "borrower": "Tonto Basin Timber Co.",
+  "seeded": false,
+  "queue": {
+    "received": "2026-12-14",
+    "from": "Closing team (Payson)",
+    "note": "New money, first payment 20 Dec"
+  },
+  "documents": {
+    "PROMISSORY_NOTE": {
+      "loan_number": "4100-0561",
+      "note_date": "2026-11-18",
+      "borrower_name": "Tonto Basin Timber Co.",
+      "lender_name": "Demo Commercial Bank, N.A.",
+      "principal": "640000.00",
+      "rate_type": "Fixed",
+      "annual_rate": "7.60",
+      "day_count": "30/360",
+      "payment_frequency": "Monthly",
+      "stated_installment": "12854.72",
+      "first_payment_date": "2026-12-20",
+      "payment_day": "20",
+      "installments": "60",
+      "amort_months": "60",
+      "maturity_date": "2031-11-20",
+      "balloon": "No",
+      "late_charge_pct": "5.00",
+      "grace_days": "10",
+      "default_rate_increment": "4.00",
+      "prepayment_terms": "May be prepaid in whole or in part without penalty.",
+      "signatories": "Owen Begay, President"
+    },
+    "LOAN_AGREEMENT": {
+      "agreement_date": "2026-11-18",
+      "borrower_name": "Tonto Basin Timber Co.",
+      "loan_amount": "640000.00",
+      "guarantors_named": "None",
+      "collateral_summary": "sawmill equipment and log inventory.",
+      "covenants": "Minimum debt service coverage ratio of 1.25x, tested annually.",
+      "reporting_requirements": "reviewed annual statements within 120 days of fiscal year end.",
+      "insurance_requirements": "property and equipment coverage naming Lender as loss payee.",
+      "events_of_default": "failure to pay any amount when due; breach of covenant; insolvency.",
+      "cure_days": "10",
+      "notice_borrower": "Attn: President, 75 Sawmill Rd, Payson, AZ 85541",
+      "notice_borrower_email": "notices@tontotimber.example",
+      "notice_lender": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+      "governing_law": "Arizona"
+    },
+    "LOAN_APPLICATION": {
+      "borrower_name": "Tonto Basin Timber Co.",
+      "trade_name": "Tonto Timber",
+      "tax_id": "00-2828182",
+      "entity_type": "Corporation (Arizona)",
+      "industry_code": "321113",
+      "business_address": "75 Sawmill Rd, Payson, AZ 85541",
+      "primary_name": "Owen Begay",
+      "primary_title": "President",
+      "primary_email": "owen.begay@tontotimber.example",
+      "primary_phone": "(928) 555-0120",
+      "secondary_name": "Carla Nez",
+      "secondary_title": "Office Manager",
+      "secondary_email": "carla.nez@tontotimber.example",
+      "secondary_phone": "(928) 555-0121",
+      "rm_name": "Dana Whitfield"
+    },
+    "SECURITY_AGREEMENT": {
+      "borrower_name": "Tonto Basin Timber Co.",
+      "collateral_description": "all sawmill lines, kilns and log inventory.",
+      "ucc_filing": "AZ 2026-0088760"
+    },
+    "INSURANCE_CERTIFICATE": {
+      "insured_name": "Tonto Basin Timber Co.",
+      "carrier": "Desert Mutual Insurance Co.",
+      "policy_number": "CP-812090",
+      "coverage_type": "Property and equipment",
+      "effective_date": "2026-11-01",
+      "expiry_date": "2027-11-01",
+      "loss_payee": "Yes",
+      "agent_name": "Kyle Brandt, Desert Mutual Agency",
+      "agent_email": "kbrandt@desertmutual.example",
+      "agent_phone": "(480) 555-0187"
+    }
+  },
+  "heldBackDocuments": [],
+  "forcedConfidence": {},
+  "note": "Synthetic data. Field values are exactly what the PDF generator prints and what recorded AG-02 extraction returns. forcedConfidence lists planted low-confidence fields. Every field's recorded confidence, page and source text is in fixtures/recorded-agent-outputs/<key>/<DOC_TYPE>.json."
+}

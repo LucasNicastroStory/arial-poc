@@ -1,0 +1,108 @@
+{
+ "file": {
+  "filename": "MesaVerdeCoffee_Certificate_of_Insurance.pdf",
+  "bytes": 238056,
+  "sha256": "dd2d6e51ad36fa8a08c7be2689724a5584ff484d4f9edf023a7ca53a02189e95"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "INSURANCE_CERTIFICATE",
+  "confidence": 0.99,
+  "rationale": "Title block and clause structure match a certificate of insurance."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "insured_name",
+    "label": "Insured",
+    "type": "text",
+    "value": "Mesa Verde Coffee Roasters Inc.",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "INSURED: Mesa Verde Coffee Roasters Inc."
+   },
+   {
+    "key": "carrier",
+    "label": "Carrier",
+    "type": "text",
+    "value": "Copper State Insurance Group",
+    "confidence": 0.91,
+    "page": 1,
+    "source_text": "INSURER A: Copper State Insurance Group"
+   },
+   {
+    "key": "policy_number",
+    "label": "Policy number",
+    "type": "text",
+    "value": "BOP-22871",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "POLICY NUMBER: BOP-22871"
+   },
+   {
+    "key": "coverage_type",
+    "label": "Coverage",
+    "type": "text",
+    "value": "Property and general liability",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "TYPE OF INSURANCE: Property and general liability"
+   },
+   {
+    "key": "effective_date",
+    "label": "Policy effective",
+    "type": "date",
+    "value": "2026-04-15",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "POLICY EFF: April 15, 2026"
+   },
+   {
+    "key": "expiry_date",
+    "label": "Policy expiry",
+    "type": "date",
+    "value": "2027-04-15",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "POLICY EXP: April 15, 2027"
+   },
+   {
+    "key": "loss_payee",
+    "label": "Lender is loss payee",
+    "type": "bool",
+    "value": "Yes",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Lender named as lender loss payee: Yes"
+   },
+   {
+    "key": "agent_name",
+    "label": "Agent",
+    "type": "text",
+    "value": "Lori Chen, Copper State Insurance Group",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "PRODUCER: Lori Chen, Copper State Insurance Group"
+   },
+   {
+    "key": "agent_email",
+    "label": "Agent email",
+    "type": "text",
+    "value": "lchen@copperstate.example",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "E-MAIL: lchen@copperstate.example"
+   },
+   {
+    "key": "agent_phone",
+    "label": "Agent phone",
+    "type": "text",
+    "value": "(602) 555-0190",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "PHONE: (602) 555-0190"
+   }
+  ]
+ }
+}

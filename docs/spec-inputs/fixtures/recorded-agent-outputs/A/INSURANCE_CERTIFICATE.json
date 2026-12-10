@@ -1,0 +1,108 @@
+{
+ "file": {
+  "filename": "Copperline_Certificate_of_Insurance.pdf",
+  "bytes": 238056,
+  "sha256": "80a73608cab413b015a1dea1177087d5b15ed6c49bf41178ef87d9450c6f378d"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "INSURANCE_CERTIFICATE",
+  "confidence": 0.99,
+  "rationale": "Title block and clause structure match a certificate of insurance."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "insured_name",
+    "label": "Insured",
+    "type": "text",
+    "value": "Copperline Fabrication, Inc.",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "INSURED: Copperline Fabrication, Inc."
+   },
+   {
+    "key": "carrier",
+    "label": "Carrier",
+    "type": "text",
+    "value": "Desert Mutual Insurance Co.",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "INSURER A: Desert Mutual Insurance Co."
+   },
+   {
+    "key": "policy_number",
+    "label": "Policy number",
+    "type": "text",
+    "value": "CP-778812",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "POLICY NUMBER: CP-778812"
+   },
+   {
+    "key": "coverage_type",
+    "label": "Coverage",
+    "type": "text",
+    "value": "Property and equipment",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "TYPE OF INSURANCE: Property and equipment"
+   },
+   {
+    "key": "effective_date",
+    "label": "Policy effective",
+    "type": "date",
+    "value": "2026-01-10",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "POLICY EFF: January 10, 2026"
+   },
+   {
+    "key": "expiry_date",
+    "label": "Policy expiry",
+    "type": "date",
+    "value": "2027-01-10",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "POLICY EXP: January 10, 2027"
+   },
+   {
+    "key": "loss_payee",
+    "label": "Lender is loss payee",
+    "type": "bool",
+    "value": "Yes",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "Lender named as lender loss payee: Yes"
+   },
+   {
+    "key": "agent_name",
+    "label": "Agent",
+    "type": "text",
+    "value": "Kyle Brandt, Desert Mutual Agency",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "PRODUCER: Kyle Brandt, Desert Mutual Agency"
+   },
+   {
+    "key": "agent_email",
+    "label": "Agent email",
+    "type": "text",
+    "value": "kbrandt@desertmutual.example",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "E-MAIL: kbrandt@desertmutual.example"
+   },
+   {
+    "key": "agent_phone",
+    "label": "Agent phone",
+    "type": "text",
+    "value": "(480) 555-0187",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "PHONE: (480) 555-0187"
+   }
+  ]
+ }
+}

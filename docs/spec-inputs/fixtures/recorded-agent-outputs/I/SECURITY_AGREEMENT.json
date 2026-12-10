@@ -1,0 +1,45 @@
+{
+ "file": {
+  "filename": "AguaFriaPlastics_Security_Agreement.pdf",
+  "bytes": 190542,
+  "sha256": "327a8823ff2d273a667aa42290023e5d6f89cee7b9991622c11e487e6458dfad"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "SECURITY_AGREEMENT",
+  "confidence": 0.94,
+  "rationale": "Title block and clause structure match a security agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Debtor",
+    "type": "text",
+    "value": "Agua Fria Plastics Inc.",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "Debtor: Agua Fria Plastics Inc."
+   },
+   {
+    "key": "collateral_description",
+    "label": "Collateral",
+    "type": "text",
+    "value": "all extrusion lines, molds, tooling and inventory.",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "Debtor grants Secured Party a security interest in all extrusion lines, molds, tooling and inventory."
+   },
+   {
+    "key": "ucc_filing",
+    "label": "UCC filing",
+    "type": "text",
+    "value": "AZ 2023-0034519",
+    "confidence": 0.91,
+    "page": 2,
+    "source_text": "UCC financing statement filed as AZ 2023-0034519"
+   }
+  ]
+ }
+}

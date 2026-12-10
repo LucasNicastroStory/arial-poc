@@ -1,0 +1,45 @@
+{
+ "file": {
+  "filename": "SaltRiverPrint_Security_Agreement.pdf",
+  "bytes": 190542,
+  "sha256": "d7d235f26f6caca2d97529ffb3e7b3a9de640bba6f513c6ed8889b7f18b62375"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "SECURITY_AGREEMENT",
+  "confidence": 0.94,
+  "rationale": "Title block and clause structure match a security agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Debtor",
+    "type": "text",
+    "value": "Salt River Print Works Inc.",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Debtor: Salt River Print Works Inc."
+   },
+   {
+    "key": "collateral_description",
+    "label": "Collateral",
+    "type": "text",
+    "value": "all printing presses, finishing equipment and receivables.",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "Debtor grants Secured Party a security interest in all printing presses, finishing equipment and receivables."
+   },
+   {
+    "key": "ucc_filing",
+    "label": "UCC filing",
+    "type": "text",
+    "value": "AZ 2023-0060077",
+    "confidence": 0.99,
+    "page": 2,
+    "source_text": "UCC financing statement filed as AZ 2023-0060077"
+   }
+  ]
+ }
+}

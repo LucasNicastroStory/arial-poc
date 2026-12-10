@@ -1,0 +1,153 @@
+{
+ "file": {
+  "filename": "BajadaHospitality_Loan_Application.pdf",
+  "bytes": 174704,
+  "sha256": "9740e1f4139423bef61e2a89297a8d11c1d0b3ac49326cc2df9afa61a8d8b495"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "LOAN_APPLICATION",
+  "confidence": 0.96,
+  "rationale": "Title block and clause structure match a loan application."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Borrower legal name",
+    "type": "text",
+    "value": "Bajada Hospitality Group LLC",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Legal name of applicant: Bajada Hospitality Group LLC"
+   },
+   {
+    "key": "trade_name",
+    "label": "Trade name",
+    "type": "text",
+    "value": "Bajada Inn & Suites",
+    "confidence": 0.91,
+    "page": 1,
+    "source_text": "Trade name (DBA): Bajada Inn & Suites"
+   },
+   {
+    "key": "tax_id",
+    "label": "Tax ID",
+    "type": "text",
+    "value": "00-2236067",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "Federal tax ID: 00-2236067"
+   },
+   {
+    "key": "entity_type",
+    "label": "Entity type",
+    "type": "text",
+    "value": "Limited liability company (Arizona)",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "Entity type: Limited liability company (Arizona)"
+   },
+   {
+    "key": "industry_code",
+    "label": "Industry (NAICS)",
+    "type": "text",
+    "value": "721110",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "NAICS code: 721110"
+   },
+   {
+    "key": "business_address",
+    "label": "Business address",
+    "type": "text",
+    "value": "15 Bajada Pkwy, Tucson, AZ 85745",
+    "confidence": 1,
+    "page": 1,
+    "source_text": "Business address: 15 Bajada Pkwy, Tucson, AZ 85745"
+   },
+   {
+    "key": "primary_name",
+    "label": "Primary contact",
+    "type": "text",
+    "value": "Marco Villanueva",
+    "confidence": 0.95,
+    "page": 2,
+    "source_text": "Primary contact: Marco Villanueva"
+   },
+   {
+    "key": "primary_title",
+    "label": "Primary contact title",
+    "type": "text",
+    "value": "Managing Member",
+    "confidence": 1,
+    "page": 2,
+    "source_text": "Title: Managing Member"
+   },
+   {
+    "key": "primary_email",
+    "label": "Primary contact email",
+    "type": "text",
+    "value": "marco.villanueva@bajadahospitality.example",
+    "confidence": 0.97,
+    "page": 2,
+    "source_text": "Email: marco.villanueva@bajadahospitality.example"
+   },
+   {
+    "key": "primary_phone",
+    "label": "Primary contact phone",
+    "type": "text",
+    "value": "(520) 555-0150",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Phone: (520) 555-0150"
+   },
+   {
+    "key": "secondary_name",
+    "label": "Secondary contact",
+    "type": "text",
+    "value": "Lena Ortiz",
+    "confidence": 0.93,
+    "page": 2,
+    "source_text": "Secondary contact: Lena Ortiz"
+   },
+   {
+    "key": "secondary_title",
+    "label": "Secondary contact title",
+    "type": "text",
+    "value": "Controller",
+    "confidence": 0.93,
+    "page": 2,
+    "source_text": "Secondary title: Controller"
+   },
+   {
+    "key": "secondary_email",
+    "label": "Secondary contact email",
+    "type": "text",
+    "value": "lena.ortiz@bajadahospitality.example",
+    "confidence": 0.99,
+    "page": 2,
+    "source_text": "Secondary email: lena.ortiz@bajadahospitality.example"
+   },
+   {
+    "key": "secondary_phone",
+    "label": "Secondary contact phone",
+    "type": "text",
+    "value": "(520) 555-0151",
+    "confidence": 0.97,
+    "page": 2,
+    "source_text": "Secondary phone: (520) 555-0151"
+   },
+   {
+    "key": "rm_name",
+    "label": "Relationship manager",
+    "type": "text",
+    "value": "Dana Whitfield",
+    "confidence": 0.92,
+    "page": 2,
+    "source_text": "Relationship manager: Dana Whitfield"
+   }
+  ]
+ }
+}

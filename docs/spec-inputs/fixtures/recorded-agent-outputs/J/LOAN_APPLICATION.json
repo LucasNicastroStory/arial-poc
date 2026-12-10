@@ -1,0 +1,153 @@
+{
+ "file": {
+  "filename": "IronwoodVet_Loan_Application.pdf",
+  "bytes": 174704,
+  "sha256": "1acec07eeccefa664fa74a7b67d68d216e52afbe11f4ff72eeb19adb5ab0c08d"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "LOAN_APPLICATION",
+  "confidence": 0.96,
+  "rationale": "Title block and clause structure match a loan application."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Borrower legal name",
+    "type": "text",
+    "value": "Ironwood Veterinary Partners LLC",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Legal name of applicant: Ironwood Veterinary Partners LLC"
+   },
+   {
+    "key": "trade_name",
+    "label": "Trade name",
+    "type": "text",
+    "value": "Ironwood Vet",
+    "confidence": 0.94,
+    "page": 1,
+    "source_text": "Trade name (DBA): Ironwood Vet"
+   },
+   {
+    "key": "tax_id",
+    "label": "Tax ID",
+    "type": "text",
+    "value": "00-1324718",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "Federal tax ID: 00-1324718"
+   },
+   {
+    "key": "entity_type",
+    "label": "Entity type",
+    "type": "text",
+    "value": "Limited liability company (Arizona)",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "Entity type: Limited liability company (Arizona)"
+   },
+   {
+    "key": "industry_code",
+    "label": "Industry (NAICS)",
+    "type": "text",
+    "value": "541940",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "NAICS code: 541940"
+   },
+   {
+    "key": "business_address",
+    "label": "Business address",
+    "type": "text",
+    "value": "230 Ironwood Dr, Scottsdale, AZ 85259",
+    "confidence": 0.98,
+    "page": 1,
+    "source_text": "Business address: 230 Ironwood Dr, Scottsdale, AZ 85259"
+   },
+   {
+    "key": "primary_name",
+    "label": "Primary contact",
+    "type": "text",
+    "value": "Kira Holm",
+    "confidence": 0.91,
+    "page": 2,
+    "source_text": "Primary contact: Kira Holm"
+   },
+   {
+    "key": "primary_title",
+    "label": "Primary contact title",
+    "type": "text",
+    "value": "Managing Partner",
+    "confidence": 0.96,
+    "page": 2,
+    "source_text": "Title: Managing Partner"
+   },
+   {
+    "key": "primary_email",
+    "label": "Primary contact email",
+    "type": "text",
+    "value": "kira.holm@ironwoodvet.example",
+    "confidence": 0.93,
+    "page": 2,
+    "source_text": "Email: kira.holm@ironwoodvet.example"
+   },
+   {
+    "key": "primary_phone",
+    "label": "Primary contact phone",
+    "type": "text",
+    "value": "(480) 555-0190",
+    "confidence": 0.91,
+    "page": 2,
+    "source_text": "Phone: (480) 555-0190"
+   },
+   {
+    "key": "secondary_name",
+    "label": "Secondary contact",
+    "type": "text",
+    "value": "Ben Ochoa",
+    "confidence": 0.91,
+    "page": 2,
+    "source_text": "Secondary contact: Ben Ochoa"
+   },
+   {
+    "key": "secondary_title",
+    "label": "Secondary contact title",
+    "type": "text",
+    "value": "Office Manager",
+    "confidence": 0.96,
+    "page": 2,
+    "source_text": "Secondary title: Office Manager"
+   },
+   {
+    "key": "secondary_email",
+    "label": "Secondary contact email",
+    "type": "text",
+    "value": "ben.ochoa@ironwoodvet.example",
+    "confidence": 0.92,
+    "page": 2,
+    "source_text": "Secondary email: ben.ochoa@ironwoodvet.example"
+   },
+   {
+    "key": "secondary_phone",
+    "label": "Secondary contact phone",
+    "type": "text",
+    "value": "(480) 555-0191",
+    "confidence": 0.99,
+    "page": 2,
+    "source_text": "Secondary phone: (480) 555-0191"
+   },
+   {
+    "key": "rm_name",
+    "label": "Relationship manager",
+    "type": "text",
+    "value": "Dana Whitfield",
+    "confidence": 0.99,
+    "page": 2,
+    "source_text": "Relationship manager: Dana Whitfield"
+   }
+  ]
+ }
+}

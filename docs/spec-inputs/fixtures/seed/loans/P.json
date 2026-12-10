@@ -1,0 +1,105 @@
+{
+  "key": "P",
+  "loanNumber": "4100-0615",
+  "borrower": "Salt River Print Works Inc.",
+  "seeded": false,
+  "queue": {
+    "received": "2026-12-09",
+    "from": "Portfolio acquisition batch 7",
+    "note": ""
+  },
+  "documents": {
+    "PROMISSORY_NOTE": {
+      "loan_number": "4100-0615",
+      "note_date": "2023-06-22",
+      "borrower_name": "Salt River Print Works Inc.",
+      "lender_name": "Demo Commercial Bank, N.A.",
+      "principal": "720000.00",
+      "rate_type": "Fixed",
+      "annual_rate": "7.15",
+      "day_count": "30/360",
+      "payment_frequency": "Monthly",
+      "stated_installment": "6532.09",
+      "first_payment_date": "2023-08-01",
+      "payment_day": "1",
+      "installments": "60",
+      "amort_months": "180",
+      "maturity_date": "2028-07-01",
+      "balloon": "Yes",
+      "late_charge_pct": "5.00",
+      "grace_days": "10",
+      "default_rate_increment": "4.00",
+      "prepayment_terms": "May be prepaid in whole or in part without penalty.",
+      "signatories": "Gabriel Stone, Owner"
+    },
+    "LOAN_AGREEMENT": {
+      "agreement_date": "2023-06-22",
+      "borrower_name": "Salt River Print Works Inc.",
+      "loan_amount": "720000.00",
+      "guarantors_named": "Gabriel Stone",
+      "collateral_summary": "presses, finishing equipment and receivables.",
+      "covenants": "Minimum debt service coverage ratio of 1.25x, tested annually.",
+      "reporting_requirements": "reviewed annual statements within 120 days of fiscal year end.",
+      "insurance_requirements": "property and general liability coverage naming Lender as loss payee.",
+      "events_of_default": "failure to pay any amount when due; breach of covenant; insolvency; default under the Guaranty.",
+      "cure_days": "10",
+      "notice_borrower": "Attn: Owner, 880 Press Ave, Tempe, AZ 85281",
+      "notice_borrower_email": "notices@saltriverprint.example",
+      "notice_lender": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+      "governing_law": "Arizona"
+    },
+    "LOAN_APPLICATION": {
+      "borrower_name": "Salt River Print Works Inc.",
+      "trade_name": "Salt River Print",
+      "tax_id": "00-1709975",
+      "entity_type": "Corporation (Arizona)",
+      "industry_code": "323111",
+      "business_address": "880 Press Ave, Tempe, AZ 85281",
+      "primary_name": "Gabriel Stone",
+      "primary_title": "Owner",
+      "primary_email": "gabriel.stone@saltriverprint.example",
+      "primary_phone": "(480) 555-0230",
+      "secondary_name": "Yuki Arai",
+      "secondary_title": "Office Manager",
+      "secondary_email": "yuki.arai@saltriverprint.example",
+      "secondary_phone": "(480) 555-0231",
+      "rm_name": "Dana Whitfield"
+    },
+    "GUARANTY": {
+      "guarantor_name": "Gabriel Stone",
+      "borrower_name": "Salt River Print Works Inc.",
+      "guarantor_type": "Individual",
+      "guaranty_limit": "Unlimited",
+      "guarantor_address": "14 Rio Salado Ct, Tempe, AZ 85281",
+      "guarantor_email": "gabriel.stone@saltriverprint.example",
+      "guarantor_phone": "(480) 555-0230",
+      "guaranty_date": "2023-06-22"
+    },
+    "SECURITY_AGREEMENT": {
+      "borrower_name": "Salt River Print Works Inc.",
+      "collateral_description": "all printing presses, finishing equipment and receivables.",
+      "ucc_filing": "AZ 2023-0060077"
+    },
+    "INSURANCE_CERTIFICATE": {
+      "insured_name": "Salt River Print Works Inc.",
+      "carrier": "Grand Mesa Insurance Co.",
+      "policy_number": "PRT-21004",
+      "coverage_type": "Property and general liability",
+      "effective_date": "2026-09-01",
+      "expiry_date": "2027-09-01",
+      "loss_payee": "Yes",
+      "agent_name": "Nora Feld, Grand Mesa Insurance Co.",
+      "agent_email": "nfeld@grandmesa.example",
+      "agent_phone": "(480) 555-0175"
+    },
+    "CLOSING_STATEMENT": {
+      "borrower_name": "Salt River Print Works Inc.",
+      "funding_date": "2023-06-22",
+      "amount_disbursed": "716400.00",
+      "closing_fees": "3600.00"
+    }
+  },
+  "heldBackDocuments": [],
+  "forcedConfidence": {},
+  "note": "Synthetic data. Field values are exactly what the PDF generator prints and what recorded AG-02 extraction returns. forcedConfidence lists planted low-confidence fields. Every field's recorded confidence, page and source text is in fixtures/recorded-agent-outputs/<key>/<DOC_TYPE>.json."
+}

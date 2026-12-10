@@ -1,0 +1,101 @@
+{
+  "key": "D",
+  "loanNumber": "4100-0452",
+  "borrower": "Sonoran Solar Installers LLC",
+  "seeded": true,
+  "queue": null,
+  "documents": {
+    "PROMISSORY_NOTE": {
+      "loan_number": "4100-0452",
+      "note_date": "2026-12-01",
+      "borrower_name": "Sonoran Solar Installers LLC",
+      "lender_name": "Demo Commercial Bank, N.A.",
+      "principal": "850000.00",
+      "rate_type": "Fixed",
+      "annual_rate": "7.40",
+      "day_count": "30/360",
+      "payment_frequency": "Monthly",
+      "stated_installment": "16991.89",
+      "first_payment_date": "2027-01-01",
+      "payment_day": "1",
+      "installments": "60",
+      "amort_months": "60",
+      "maturity_date": "2031-12-01",
+      "balloon": "No",
+      "late_charge_pct": "5.00",
+      "grace_days": "10",
+      "default_rate_increment": "4.00",
+      "prepayment_terms": "May be prepaid in whole or in part without penalty.",
+      "signatories": "Maya Castillo, CEO"
+    },
+    "LOAN_AGREEMENT": {
+      "agreement_date": "2026-12-01",
+      "borrower_name": "Sonoran Solar Installers LLC",
+      "loan_amount": "850000.00",
+      "guarantors_named": "Maya Castillo",
+      "collateral_summary": "installation vehicles and equipment, plus a blanket lien on business assets.",
+      "covenants": "Minimum debt service coverage ratio of 1.25x, tested annually.",
+      "reporting_requirements": "reviewed annual statements within 120 days of fiscal year end.",
+      "insurance_requirements": "commercial auto and equipment coverage naming Lender as loss payee.",
+      "events_of_default": "failure to pay any amount when due; breach of covenant; insolvency; default under the Guaranty.",
+      "cure_days": "10",
+      "notice_borrower": "Attn: CEO, 1880 Photon Way, Chandler, AZ 85226",
+      "notice_borrower_email": "notices@sonoransolar.example",
+      "notice_lender": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+      "governing_law": "Arizona"
+    },
+    "LOAN_APPLICATION": {
+      "borrower_name": "Sonoran Solar Installers LLC",
+      "trade_name": "Sonoran Solar",
+      "tax_id": "00-3141592",
+      "entity_type": "Limited liability company (Arizona)",
+      "industry_code": "238210",
+      "business_address": "1880 Photon Way, Chandler, AZ 85226",
+      "primary_name": "Maya Castillo",
+      "primary_title": "CEO",
+      "primary_email": "maya.castillo@sonoransolar.example",
+      "primary_phone": "(480) 555-0201",
+      "secondary_name": "Derek Lunde",
+      "secondary_title": "CFO",
+      "secondary_email": "derek.lunde@sonoransolar.example",
+      "secondary_phone": "(480) 555-0202",
+      "rm_name": "Dana Whitfield"
+    },
+    "GUARANTY": {
+      "guarantor_name": "Maya Castillo",
+      "borrower_name": "Sonoran Solar Installers LLC",
+      "guarantor_type": "Individual",
+      "guaranty_limit": "Unlimited",
+      "guarantor_address": "42 Saguaro Bloom Dr, Gilbert, AZ 85296",
+      "guarantor_email": "maya.castillo@sonoransolar.example",
+      "guarantor_phone": "(480) 555-0201",
+      "guaranty_date": "2026-12-01"
+    },
+    "SECURITY_AGREEMENT": {
+      "borrower_name": "Sonoran Solar Installers LLC",
+      "collateral_description": "all vehicles, tools and installation equipment, and all other business assets.",
+      "ucc_filing": "AZ 2026-0091132"
+    },
+    "INSURANCE_CERTIFICATE": {
+      "insured_name": "Sonoran Solar Installers LLC",
+      "carrier": "Desert Mutual Insurance Co.",
+      "policy_number": "CP-801447",
+      "coverage_type": "Commercial auto and equipment",
+      "effective_date": "2026-11-15",
+      "expiry_date": "2027-11-15",
+      "loss_payee": "Yes",
+      "agent_name": "Kyle Brandt, Desert Mutual Agency",
+      "agent_email": "kbrandt@desertmutual.example",
+      "agent_phone": "(480) 555-0187"
+    },
+    "CLOSING_STATEMENT": {
+      "borrower_name": "Sonoran Solar Installers LLC",
+      "funding_date": "2026-12-01",
+      "amount_disbursed": "845750.00",
+      "closing_fees": "4250.00"
+    }
+  },
+  "heldBackDocuments": [],
+  "forcedConfidence": {},
+  "note": "Synthetic data. Field values are exactly what the PDF generator prints and what recorded AG-02 extraction returns. forcedConfidence lists planted low-confidence fields. Every field's recorded confidence, page and source text is in fixtures/recorded-agent-outputs/<key>/<DOC_TYPE>.json."
+}

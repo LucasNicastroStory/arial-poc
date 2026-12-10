@@ -1,0 +1,54 @@
+{
+ "file": {
+  "filename": "CaveCreekFitness_Closing_Statement.pdf",
+  "bytes": 182623,
+  "sha256": "2524de0d526a0832b61f77468cf7b2dd1a14a889d9b3178a8443d73a8ec1ce7d"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "CLOSING_STATEMENT",
+  "confidence": 0.93,
+  "rationale": "Title block and clause structure match a closing statement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "borrower_name",
+    "label": "Borrower",
+    "type": "text",
+    "value": "Cave Creek Fitness Clubs Inc.",
+    "confidence": 0.97,
+    "page": 1,
+    "source_text": "Borrower: Cave Creek Fitness Clubs Inc."
+   },
+   {
+    "key": "funding_date",
+    "label": "Funding date",
+    "type": "date",
+    "value": "2024-05-10",
+    "confidence": 0.93,
+    "page": 1,
+    "source_text": "Funding date: May 10, 2024"
+   },
+   {
+    "key": "amount_disbursed",
+    "label": "Amount disbursed",
+    "type": "money",
+    "value": "1144250.00",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "Amount disbursed to Borrower: $1,144,250.00"
+   },
+   {
+    "key": "closing_fees",
+    "label": "Closing fees",
+    "type": "money",
+    "value": "5750.00",
+    "confidence": 0.92,
+    "page": 1,
+    "source_text": "Closing fees paid at funding: $5,750.00"
+   }
+  ]
+ }
+}

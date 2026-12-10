@@ -1,0 +1,99 @@
+{
+  "key": "M",
+  "loanNumber": "4100-0578",
+  "borrower": "Superstition Brewing Company",
+  "seeded": false,
+  "queue": {
+    "received": "2026-12-12",
+    "from": "Portfolio acquisition batch 7",
+    "note": ""
+  },
+  "documents": {
+    "PROMISSORY_NOTE": {
+      "loan_number": "4100-0578",
+      "note_date": "2025-08-12",
+      "borrower_name": "Superstition Brewing Company",
+      "lender_name": "Demo Commercial Bank, N.A.",
+      "principal": "1100000.00",
+      "rate_type": "Fixed",
+      "annual_rate": "6.90",
+      "day_count": "30/360",
+      "payment_frequency": "Monthly",
+      "stated_installment": "16458.23",
+      "first_payment_date": "2025-10-01",
+      "payment_day": "1",
+      "installments": "84",
+      "amort_months": "84",
+      "maturity_date": "2032-09-01",
+      "balloon": "No",
+      "late_charge_pct": "5.00",
+      "grace_days": "10",
+      "default_rate_increment": "4.00",
+      "prepayment_terms": "May be prepaid in whole or in part without penalty.",
+      "signatories": "Lauren Fisk, CEO"
+    },
+    "LOAN_AGREEMENT": {
+      "agreement_date": "2025-08-12",
+      "borrower_name": "Superstition Brewing Company",
+      "loan_amount": "1100000.00",
+      "guarantors_named": "Lauren Fisk",
+      "collateral_summary": "brewhouse equipment and inventory.",
+      "covenants": "Minimum debt service coverage ratio of 1.25x, tested annually.",
+      "reporting_requirements": "reviewed annual statements within 120 days of fiscal year end.",
+      "insurance_requirements": "property and product liability coverage naming Lender as loss payee.",
+      "events_of_default": "failure to pay any amount when due; breach of covenant; insolvency; default under the Guaranty.",
+      "cure_days": "10",
+      "notice_borrower": "Attn: CEO, 1 Apache Trail Ave, Apache Junction, AZ 85120",
+      "notice_borrower_email": "notices@superstitionbrewing.example",
+      "notice_lender": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+      "governing_law": "Arizona"
+    },
+    "LOAN_APPLICATION": {
+      "borrower_name": "Superstition Brewing Company",
+      "trade_name": "Superstition Brewing",
+      "tax_id": "00-3316624",
+      "entity_type": "Corporation (Arizona)",
+      "industry_code": "312120",
+      "business_address": "1 Apache Trail Ave, Apache Junction, AZ 85120",
+      "primary_name": "Lauren Fisk",
+      "primary_title": "CEO",
+      "primary_email": "lauren.fisk@superstitionbrewing.example",
+      "primary_phone": "(480) 555-0210",
+      "secondary_name": "Paul Ibarra",
+      "secondary_title": "Controller",
+      "secondary_email": "paul.ibarra@superstitionbrewing.example",
+      "secondary_phone": "(480) 555-0211",
+      "rm_name": "Dana Whitfield"
+    },
+    "GUARANTY": {
+      "guarantor_name": "Lauren Fisk",
+      "borrower_name": "Superstition Brewing Company",
+      "guarantor_type": "Individual",
+      "guaranty_limit": "Limited to $550,000.00",
+      "guarantor_address": "204 Gold Canyon Rd, Gold Canyon, AZ 85118",
+      "guarantor_email": "lauren.fisk@superstitionbrewing.example",
+      "guarantor_phone": "(480) 555-0210",
+      "guaranty_date": "2025-08-12"
+    },
+    "SECURITY_AGREEMENT": {
+      "borrower_name": "Superstition Brewing Company",
+      "collateral_description": "all brewhouse, canning and cold-storage equipment and inventory.",
+      "ucc_filing": "AZ 2025-0066142"
+    },
+    "INSURANCE_CERTIFICATE": {
+      "insured_name": "Superstition Brewing Company",
+      "carrier": "Grand Mesa Insurance Co.",
+      "policy_number": "BRW-60122",
+      "coverage_type": "Property and product liability",
+      "effective_date": "2026-08-01",
+      "expiry_date": "2027-08-01",
+      "loss_payee": "Yes",
+      "agent_name": "Nora Feld, Grand Mesa Insurance Co.",
+      "agent_email": "nfeld@grandmesa.example",
+      "agent_phone": "(480) 555-0175"
+    }
+  },
+  "heldBackDocuments": [],
+  "forcedConfidence": {},
+  "note": "Synthetic data. Field values are exactly what the PDF generator prints and what recorded AG-02 extraction returns. forcedConfidence lists planted low-confidence fields. Every field's recorded confidence, page and source text is in fixtures/recorded-agent-outputs/<key>/<DOC_TYPE>.json."
+}

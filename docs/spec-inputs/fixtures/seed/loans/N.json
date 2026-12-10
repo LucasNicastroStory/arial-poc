@@ -1,0 +1,89 @@
+{
+  "key": "N",
+  "loanNumber": "4100-0590",
+  "borrower": "Pinal Agritech LLC",
+  "seeded": false,
+  "queue": {
+    "received": "2026-12-11",
+    "from": "Portfolio acquisition batch 7",
+    "note": ""
+  },
+  "documents": {
+    "PROMISSORY_NOTE": {
+      "loan_number": "4100-0590",
+      "note_date": "2025-11-03",
+      "borrower_name": "Pinal Agritech LLC",
+      "lender_name": "Demo Commercial Bank, N.A.",
+      "principal": "2000000.00",
+      "rate_type": "Variable (1-month SOFR + 2.75%)",
+      "annual_rate": "7.05",
+      "day_count": "Actual/360",
+      "payment_frequency": "Monthly",
+      "stated_installment": "39649.59",
+      "first_payment_date": "2025-12-01",
+      "payment_day": "1",
+      "installments": "60",
+      "amort_months": "60",
+      "maturity_date": "2030-11-01",
+      "balloon": "No",
+      "late_charge_pct": "5.00",
+      "grace_days": "10",
+      "default_rate_increment": "4.00",
+      "prepayment_terms": "May be prepaid in whole or in part without penalty.",
+      "signatories": "Hector Ruiz, Managing Member"
+    },
+    "LOAN_AGREEMENT": {
+      "agreement_date": "2025-11-03",
+      "borrower_name": "Pinal Agritech LLC",
+      "loan_amount": "2000000.00",
+      "guarantors_named": "None",
+      "collateral_summary": "sensor networks, drones and field equipment.",
+      "covenants": "Minimum debt service coverage ratio of 1.25x, tested annually.",
+      "reporting_requirements": "reviewed annual statements within 120 days of fiscal year end.",
+      "insurance_requirements": "equipment and liability coverage naming Lender as loss payee.",
+      "events_of_default": "failure to pay any amount when due; breach of covenant; insolvency.",
+      "cure_days": "10",
+      "notice_borrower": "Attn: Managing Member, 2020 Irrigation Way, Maricopa, AZ 85138",
+      "notice_borrower_email": "notices@pinalagritech.example",
+      "notice_lender": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+      "governing_law": "Arizona"
+    },
+    "LOAN_APPLICATION": {
+      "borrower_name": "Pinal Agritech LLC",
+      "trade_name": "Pinal Agritech",
+      "tax_id": "00-1259921",
+      "entity_type": "Limited liability company (Arizona)",
+      "industry_code": "115112",
+      "business_address": "2020 Irrigation Way, Maricopa, AZ 85138",
+      "primary_name": "Hector Ruiz",
+      "primary_title": "Managing Member",
+      "primary_email": "hector.ruiz@pinalagritech.example",
+      "primary_phone": "(520) 555-0130",
+      "secondary_name": "Mei Lin",
+      "secondary_title": "Controller",
+      "secondary_email": "mei.lin@pinalagritech.example",
+      "secondary_phone": "(520) 555-0131",
+      "rm_name": "Dana Whitfield"
+    },
+    "SECURITY_AGREEMENT": {
+      "borrower_name": "Pinal Agritech LLC",
+      "collateral_description": "all agronomy sensors, drones and field equipment.",
+      "ucc_filing": "AZ 2025-0101188"
+    },
+    "INSURANCE_CERTIFICATE": {
+      "insured_name": "Pinal Agritech LLC",
+      "carrier": "Copper State Insurance Group",
+      "policy_number": "AG-40552",
+      "coverage_type": "Equipment and liability",
+      "effective_date": "2026-11-01",
+      "expiry_date": "2027-11-01",
+      "loss_payee": "Yes",
+      "agent_name": "Lori Chen, Copper State Insurance Group",
+      "agent_email": "lchen@copperstate.example",
+      "agent_phone": "(602) 555-0190"
+    }
+  },
+  "heldBackDocuments": [],
+  "forcedConfidence": {},
+  "note": "Synthetic data. Field values are exactly what the PDF generator prints and what recorded AG-02 extraction returns. forcedConfidence lists planted low-confidence fields. Every field's recorded confidence, page and source text is in fixtures/recorded-agent-outputs/<key>/<DOC_TYPE>.json."
+}

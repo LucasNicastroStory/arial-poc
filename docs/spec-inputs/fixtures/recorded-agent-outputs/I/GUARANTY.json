@@ -1,0 +1,90 @@
+{
+ "file": {
+  "filename": "AguaFriaPlastics_Guaranty.pdf",
+  "bytes": 111352,
+  "sha256": "b540f0e1a3608fea94dc5cf4892d27d11d55264166ea15bebf3ea4e4cb8eb66d"
+ },
+ "ag01_classification": {
+  "prompt_version": "ag01-classify-v1",
+  "doc_type": "GUARANTY",
+  "confidence": 0.95,
+  "rationale": "Title block and clause structure match a guaranty agreement."
+ },
+ "ag02_extraction": {
+  "prompt_version": "ag02-extract-v1",
+  "fields": [
+   {
+    "key": "guarantor_name",
+    "label": "Guarantor",
+    "type": "text",
+    "value": "Haas Family Trust",
+    "confidence": 0.95,
+    "page": 1,
+    "source_text": "The undersigned, Haas Family Trust (“Guarantor”), unconditionally guarantees"
+   },
+   {
+    "key": "borrower_name",
+    "label": "Borrower",
+    "type": "text",
+    "value": "Agua Fria Plastics Inc.",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "the payment of all obligations of Agua Fria Plastics Inc."
+   },
+   {
+    "key": "guarantor_type",
+    "label": "Guarantor type",
+    "type": "text",
+    "value": "Entity",
+    "confidence": 0.99,
+    "page": 1,
+    "source_text": "Guarantor type: Entity"
+   },
+   {
+    "key": "guaranty_limit",
+    "label": "Guaranty limit",
+    "type": "text",
+    "value": "Limited to $750,000.00",
+    "confidence": 0.96,
+    "page": 1,
+    "source_text": "Guaranty limit: Limited to $750,000.00"
+   },
+   {
+    "key": "guarantor_address",
+    "label": "Guarantor address",
+    "type": "text",
+    "value": "301 Arrowhead Ranch Rd, Glendale, AZ 85308",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Address for notices: 301 Arrowhead Ranch Rd, Glendale, AZ 85308"
+   },
+   {
+    "key": "guarantor_email",
+    "label": "Guarantor email",
+    "type": "text",
+    "value": "trustee@haasfamilytrust.example",
+    "confidence": 0.96,
+    "page": 2,
+    "source_text": "Email: trustee@haasfamilytrust.example"
+   },
+   {
+    "key": "guarantor_phone",
+    "label": "Guarantor phone",
+    "type": "text",
+    "value": "(623) 555-0179",
+    "confidence": 0.94,
+    "page": 2,
+    "source_text": "Phone: (623) 555-0179"
+   },
+   {
+    "key": "guaranty_date",
+    "label": "Guaranty date",
+    "type": "date",
+    "value": "2023-03-30",
+    "confidence": 0.91,
+    "page": 2,
+    "source_text": "Executed as of March 30, 2023"
+   }
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+  "key": "C",
+  "loanNumber": "4100-0117",
+  "borrower": "Verde Canyon Foods Co.",
+  "seeded": false,
+  "queue": {
+    "received": "2026-12-14",
+    "from": "Closing team (Tempe)",
+    "note": "Guaranty to follow from borrower counsel"
+  },
+  "documents": {
+    "PROMISSORY_NOTE": {
+      "loan_number": "4100-0117",
+      "note_date": "2022-02-15",
+      "borrower_name": "Verde Canyon Foods Co.",
+      "lender_name": "Demo Commercial Bank, N.A.",
+      "principal": "1250000.00",
+      "rate_type": "Fixed",
+      "annual_rate": "6.50",
+      "day_count": "30/360",
+      "payment_frequency": "Monthly",
+      "stated_installment": "9319.66",
+      "first_payment_date": "2022-04-01",
+      "payment_day": "1",
+      "installments": "60",
+      "amort_months": "240",
+      "maturity_date": "2027-03-01",
+      "balloon": "Yes",
+      "late_charge_pct": "5.00",
+      "grace_days": "10",
+      "default_rate_increment": "4.00",
+      "prepayment_terms": "May be prepaid in whole or in part without penalty.",
+      "signatories": "Hannah Okafor, President"
+    },
+    "LOAN_AGREEMENT": {
+      "agreement_date": "2022-02-15",
+      "borrower_name": "Verde Canyon Foods Co.",
+      "loan_amount": "1250000.00",
+      "guarantors_named": "Okafor Family Holdings LLC",
+      "collateral_summary": "inventory, receivables and production equipment.",
+      "covenants": "Minimum debt service coverage ratio of 1.25x, tested annually.",
+      "reporting_requirements": "reviewed annual statements within 120 days of fiscal year end.",
+      "insurance_requirements": "property and product liability coverage naming Lender as loss payee.",
+      "events_of_default": "failure to pay any amount when due; breach of covenant; default under the Guaranty; insolvency.",
+      "cure_days": "15",
+      "notice_borrower": "Attn: President, 910 Mesquite Way, Tempe, AZ 85281",
+      "notice_borrower_email": "notices@verdecanyon.example",
+      "notice_lender": "Attn: Commercial Loan Servicing, 1 Demo Plaza, Phoenix, AZ 85004",
+      "governing_law": "Arizona"
+    },
+    "LOAN_APPLICATION": {
+      "borrower_name": "Verde Canyon Foods Co.",
+      "trade_name": "Verde Canyon Kitchens",
+      "tax_id": "00-2468135",
+      "entity_type": "Corporation (Arizona)",
+      "industry_code": "311991",
+      "business_address": "910 Mesquite Way, Tempe, AZ 85281",
+      "primary_name": "Hannah Okafor",
+      "primary_title": "President",
+      "primary_email": "hannah.okafor@verdecanyon.example",
+      "primary_phone": "(480) 555-0161",
+      "secondary_name": "Luis Ortega",
+      "secondary_title": "Controller",
+      "secondary_email": "luis.ortega@verdecanyon.example",
+      "secondary_phone": "(480) 555-0162",
+      "rm_name": "Dana Whitfield"
+    },
+    "SECURITY_AGREEMENT": {
+      "borrower_name": "Verde Canyon Foods Co.",
+      "collateral_description": "all inventory, accounts receivable and production equipment.",
+      "ucc_filing": "AZ 2022-0008821"
+    },
+    "INSURANCE_CERTIFICATE": {
+      "insured_name": "Verde Canyon Food Company",
+      "carrier": "Grand Mesa Insurance Co.",
+      "policy_number": "PF-30219",
+      "coverage_type": "Property and product liability",
+      "effective_date": "2026-07-01",
+      "expiry_date": "2027-07-01",
+      "loss_payee": "Yes",
+      "agent_name": "Nora Feld, Grand Mesa Insurance Co.",
+      "agent_email": "nfeld@grandmesa.example",
+      "agent_phone": "(480) 555-0175"
+    },
+    "CLOSING_STATEMENT": {
+      "borrower_name": "Verde Canyon Foods Co.",
+      "funding_date": "2022-02-15",
+      "amount_disbursed": "1243750.00",
+      "closing_fees": "6250.00"
+    },
+    "GUARANTY": {
+      "guarantor_name": "Okafor Family Holdings LLC",
+      "borrower_name": "Verde Canyon Foods Co.",
+      "guarantor_type": "Entity",
+      "guaranty_limit": "Limited to $500,000.00",
+      "guarantor_address": "15 Palo Verde Ct, Scottsdale, AZ 85251",
+      "guarantor_email": "holdings@okaforfamily.example",
+      "guarantor_phone": "(480) 555-0168",
+      "guaranty_date": "2022-02-15"
+    }
+  },
+  "heldBackDocuments": [
+    "GUARANTY"
+  ],
+  "forcedConfidence": {
+    "PROMISSORY_NOTE.grace_days": 0.84
+  },
+  "note": "Synthetic data. Field values are exactly what the PDF generator prints and what recorded AG-02 extraction returns. forcedConfidence lists planted low-confidence fields. Every field's recorded confidence, page and source text is in fixtures/recorded-agent-outputs/<key>/<DOC_TYPE>.json."
+}
