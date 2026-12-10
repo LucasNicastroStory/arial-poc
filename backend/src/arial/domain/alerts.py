@@ -127,6 +127,7 @@ def evaluate(i: AlertInputs) -> list[AlertHit]:
     s, d = i.snap, i.as_of
     hits: list[AlertHit] = []
     paid_off = i.stage == "PAID_OFF"
+    in_default = i.case_state == "APPROVED"  # BR-405: these alerts end once default is approved
     grace = s.terms.grace_days
 
     # AL-01 Welcome: activated and funded within the last 30 days.
@@ -159,7 +160,7 @@ def evaluate(i: AlertInputs) -> list[AlertHit]:
         )
 
     # AL-03 to AL-06 delinquency, anchored on the oldest past-due installment.
-    if s.past_due:
+    if s.past_due and not in_default:
         anchor = str(s.past_due[0].number)
         why = (
             f"{s.dpd} days past due since {display_date(s.past_due[0].due_date)}: "
@@ -176,8 +177,7 @@ def evaluate(i: AlertInputs) -> list[AlertHit]:
         }
         rule = None
         if s.dpd >= 90:
-            if i.case_state != "APPROVED":
-                rule = "AL-06"
+            rule = "AL-06"
         elif s.dpd >= 60:
             rule = "AL-05"
         elif s.dpd >= 30:
@@ -218,7 +218,7 @@ def evaluate(i: AlertInputs) -> list[AlertHit]:
         )
 
     # AL-09 Broken promise: the date passed and less than promised arrived after the promise.
-    for p in i.promises:
+    for p in i.promises if not in_default else ():
         if p.due_on < d:
             got = _received_after(i.txns, p.made_on, d)
             if got < p.amount and not paid_off:

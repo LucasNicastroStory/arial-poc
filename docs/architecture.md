@@ -2,7 +2,7 @@
 
 This is the current state of the system, kept in step with the code. The full target design is
 in [spec-inputs/03-architecture.md](spec-inputs/03-architecture.md); decisions are recorded in
-[adr/](adr/). Last updated for **F3 Journey stages, alerts and outreach** (2026-12-10).
+[adr/](adr/). Last updated for **F4 Default management** (2026-12-10).
 
 ## Shape
 
@@ -15,19 +15,23 @@ Ports and adapters around a deterministic domain core (ADR-002):
   (payment application, status, delinquency, late charges, payoff: BR-202 to BR-208),
   `stage.py` (journey stage and history, BR-301), `brief.py` and `factcheck.py` (the brief's
   facts payload and the amount and date check). F3 adds `alerts.py` (AL-01 to AL-10 as of D)
-  and `outreach.py` (recorded-mode email templates from facts). Coverage gate 95%.
+  and `outreach.py` (recorded-mode email templates from facts). F4 adds `default.py`
+  (eligibility, evidence and the notice of default: BR-401, BR-404). Coverage gate 95%.
 - **Application layer** (`application/`): use cases and the ports they depend on. Ports: `Clock`,
   `Mailer`, `LLM`, `Writer`, `DocumentStore`, `PageRenderer`, `IntakeQueue`, `ServicingLedger`.
-  Services: `IntakeService`, `LoanService` (snapshot on read, portfolio, panels, contacts),
+  F4 adds the `NoticeRenderer` port. Services: `IntakeService`, `LoanService` (snapshot on read, portfolio, panels, contacts),
   `BriefService`, `AlertService` (evaluate and reconcile, work queue, snooze, dismiss),
-  `OutreachService` (drafts, fact check, send, calls), the timeline, `SystemService`; one permission table (`permissions.py`) and the audit writer
+  `OutreachService` (drafts, fact check, send, calls), `DefaultService` (preview, initiate,
+  withdraw, decide, notice, notice sent), the timeline, `SystemService`; one permission table
+  (`permissions.py`) and the audit writer
   (`audit.py`).
 - **Agents** (`agents/`): AG-01 classifies a PDF's document type, AG-02 extracts fields with the
   source text and page for each, AG-03 writes the loan brief from a facts payload. They only read,
   label and summarise; every decision is domain code. Prompts are versioned files in
   `agents/prompts/`. In recorded mode AG-03 is a deterministic template writer (model `template`).
 - **Adapters** (`adapters/`): Postgres, the settings-backed clock, local document storage, PDF page
-  rendering and text location, the seed intake queue, the mock servicing ledger, the recorded and
+  rendering and text location, the notice of default renderer (Jinja2 and WeasyPrint), a fixed
+  clock for past business dates, the seed intake queue, the mock servicing ledger, the recorded and
   live (Gemini) model clients, SMTP to Mailpit, health probes.
 - **API** (`api/`): FastAPI under `/api/v1`. `bootstrap.py` is the composition root, the only
   place adapters are wired to ports.
@@ -128,6 +132,17 @@ with offsets so the web app can mark them, and Send is refused until each is fix
 Sending goes through the `Mailer` port (SMTP to Mailpit), logs a communication and actions the
 alert.
 
+## Default management (F4)
+
+`domain/default.py` decides eligibility (default review and no pending or approved case),
+assembles the evidence from the servicing snapshot and the loan's notice contacts, and builds the
+notice. `DefaultService` stores the evidence with the case at initiation, enforces maker-checker
+in the service as well as through the permission table, and on approval computes the figures as
+of the approval date, renders the PDF (the synthetic-template footer on every page), stores it as
+a `NOTICE_OF_DEFAULT` document with no intake, and re-evaluates alerts with the delinquency rules
+superseded. Once a case is approved, AL-03 to AL-06 and AL-09 no longer fire; AL-10 fires until
+the notice is marked sent.
+
 ## API
 
 | Endpoint | Returns |
@@ -147,6 +162,8 @@ alert.
 | `GET /api/v1/alerts`, `GET …/loans/{id}/alerts`, `POST /alerts/evaluate`, `…/snooze`, `…/dismiss` | Work queue and alerts |
 | `POST …/loans/{id}/outreach/drafts`, `GET`, `PATCH /outreach/{id}`, `POST …/send` | Outreach |
 | `POST …/loans/{id}/calls`, `GET …/communications`, `GET …/timeline` | Calls, communications, timeline |
+| `GET …/loans/{id}/default-cases/preview`, `POST …/loans/{id}/default-cases` | Eligibility, evidence and draft notice; initiate |
+| `GET /api/v1/default-cases`, `GET …/{id}`, `POST …/withdraw`, `…/decision`, `…/notice-sent` | Default cases and their transitions |
 | `GET /api/v1/loans/{id}/audit`, `…/audit/export` | Audit timeline (credit officer and auditor) |
 
 Every request names the acting user in `X-User-Id` (demo mode has no passwords): 401 if missing or
@@ -161,11 +178,11 @@ fails if either is stale. Contracts:
 |---|---|
 | `users` | Five seed users; role and `.example` email checked by constraints |
 | `intakes` | One per package; status, source, at most one live intake per queue package |
-| `documents` | Each PDF: hash, type, classification confidence, stored path |
+| `documents` | Each PDF: hash, type, classification confidence, stored path. Notices of default have no intake |
 | `extracted_fields` | Each field: value, confidence, source text, page, highlight boxes |
 | `flags` | Open and resolved flags with the resolution, reason and who resolved it |
 | `loans`, `contacts` | Active loans (principal and rate as exact decimals) and their contacts, with the extracted values kept when a contact is edited |
-| `default_cases` | Default cases (F2 reads the seeded H and I; F4 writes them) |
+| `default_cases` | Default cases: status, reasons, initiator and approver, the evidence at initiation, the notice document, notice sent date and method |
 | `loan_briefs` | AG-03 briefs, one per loan and facts payload |
 | `alerts` | One row per rule, loan and anchor, with status history in the audit log |
 | `communications`, `outreach` | Emails sent and calls logged; AG-04 drafts with their facts and confirmations |
@@ -173,7 +190,7 @@ fails if either is stale. Contracts:
 | `idempotency_keys` | Replayed responses for repeated POSTs |
 | `system_settings` | The as-of date when changed from the default |
 
-Migrations: `0001_users`, `0002_intake`, `0003_loan360`, `0004_alerts`. PDFs are stored in the `documents` volume.
+Migrations: `0001_users`, `0002_intake`, `0003_loan360`, `0004_alerts`, `0005_default`. PDFs are stored in the `documents` volume.
 
 Seed inputs are copied from `docs/spec-inputs/fixtures/` into `seed/` by `tools/sync_seed.py`; CI
 fails if they drift. `tools/generate_documents.py` renders the 94 synthetic loan PDFs in
@@ -194,4 +211,5 @@ through `make generate`.
 | Stage history | "Keep stage history" | Derived on read from the same inputs | Always reproducible; cannot drift |
 | AG-04 in recorded mode | Replays stored outputs | Template per alert rule from the facts | No recordings exist for outreach drafts |
 | AG-03 in recorded mode | Replays stored outputs | Deterministic template writer from the facts | No recordings exist for briefs, and the facts change with the as-of date |
+| Notice figures | Not specified | As of the approval date; the case shows the evidence at initiation too | BR-404 dates the notice on approval |
 | Schedule chart | Not specified | Two charts on one x-axis: payment split, then balance | One y-axis per chart; a balloon far above the regular payment is drawn as a broken bar |

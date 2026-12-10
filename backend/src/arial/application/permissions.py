@@ -16,6 +16,8 @@ class Action(StrEnum):
     ALERT_ACT = "ALERT_ACT"
     OUTREACH = "OUTREACH"
     ALERT_EVALUATE = "ALERT_EVALUATE"
+    DEFAULT_INITIATE = "DEFAULT_INITIATE"
+    DEFAULT_DECIDE = "DEFAULT_DECIDE"
 
 
 ALL_ROLES = frozenset({"ops_analyst", "rm", "collections", "credit_officer", "auditor"})
@@ -31,6 +33,8 @@ ROLE_ACTIONS: dict[Action, frozenset[str]] = {
     Action.ALERT_ACT: frozenset({"rm", "collections"}),  # and only the owner role (BR-304)
     Action.OUTREACH: frozenset({"rm", "collections"}),
     Action.ALERT_EVALUATE: ALL_ROLES,
+    Action.DEFAULT_INITIATE: frozenset({"collections"}),  # initiate, withdraw own, mark sent
+    Action.DEFAULT_DECIDE: frozenset({"credit_officer"}),  # approve or reject, never own (BR-402)
 }
 
 

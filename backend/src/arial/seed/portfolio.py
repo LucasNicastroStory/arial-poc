@@ -112,6 +112,7 @@ def seed_default_cases(engine: Engine, c: Container) -> list[str]:
             )
             session.add(row)
             session.flush()
+            row.evidence = _evidence_at(session, c, loan, row.initiated_on)
             audit.record(
                 SEED,
                 "DEFAULT_CASE_SEEDED",
@@ -214,3 +215,17 @@ def seed_alerts(engine: Engine, c: Container, activated: list[str]) -> int:
         count = alerts.evaluate_all(SEED)
         session.commit()
     return count
+
+
+def _evidence_at(session: Session, c: Container, loan: Loan, day: dt.date) -> dict[str, Any]:
+    """The evidence the seeded initiator would have seen on the initiation date (US-19)."""
+    from arial.adapters.clock.fixed import FixedClock
+    from arial.application.alert_service import AlertService
+    from arial.application.default_service import DefaultService
+    from arial.application.loan_service import LoanService
+
+    loans = LoanService(session, c.ledger, FixedClock(day))
+    svc = DefaultService(
+        session, loans, AlertService(session, loans), c.documents, c.notices, "seed"
+    )
+    return svc.preview(loan.id).evidence.to_json()

@@ -1387,3 +1387,84 @@ mark {
   letter-spacing: 0.05em;
   color: var(--ink-3);
 }
+
+/* F4 default management */
+.default-tab {
+  display: grid;
+  gap: 16px;
+}
+.section-title {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+.case-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.evidence {
+  display: grid;
+  gap: 14px;
+}
+.evidence tr.total th,
+.evidence tr.total td {
+  font-weight: 600;
+  border-top: 1px solid var(--ink-3);
+}
+.terms.parties {
+  grid-template-columns: 1fr 1fr;
+}
+.terms.parties dd {
+  font-weight: 400;
+}
+.letter {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px 24px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+}
+.letter h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 15px;
+  margin: 16px 0 10px;
+}
+.letter .terms {
+  font-family: inherit;
+  margin-bottom: 10px;
+}
+.letter-draft {
+  margin: 0 0 12px;
+  padding: 4px 8px;
+  border: 1px dashed var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  display: inline-block;
+}
+.letter-footer {
+  margin: 16px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.figures.compact.reasons > div {
+  justify-content: flex-start;
+}
+.figures.compact.reasons dt {
+  flex: 0 0 170px;
+}
+.figures.compact.reasons dd {
+  font-size: 15px;
+  font-weight: 400;
+}
+.evidence tr.total th {
+  text-align: left;
+}

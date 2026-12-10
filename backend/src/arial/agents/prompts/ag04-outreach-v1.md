@@ -18,4 +18,3 @@ Rules:
 - Plain text. No markdown.
 
 Return JSON matching the schema: {"subject": "...", "body": "..."}
-

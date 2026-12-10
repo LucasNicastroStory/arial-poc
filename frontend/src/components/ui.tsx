@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ApiError } from "../api/client";
 import {
   ALERT_STATUS_LABELS,
+  DEFAULT_STATUS_LABELS,
   INSTALLMENT_LABELS,
   SEVERITY_LABELS,
   STAGE_LABELS,
@@ -136,6 +137,21 @@ export function AlertStatusChip({ status }: { status: string }) {
   return (
     <span className={`chip ${ALERT_TONE[status] ?? "muted"}`} data-testid="alert-status">
       {ALERT_STATUS_LABELS[status] ?? status}
+    </span>
+  );
+}
+
+const DEFAULT_TONE: Record<string, string> = {
+  PENDING_APPROVAL: "warn",
+  APPROVED: "danger",
+  REJECTED: "muted",
+  WITHDRAWN: "muted",
+};
+
+export function DefaultStatusChip({ status }: { status: string }) {
+  return (
+    <span className={`chip ${DEFAULT_TONE[status] ?? "muted"}`} data-testid="default-status">
+      {DEFAULT_STATUS_LABELS[status] ?? status}
     </span>
   );
 }

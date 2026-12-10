@@ -17,7 +17,9 @@ export function Header() {
         <span className="wordmark">ARIAL</span>
         <nav aria-label="Main">
           {can("INTAKE_READ") ? <NavLink to="/intake">Intake queue</NavLink> : null}
-          {can("WORK_QUEUE") ? <NavLink to="/work">My work</NavLink> : null}
+          {can("WORK_QUEUE") || can("DEFAULT_DECIDE") ? (
+            <NavLink to="/work">My work</NavLink>
+          ) : null}
           <NavLink to="/loans">Portfolio</NavLink>
           <NavLink to="/system">System</NavLink>
         </nav>

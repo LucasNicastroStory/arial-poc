@@ -8,6 +8,7 @@ from arial.api import problems
 from arial.api.routes import (
     alerts,
     audit,
+    default_cases,
     documents,
     health,
     intake_queue,
@@ -42,6 +43,7 @@ def create_app() -> FastAPI:
         loans,
         alerts,
         outreach,
+        default_cases,
         audit,
     ):
         app.include_router(module.router, prefix=API_PREFIX)

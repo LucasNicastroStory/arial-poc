@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from arial.application.alert_service import AlertService, open_counts
 from arial.application.audit import Actor, AuditWriter
+from arial.application.default_service import DefaultService
 from arial.application.intake_service import Adapters, IntakeService
 from arial.application.loan_service import LoanService
 from arial.application.outreach_service import OutreachService
@@ -46,6 +47,20 @@ def outreach_service(
         AlertService(session, loans),
         c.writer,
         c.mailer,
+        settings.arial_lender_name,
+    )
+
+
+def default_service(
+    session: Session, c: Container, clock: Clock, settings: Settings
+) -> DefaultService:
+    loans = loan_service(session, c, clock)
+    return DefaultService(
+        session,
+        loans,
+        AlertService(session, loans),
+        c.documents,
+        c.notices,
         settings.arial_lender_name,
     )
 
