@@ -1,0 +1,56 @@
+"""Builds the adapters for the running service (used by the API and by seeding)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+
+from arial.adapters.documents.local import LocalDocumentStore
+from arial.adapters.documents.pages import PdfPages
+from arial.adapters.ledger.mock import MockLedgerAdapter
+from arial.adapters.queue.seed import SeedIntakeQueue
+from arial.application.ports import LLM, DocumentStore, IntakeQueue, PageRenderer, ServicingLedger
+from arial.config import Settings, get_settings
+from arial.seed.paths import default_seed_dir
+
+
+@dataclass(frozen=True)
+class Container:
+    """Adapters for the running service. Tests build their own."""
+
+    seed_dir: Path
+    documents: DocumentStore
+    pages: PageRenderer
+    queue: IntakeQueue
+    ledger: ServicingLedger
+    llm: LLM
+
+
+def build_llm(settings: Settings, seed_dir: Path) -> LLM:
+    if settings.arial_llm_mode == "live":
+        from arial.adapters.llm.gemini import GeminiLLM
+
+        return GeminiLLM(settings.arial_model)
+    from arial.adapters.llm.recorded import RecordedLLM
+
+    return RecordedLLM(seed_dir)
+
+
+def build_container(settings: Settings, *, recorded: bool = False) -> Container:
+    seed_dir = Path(settings.arial_seed_dir) if settings.arial_seed_dir else default_seed_dir()
+    from arial.adapters.llm.recorded import RecordedLLM
+
+    return Container(
+        seed_dir=seed_dir,
+        documents=LocalDocumentStore(Path(settings.arial_document_dir)),
+        pages=PdfPages(),
+        queue=SeedIntakeQueue(seed_dir),
+        ledger=MockLedgerAdapter(seed_dir / "ledger"),
+        llm=RecordedLLM(seed_dir) if recorded else build_llm(settings, seed_dir),
+    )
+
+
+@lru_cache(maxsize=1)
+def container() -> Container:
+    return build_container(get_settings())

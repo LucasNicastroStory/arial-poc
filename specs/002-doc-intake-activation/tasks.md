@@ -190,12 +190,12 @@ changing the as-of date updates the header for everyone.
 
 ### Tests for User Story 5
 
-- [ ] T054 [P] [US5] Integration test that calls every F1 route as every role and as no user, and asserts 200/201/202, 401 or 403 exactly as `contracts/permissions.md`; demo-only routes return 404 with demo mode off, in `backend/tests/integration/test_permissions.py` (FR-903, FR-905, SC-005)
-- [ ] T055 [P] [US5] Integration tests for `GET /me`, `GET` and `PUT /system/as-of` (any role, demo only, audited, applies to every user) in `backend/tests/integration/test_system.py` (FR-904, FR-905)
+- [X] T054 [P] [US5] Integration test that calls every F1 route as every role and as no user, and asserts 200/201/202, 401 or 403 exactly as `contracts/permissions.md`; demo-only routes return 404 with demo mode off, in `backend/tests/integration/test_permissions.py` (FR-903, FR-905, SC-005)
+- [X] T055 [P] [US5] Integration tests for `GET /me`, `GET` and `PUT /system/as-of` (any role, demo only, audited, applies to every user) in `backend/tests/integration/test_system.py` (FR-904, FR-905)
 
 ### Implementation for User Story 5
 
-- [ ] T056 [US5] Implement `GET /me` in `backend/src/arial/api/routes/users.py` and `PUT /system/as-of` in `backend/src/arial/api/routes/system.py` via `backend/src/arial/application/system_service.py` (FR-904, FR-905)
+- [X] T056 [US5] Implement `GET /me` in `backend/src/arial/api/routes/users.py` and `PUT /system/as-of` in `backend/src/arial/api/routes/system.py` via `backend/src/arial/application/system_service.py` (FR-904, FR-905)
 - [ ] T057 [US5] Implement the header (as-of display and date control, user switcher defaulting to Marcus Oyelaran, both hidden outside demo mode), the acting-user context that sets `X-User-Id`, routes, and role-aware actions (hide what the role cannot do) in `frontend/src/app/` with Vitest tests (FR-903 to FR-905, Constitution IX)
 
 ---
@@ -209,11 +209,11 @@ export it.
 
 ### Tests for User Story 6
 
-- [ ] T058 [P] [US6] Integration tests: Loan C's timeline holds every intake step in order with actor, time, action, input and output references; agent events carry model and prompt version; export returns the same events as a JSON download; ops analyst and RM get 403, in `backend/tests/integration/test_audit_timeline.py` (US-05, FR-901, FR-902, SC-006)
+- [X] T058 [P] [US6] Integration tests: Loan C's timeline holds every intake step in order with actor, time, action, input and output references; agent events carry model and prompt version; export returns the same events as a JSON download; ops analyst and RM get 403, in `backend/tests/integration/test_audit_timeline.py` (US-05, FR-901, FR-902, SC-006)
 
 ### Implementation for User Story 6
 
-- [ ] T059 [US6] Implement `GET /loans/{id}/audit` and `/audit/export` (events by loan or by the loan's intake, ordered by `data-model.md` `audit_events.id`) in `backend/src/arial/api/routes/audit.py` (US-05, FR-902)
+- [X] T059 [US6] Implement `GET /loans/{id}/audit` and `/audit/export` (events by loan or by the loan's intake, ordered by `data-model.md` `audit_events.id`) in `backend/src/arial/api/routes/audit.py` (US-05, FR-902)
 - [ ] T060 [US6] Implement the audit timeline tab and export button on the loan summary in `frontend/src/features/audit/AuditTimeline.tsx` with a Vitest test (US-05)
 
 ---
@@ -227,11 +227,11 @@ their fixtures, and the six queue packages are waiting.
 
 ### Tests for User Story 7
 
-- [ ] T061 [P] [US7] Integration tests: seeding activates ten loans with actor `seed` on every event; schedules match fixtures; running it twice adds no loans or events; the six queue packages stay `WAITING`, in `backend/tests/integration/test_seed_portfolio.py` (SC-007)
+- [X] T061 [P] [US7] Integration tests: seeding activates ten loans with actor `seed` on every event; schedules match fixtures; running it twice adds no loans or events; the six queue packages stay `WAITING`, in `backend/tests/integration/test_seed_portfolio.py` (SC-007)
 
 ### Implementation for User Story 7
 
-- [ ] T062 [US7] Extend `backend/src/arial/seed/loader.py` and `backend/src/arial/seed/__main__.py` to run each seeded package through `intake_service` synchronously with `RecordedLLM` as actor `seed`, resolving any flag with "Seed data", skipping existing loan numbers (research R12)
+- [X] T062 [US7] Extend `backend/src/arial/seed/loader.py` and `backend/src/arial/seed/__main__.py` to run each seeded package through `intake_service` synchronously with `RecordedLLM` as actor `seed`, resolving any flag with "Seed data", skipping existing loan numbers (research R12)
 
 ---
 

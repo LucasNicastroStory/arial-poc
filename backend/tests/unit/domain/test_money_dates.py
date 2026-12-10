@@ -74,3 +74,31 @@ def test_parse_date() -> None:
     assert parse_date("2027-03-01") == dt.date(2027, 3, 1)
     with pytest.raises(ValueError):
         parse_date("March 1, 2027")
+
+
+def test_note_terms_errors_name_the_field() -> None:
+    from arial.domain.terms import note_terms_from_fields, parse_bool
+    from tests.fixtures_support import note_values
+
+    values = note_values("A")
+    with pytest.raises(ValueError, match="missing note fields: principal"):
+        note_terms_from_fields({**values, "principal": ""})
+    with pytest.raises(ValueError, match="first_payment_date"):
+        note_terms_from_fields({**values, "first_payment_date": "1 March"})
+    with pytest.raises(ValueError, match="installments"):
+        note_terms_from_fields({**values, "installments": "sixty"})
+    assert parse_bool("Yes") and not parse_bool("no")
+    with pytest.raises(ValueError):
+        parse_bool("maybe")
+
+
+def test_schedule_edge_cases() -> None:
+    from arial.domain.schedule import build_schedule, level_payment
+
+    assert level_payment(Decimal("1200.00"), Decimal(0), 12) == Decimal("100.00")
+    rows = build_schedule(Decimal("1200.00"), Decimal(0), 12, 12, dt.date(2026, 1, 1))
+    assert sum(r.principal for r in rows) == Decimal("1200.00")
+    with pytest.raises(ValueError):
+        level_payment(Decimal(1000), Decimal(5), 0)
+    with pytest.raises(ValueError):
+        build_schedule(Decimal(1000), Decimal(5), 0, 12, dt.date(2026, 1, 1))

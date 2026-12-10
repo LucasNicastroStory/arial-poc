@@ -8,9 +8,9 @@ import uuid
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session
 
-from arial.api.deps import Container
 from arial.application.audit import Actor, AuditWriter
 from arial.application.intake_service import Adapters, IntakeService
+from arial.bootstrap import Container
 
 log = logging.getLogger("arial.intake")
 

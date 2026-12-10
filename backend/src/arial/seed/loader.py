@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 from typing import Any
 
@@ -11,14 +10,9 @@ from sqlalchemy import Engine
 from sqlalchemy.dialects.postgresql import insert
 
 from arial.adapters.db.models import User
+from arial.seed.paths import default_seed_dir
 
-
-def default_seed_dir() -> Path:
-    """`ARIAL_SEED_DIR` in the container, otherwise `seed/` at the repository root."""
-    configured = os.environ.get("ARIAL_SEED_DIR")
-    if configured:
-        return Path(configured)
-    return Path(__file__).resolve().parents[4] / "seed"
+__all__ = ["default_seed_dir", "load_users"]
 
 
 def load_users(engine: Engine, seed_dir: Path) -> int:

@@ -15,8 +15,9 @@ from arial.adapters.documents.pages import PdfPages
 from arial.adapters.ledger.mock import MockLedgerAdapter
 from arial.adapters.llm.recorded import RecordedLLM
 from arial.adapters.queue.seed import SeedIntakeQueue
-from arial.api.deps import Container, container_dep, engine_dep
+from arial.api.deps import container_dep, engine_dep
 from arial.api.main import create_app
+from arial.bootstrap import Container
 from arial.seed.loader import load_users
 from tests.fixtures_support import SEED
 

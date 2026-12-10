@@ -1,13 +1,10 @@
-"""Composition root: the only place the API wires adapters to ports."""
+"""Request-scoped dependencies: session, clock, acting user, permissions, idempotency."""
 
 from __future__ import annotations
 
 import hashlib
 import uuid
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
-from functools import lru_cache
-from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, Header, Request
@@ -18,64 +15,17 @@ from starlette.datastructures import UploadFile as StarletteUploadFile
 from arial.adapters.clock.settings import SettingsClock
 from arial.adapters.db.models import User
 from arial.adapters.db.session import get_engine
-from arial.adapters.documents.local import LocalDocumentStore
-from arial.adapters.documents.pages import PdfPages
-from arial.adapters.ledger.mock import MockLedgerAdapter
 from arial.adapters.probes import MailpitProbe
-from arial.adapters.queue.seed import SeedIntakeQueue
 from arial.api.idempotency import Idempotency
 from arial.application.errors import Forbidden, NotFound, Unauthenticated
 from arial.application.permissions import Action, allowed
-from arial.application.ports import (
-    LLM,
-    Clock,
-    DocumentStore,
-    IntakeQueue,
-    PageRenderer,
-    ServicingLedger,
-)
+from arial.application.ports import Clock
+from arial.bootstrap import Container, container
 from arial.config import Settings, get_settings
-from arial.seed.loader import default_seed_dir
-
-
-@dataclass(frozen=True)
-class Container:
-    """Adapters for the running service. Tests build their own."""
-
-    seed_dir: Path
-    documents: DocumentStore
-    pages: PageRenderer
-    queue: IntakeQueue
-    ledger: ServicingLedger
-    llm: LLM
-
-
-def build_llm(settings: Settings, seed_dir: Path) -> LLM:
-    if settings.arial_llm_mode == "live":
-        from arial.adapters.llm.gemini import GeminiLLM
-
-        return GeminiLLM(settings.arial_model)
-    from arial.adapters.llm.recorded import RecordedLLM
-
-    return RecordedLLM(seed_dir)
-
-
-@lru_cache(maxsize=1)
-def _container() -> Container:
-    settings = get_settings()
-    seed_dir = Path(settings.arial_seed_dir) if settings.arial_seed_dir else default_seed_dir()
-    return Container(
-        seed_dir=seed_dir,
-        documents=LocalDocumentStore(Path(settings.arial_document_dir)),
-        pages=PdfPages(),
-        queue=SeedIntakeQueue(seed_dir),
-        ledger=MockLedgerAdapter(seed_dir / "ledger"),
-        llm=build_llm(settings, seed_dir),
-    )
 
 
 def container_dep() -> Container:
-    return _container()
+    return container()
 
 
 def settings_dep() -> Settings:

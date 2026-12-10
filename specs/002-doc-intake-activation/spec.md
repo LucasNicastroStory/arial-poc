@@ -249,7 +249,8 @@ packages are still waiting.
 1. **Given** a reset, **Then** the ten seeded packages are each taken through intake with recorded
    agent outputs, any flags are resolved by the system actor `seed`, and each loan is activated.
 2. **Then** each seeded loan's schedule matches `fixtures/expected_schedule_loan_<key>.csv` to the
-   cent, and each audit entry names `seed` as the actor.
+   cent, and each audit entry names `seed` as the actor, except agent runs, which name the
+   agent (AG-01 or AG-02) as Constitution IV requires.
 3. **Given** seeding has already run, **When** it runs again, **Then** no loan or audit entry is
    duplicated.
 

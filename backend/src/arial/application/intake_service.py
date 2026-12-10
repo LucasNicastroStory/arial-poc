@@ -85,6 +85,7 @@ class IntakeService:
         self.s = session
         self.a = adapters
         self.audit = audit
+        self._system = Actor.system()
 
     # ---------------------------------------------------------------- queue (US-21, FR-113)
 
@@ -271,6 +272,8 @@ class IntakeService:
         intake = self.get(intake_id)
         if intake.status not in PROCESSING:
             return
+        # Steps taken by ARIAL itself are audited as `system`, or as `seed` when seeding.
+        self._system = actor if actor.type == "SYSTEM" else Actor.system()
         # 1. Classify (FR-103)
         for doc in self.documents(intake.id):
             if doc.state == "PENDING":
@@ -307,7 +310,7 @@ class IntakeService:
         intake.status = "DATA_REVIEW"
         intake.completeness = _report_json(report)
         self.audit.record(
-            Actor.system(),
+            self._system,
             "CHECKS_RUN",
             entity="intake",
             entity_id=intake.id,
@@ -322,7 +325,7 @@ class IntakeService:
         except (NoRecording, AgentFailed) as exc:
             doc.state, doc.failure_reason = "FAILED", str(exc)
             self.audit.record(
-                Actor.system(),
+                self._system,
                 "DOCUMENT_FAILED",
                 entity="document",
                 entity_id=doc.id,
@@ -334,7 +337,7 @@ class IntakeService:
         doc.doc_type_confidence = Decimal(str(out.value.confidence))
         doc.state = "SKIPPED" if doc.doc_type == DocType.OTHER else "CLASSIFIED"
         self.audit.record(
-            Actor.system(),
+            self._system,
             "DOCUMENT_CLASSIFIED",
             entity="document",
             entity_id=doc.id,
@@ -416,7 +419,7 @@ class IntakeService:
         intake.status = "INCOMPLETE"
         intake.completeness = _report_json(report)
         self.audit.record(
-            Actor.system(),
+            self._system,
             "INTAKE_INCOMPLETE",
             entity="intake",
             entity_id=intake.id,
@@ -445,7 +448,7 @@ class IntakeService:
         except (NoRecording, AgentFailed) as exc:
             doc.state, doc.failure_reason = "FAILED", str(exc)
             self.audit.record(
-                Actor.system(),
+                self._system,
                 "DOCUMENT_FAILED",
                 entity="document",
                 entity_id=doc.id,
@@ -476,7 +479,7 @@ class IntakeService:
         doc.state = "EXTRACTED"
         self.s.flush()
         self.audit.record(
-            Actor.system(),
+            self._system,
             "FIELDS_EXTRACTED",
             entity="document",
             entity_id=doc.id,

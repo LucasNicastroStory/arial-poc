@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 
 from sqlalchemy import Engine, select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from arial.adapters.db.models import SystemSettings
@@ -16,6 +17,11 @@ class SettingsClock:
         self._default = default
 
     def today(self) -> dt.date:
-        with Session(self._engine) as session:
-            stored = session.scalar(select(SystemSettings.as_of_date).where(SystemSettings.id == 1))
+        try:
+            with Session(self._engine) as session:
+                stored = session.scalar(
+                    select(SystemSettings.as_of_date).where(SystemSettings.id == 1)
+                )
+        except SQLAlchemyError:
+            return self._default  # database down: the health page still shows the date
         return stored or self._default
