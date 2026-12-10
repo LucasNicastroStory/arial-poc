@@ -112,6 +112,15 @@ function AlertItem({
               </button>
             </>
           ) : null}
+          {a.rule === "AL-10" ? (
+            <Link
+              className="button small"
+              to={`/default-cases/${a.anchor}`}
+              aria-label={`Open default case: ${a.borrower}`}
+            >
+              Open default case
+            </Link>
+          ) : null}
           {can("ALERT_ACT") && own ? (
             <>
               <button

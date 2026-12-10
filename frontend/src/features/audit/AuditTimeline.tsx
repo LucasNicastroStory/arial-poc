@@ -20,6 +20,29 @@ const ACTION_TEXT: Record<string, string> = {
   LOAN_ACTIVATED: "Loan activated",
   INTAKE_DECLINED: "Intake declined",
   INTAKE_RETRIED: "Retried",
+  AS_OF_CHANGED: "As-of date changed",
+  BRIEF_GENERATED: "Loan brief generated",
+  CONTACT_ADDED: "Contact added",
+  CONTACT_UPDATED: "Contact updated",
+  COMMUNICATION_SEEDED: "Communication loaded",
+  ALERT_OPENED: "Alert opened",
+  ALERT_REOPENED: "Alert reopened",
+  ALERT_RESOLVED: "Alert resolved",
+  ALERT_SUPERSEDED: "Alert superseded",
+  ALERT_ACTIONED: "Alert actioned",
+  ALERT_SNOOZED: "Alert snoozed",
+  ALERT_SNOOZE_ENDED: "Snooze ended",
+  ALERT_DISMISSED: "Alert dismissed",
+  OUTREACH_DRAFTED: "Outreach drafted",
+  OUTREACH_VALUE_CONFIRMED: "Value confirmed",
+  OUTREACH_SENT: "Email sent",
+  CALL_LOGGED: "Call logged",
+  DEFAULT_CASE_SEEDED: "Default case loaded",
+  DEFAULT_INITIATED: "Default initiated",
+  DEFAULT_APPROVED: "Default approved",
+  DEFAULT_REJECTED: "Default rejected",
+  DEFAULT_WITHDRAWN: "Default withdrawn",
+  NOTICE_MARKED_SENT: "Notice marked sent",
 };
 
 function detail(e: AuditEvent): string {
@@ -42,8 +65,15 @@ function detail(e: AuditEvent): string {
       return `${((a.open_flags as string[] | undefined) ?? []).length} flags raised`;
     case "LOAN_ACTIVATED":
       return `Loan ${String(a.loan_number ?? "")}`;
+    case "DEFAULT_INITIATED":
+    case "DEFAULT_APPROVED":
+    case "DEFAULT_REJECTED":
+    case "DEFAULT_WITHDRAWN":
+      return a.reason ? `“${String(a.reason)}”` : "";
+    case "NOTICE_MARKED_SENT":
+      return `${String(a.method ?? "")}, ${String(a.sent_on ?? "")}`;
     default:
-      return "";
+      return e.action.startsWith("ALERT_") && a.rule ? String(a.rule) : "";
   }
 }
 

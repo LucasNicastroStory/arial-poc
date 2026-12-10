@@ -6,6 +6,7 @@ import { useActingUser } from "../../app/ActingUser";
 import { ErrorNotice, Loading, Notice, StageChip } from "../../components/ui";
 import { DOC_LABELS, formatIsoDate } from "../../lib/format";
 import { AuditTimeline } from "../audit/AuditTimeline";
+import { DefaultTab } from "../default/DefaultTab";
 import { ContactsTab } from "./ContactsTab";
 import { Overview } from "./Overview";
 import { PaymentsTab } from "./PaymentsTab";
@@ -13,7 +14,17 @@ import { ScheduleTab } from "./ScheduleTab";
 import { SourceDrawer, type SourceView } from "./SourceDrawer";
 import { TimelineTab } from "./TimelineTab";
 
-type Tab = "overview" | "schedule" | "payments" | "timeline" | "contacts" | "documents" | "audit";
+type Tab =
+  | "overview"
+  | "schedule"
+  | "payments"
+  | "timeline"
+  | "contacts"
+  | "documents"
+  | "default"
+  | "audit";
+
+const DEFAULT_STAGES = ["DEFAULT_REVIEW", "DEFAULT_PENDING_APPROVAL", "IN_DEFAULT"];
 
 /** Loan 360 (US-07 to US-12, FR-202 to FR-212). */
 export function Loan360Page() {
@@ -34,6 +45,7 @@ export function Loan360Page() {
     ["contacts", "Contacts"],
     ["documents", `Documents (${l.documents.length})`],
   ];
+  if (DEFAULT_STAGES.includes(l.stage)) tabs.push(["default", "Default"]);
   if (can("AUDIT_READ")) tabs.push(["audit", "Audit"]);
 
   return (
@@ -93,7 +105,7 @@ export function Loan360Page() {
         role="tabpanel"
         id={`tabpanel-${tab}`}
         aria-labelledby={`tab-${tab}`}
-        className={tab === "overview" ? "tab-body" : "panel flush"}
+        className={tab === "overview" || tab === "default" ? "tab-body" : "panel flush"}
       >
         {tab === "overview" ? <Overview loan={l} onSource={setSource} /> : null}
         {tab === "schedule" ? <ScheduleTab loan={l} /> : null}
@@ -101,6 +113,7 @@ export function Loan360Page() {
         {tab === "timeline" ? <TimelineTab loan={l} /> : null}
         {tab === "contacts" ? <ContactsTab loan={l} onSource={setSource} /> : null}
         {tab === "documents" ? <Documents loan={l} onSource={setSource} /> : null}
+        {tab === "default" ? <DefaultTab loan={l} /> : null}
         {tab === "audit" ? <AuditTimeline loanId={l.id} loanNumber={l.loan_number} /> : null}
       </div>
       {source ? <SourceDrawer view={source} onClose={close} /> : null}

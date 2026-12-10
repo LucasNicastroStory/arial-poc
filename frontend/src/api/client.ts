@@ -35,6 +35,11 @@ export type Timeline = S["TimelineOut"];
 export type AuditEvent = S["AuditEventOut"];
 export type Resolution = S["ResolutionIn"];
 export type DocType = S["DocTypeIn"]["doc_type"];
+export type DefaultPreview = S["DefaultPreviewOut"];
+export type DefaultCase = S["DefaultCaseOut"];
+export type DefaultCaseSummary = S["DefaultCaseSummary"];
+export type Evidence = S["EvidenceOut"];
+export type DefaultNotice = S["NoticeOut"];
 export type Role = User["role"];
 export type UpDown = "up" | "down";
 
@@ -142,6 +147,19 @@ export const api = {
   communications: (id: string) => get<Communication[]>(`/loans/${id}/communications`),
   timeline: (id: string) => get<Timeline>(`/loans/${id}/timeline`),
   audit: (id: string) => get<AuditEvent[]>(`/loans/${id}/audit`),
+
+  defaultPreview: (loanId: string) => get<DefaultPreview>(`/loans/${loanId}/default-cases/preview`),
+  initiateDefault: (loanId: string, reason: string) =>
+    post<DefaultCase>(`/loans/${loanId}/default-cases`, { reason }),
+  defaultCases: (status?: string) =>
+    get<DefaultCaseSummary[]>(`/default-cases${status ? `?status=${status}` : ""}`),
+  defaultCase: (id: string) => get<DefaultCase>(`/default-cases/${id}`),
+  withdrawDefault: (id: string, reason: string) =>
+    post<DefaultCase>(`/default-cases/${id}/withdraw`, { reason }),
+  decideDefault: (id: string, decision: "APPROVE" | "REJECT", reason: string) =>
+    post<DefaultCase>(`/default-cases/${id}/decision`, { decision, reason }),
+  noticeSent: (id: string, method: string, sentOn: string) =>
+    post<DefaultCase>(`/default-cases/${id}/notice-sent`, { method, sent_on: sentOn }),
 };
 
 /** Page image URL; the image request carries the acting user through a query-less fetch. */

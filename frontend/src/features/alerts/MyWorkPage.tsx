@@ -4,6 +4,7 @@ import { useActingUser } from "../../app/ActingUser";
 import { AsOfNote, ErrorNotice, Loading, Notice } from "../../components/ui";
 import { ROLE_LABELS } from "../../lib/format";
 import { AlertList } from "./AlertList";
+import { PendingDefaults } from "../default/PendingDefaults";
 
 /** My Work (US-15, FR-305): the caller's role's alerts across the portfolio. */
 export function MyWorkPage() {
@@ -15,10 +16,11 @@ export function MyWorkPage() {
     enabled: can("WORK_QUEUE"),
   });
   if (!me) return null;
+  if (can("DEFAULT_DECIDE")) return <PendingDefaults asOf={asOf.data?.as_of} />;
   if (!can("WORK_QUEUE")) {
     return (
       <Notice tone="info" title="No work queue for this role">
-        Work queues are for relationship managers and collections.
+        Work queues are for relationship managers, collections and credit officers.
       </Notice>
     );
   }

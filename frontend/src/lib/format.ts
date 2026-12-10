@@ -45,6 +45,7 @@ export const ROLE_LABELS: Record<string, string> = {
 };
 
 export const DOC_LABELS: Record<string, string> = {
+  NOTICE_OF_DEFAULT: "Notice of default",
   PROMISSORY_NOTE: "Promissory note",
   LOAN_AGREEMENT: "Loan agreement",
   LOAN_APPLICATION: "Loan application",
@@ -142,3 +143,18 @@ export const OUTCOME_LABELS: Record<string, string> = {
   PROMISE_TO_PAY: "Promise to pay",
   DISPUTE: "Dispute",
 };
+
+export const DEFAULT_STATUS_LABELS: Record<string, string> = {
+  PENDING_APPROVAL: "Pending approval",
+  APPROVED: "Approved",
+  REJECTED: "Rejected",
+  WITHDRAWN: "Withdrawn",
+};
+
+/** Must match NOTICE_METHODS in the default service. */
+export const NOTICE_METHODS = [
+  "Certified mail",
+  "Courier",
+  "Hand delivery",
+  "Email and certified mail",
+] as const;

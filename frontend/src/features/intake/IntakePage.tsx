@@ -8,7 +8,7 @@ import { DOC_LABELS, formatConfidence } from "../../lib/format";
 import { DeclineForm } from "./DeclineForm";
 
 const EDITABLE = ["UPLOADED", "INCOMPLETE"];
-const DOC_TYPES = Object.keys(DOC_LABELS) as DocType[];
+const DOC_TYPES = Object.keys(DOC_LABELS).filter((t) => t !== "NOTICE_OF_DEFAULT") as DocType[];
 
 export function IntakePage() {
   const { id = "" } = useParams();
