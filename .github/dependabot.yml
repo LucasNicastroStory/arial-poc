@@ -14,9 +14,21 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+  # Image updates get the e2e label so the images are built and the browser suite runs; the
+  # normal checks use the CI runner's Python and Node, not the images.
   - package-ecosystem: docker
     directories: [/backend, /frontend]
     schedule: { interval: weekly }
+    labels: [dependencies, docker, e2e]
+    ignore:
+      # A new Python line also needs requires-python, the CI version and the lint targets
+      # changed with it, so it is moved by hand. Patch builds of the current line still arrive.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Move to a new Node major by hand once it is LTS (odd majors up to 25 never were).
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker-compose
     directory: /
     schedule: { interval: weekly }
+    labels: [dependencies, docker_compose, e2e]

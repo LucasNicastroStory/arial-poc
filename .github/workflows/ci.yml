@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PYTHON_VERSION: "3.12"
-  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.13"
+  NODE_VERSION: "26"
   ARIAL_TEST_DATABASE_URL: postgresql+psycopg://arial:arial-demo-only@127.0.0.1:5432/arial_test
 
 jobs:

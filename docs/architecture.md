@@ -53,10 +53,10 @@ flowchart LR
 
 | Service | Image | Port on your machine | Health check |
 |---|---|---|---|
-| `web` | `nginxinc/nginx-unprivileged:1.27-alpine` (pinned) with the Vite build | 8080 | `GET /healthz` |
-| `api` | `python:3.12-slim` (pinned) with WeasyPrint libraries | 127.0.0.1:8000 | `GET /api/v1/health` |
+| `web` | `nginxinc/nginx-unprivileged:1.31-alpine` (pinned) with the Vite build | 8080 | `GET /healthz` |
+| `api` | `python:3.13-slim` (pinned) with WeasyPrint libraries | 127.0.0.1:8000 | `GET /api/v1/health` |
 | `db` | `postgres:16-alpine` (pinned) | 127.0.0.1:55432 | `pg_isready` |
-| `mailpit` | `axllent/mailpit:v1.21` (pinned) | 127.0.0.1:8025 (UI), 127.0.0.1:1025 (SMTP) | `mailpit readyz` |
+| `mailpit` | `axllent/mailpit:v1.34` (pinned) | 127.0.0.1:8025 (UI), 127.0.0.1:1025 (SMTP) | `mailpit readyz` |
 
 Every service process runs as a non-root user (`make container-users`).
 
