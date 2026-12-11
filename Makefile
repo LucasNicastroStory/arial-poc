@@ -60,7 +60,8 @@ test: docker-check tool-check test-backend test-frontend ## Run every test (no l
 
 test-backend:
 	@$(COMPOSE) up -d --wait db
-	cd backend && ARIAL_TEST_DATABASE_URL='$(ARIAL_TEST_DATABASE_URL)' uv run pytest
+	cd backend && ARIAL_TEST_DATABASE_URL='$(ARIAL_TEST_DATABASE_URL)' uv run pytest --cov
+	cd backend && uv run coverage report --include='src/arial/domain/*' --fail-under=95
 
 test-frontend:
 	cd frontend && pnpm install --frozen-lockfile --silent && pnpm test
@@ -91,9 +92,13 @@ check-seed: ## Fail if seed/ has drifted from the fixtures
 check-synthetic: ## Fail if any seed tax ID or email is not synthetic
 	python3 tools/check_synthetic.py seed docs/spec-inputs/fixtures
 
-docs: tool-check ## Export the OpenAPI schema to docs/openapi.json
-	cd backend && uv run python -c "import json; from arial.api.main import app; print(json.dumps(app.openapi(), indent=2))" > ../docs/openapi.json
-	@echo "Wrote docs/openapi.json"
+docs: tool-check ## Export docs/openapi.json and regenerate the frontend API types from it
+	cd backend && uv run python ../tools/export_openapi.py
+	cd frontend && pnpm gen:api
+
+check-docs: tool-check ## Fail if docs/openapi.json or frontend/src/api/schema.d.ts is stale
+	cd backend && uv run python ../tools/export_openapi.py --check
+	cd frontend && pnpm gen:api && git diff --exit-code -- src/api/schema.d.ts
 
 container-users: docker-check ## Fail if any running service process runs as root
 	@fail=0; \
@@ -107,4 +112,4 @@ container-users: docker-check ## Fail if any running service process runs as roo
 	done; \
 	exit $$fail
 
-ci: check-seed check-synthetic lint test ## What CI runs, locally
+ci: check-seed check-synthetic check-docs lint test ## What CI runs, locally

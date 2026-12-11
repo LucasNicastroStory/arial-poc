@@ -16,6 +16,8 @@ dependencies = [
   "jinja2>=3.1",
   "weasyprint>=63",
   "pdfplumber>=0.11",
+  "python-multipart>=0.0.34",
+  "google-genai>=3.9.0",
 ]
 
 [dependency-groups]
@@ -30,6 +32,7 @@ dev = [
   "types-jsonschema",
   "pyyaml>=6.0.4",
   "types-pyyaml>=6.0.12.20261206",
+  "hypothesis>=6.170.40",
 ]
 
 [build-system]
@@ -53,6 +56,7 @@ ignore = ["S101"]
 known-first-party = ["arial"]
 
 [tool.ruff.lint.per-file-ignores]
+"migrations/versions/*" = ["E501"]  # generated constraint lists
 "tests/**" = ["S105", "S106", "S108"]
 
 [tool.mypy]
@@ -63,7 +67,7 @@ packages = ["arial"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["weasyprint.*", "pdfplumber.*"]
+module = ["weasyprint.*", "pdfplumber.*", "pypdfium2.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
@@ -77,6 +81,6 @@ source = ["arial"]
 branch = true
 
 [tool.coverage.report]
-fail_under = 80  # 05 section 6: 80% overall; the domain gate (95%) starts in F2
+fail_under = 80  # 05 section 6: 80% overall; arial.domain has its own 95% gate (Makefile, CI)
 show_missing = true
 skip_empty = true

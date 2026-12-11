@@ -11,6 +11,8 @@ x-api-env: &api-env
   SMTP_HOST: ${SMTP_HOST:-mailpit}
   SMTP_PORT: ${SMTP_PORT:-1025}
   MAILPIT_URL: ${MAILPIT_URL:-http://mailpit:8025}
+  ARIAL_MODEL: ${ARIAL_MODEL:-gemini-2.5-pro}
+  ARIAL_DOCUMENT_DIR: /data/documents
 
 services:
   db:
@@ -48,6 +50,8 @@ services:
       dockerfile: backend/Dockerfile
     image: arial-api:local
     environment: *api-env
+    volumes:
+      - documents:/data/documents
     depends_on:
       db:
         condition: service_healthy
@@ -69,3 +73,4 @@ services:
 
 volumes:
   db-data:
+  documents:

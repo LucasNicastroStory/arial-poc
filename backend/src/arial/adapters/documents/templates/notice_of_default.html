@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notice of Default, loan {{ n.loan_number }}</title>
+<style>
+  @page {
+    size: Letter;
+    margin: 0.9in 0.9in 1in;
+    @bottom-center {
+      content: "{{ n.footer }}  ·  Page " counter(page) " of " counter(pages);
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 8pt;
+      color: #555;
+    }
+    {% if n.draft %}
+    @top-center {
+      content: "DRAFT FOR REVIEW. NOT SENT.";
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 9pt;
+      color: #8a5a00;
+    }
+    {% endif %}
+  }
+  body { font-family: "DejaVu Serif", serif; font-size: 10.5pt; line-height: 1.45; color: #111; }
+  h1 { font-size: 15pt; letter-spacing: 0.04em; margin: 18pt 0 12pt; }
+  .lender { font-weight: bold; }
+  .meta td { padding: 1pt 10pt 1pt 0; vertical-align: top; }
+  table.lines { border-collapse: collapse; margin: 8pt 0; width: 70%; }
+  table.lines th, table.lines td { border-bottom: 0.5pt solid #999; padding: 3pt 6pt; text-align: left; }
+  table.lines td.num, table.lines th.num { text-align: right; }
+  .total td { font-weight: bold; border-bottom: none; }
+  .sig { margin-top: 28pt; }
+  .copies { margin-top: 18pt; font-size: 9.5pt; }
+</style>
+</head>
+<body>
+  <p class="lender">{{ n.lender_name }}<br>{{ n.lender_address }}</p>
+  <p>{{ notice_date }}</p>
+  <p><strong>{{ n.borrower_name }}</strong><br>{{ n.borrower_address }}</p>
+
+  <h1>NOTICE OF DEFAULT</h1>
+
+  <table class="meta">
+    <tr><td>Loan number</td><td>{{ n.loan_number }}</td></tr>
+    <tr><td>Note dated</td><td>{{ note_date }}</td></tr>
+    <tr><td>Original principal</td><td>{{ principal }}</td></tr>
+  </table>
+
+  <p>The Borrower has failed to pay the installments listed below when due under the Note. Each
+  is a payment default under the Note and the Loan Agreement.</p>
+
+  <table class="lines">
+    <thead><tr><th>Installment</th><th>Due date</th><th class="num">Amount past due</th></tr></thead>
+    <tbody>
+      {% for number, due, amount in rows %}
+      <tr><td>{{ number }}</td><td>{{ due }}</td><td class="num">{{ amount }}</td></tr>
+      {% endfor %}
+      <tr><td colspan="2">Unpaid late charges</td><td class="num">{{ late }}</td></tr>
+      <tr class="total"><td colspan="2">Total amount past due as of {{ notice_date }}</td><td class="num">{{ total }}</td></tr>
+    </tbody>
+  </table>
+
+  <p>The Borrower has <strong>{{ cure }}</strong> from the date of this notice to pay the total
+  amount past due in full. If it is not paid within that period, interest may accrue at the
+  default rate of <strong>{{ rate }}</strong> per year as provided in the Note.</p>
+
+  <p>{{ n.reservation }}</p>
+
+  <div class="sig">
+    <p>{{ n.lender_name }}</p>
+    <p>By: {{ n.signer_name }}<br>{{ n.signer_title }}</p>
+  </div>
+
+  {% if n.copies %}
+  <div class="copies">
+    <p>Copies to:</p>
+    {% for c in n.copies %}
+    <p>{{ c.name }}{% if c.organisation and c.organisation != c.name %}, {{ c.organisation }}{% endif %}<br>{{ c.address or "Address on file" }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+</body>
+</html>

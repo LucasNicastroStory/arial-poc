@@ -15,3 +15,4 @@ architecture; never edit an accepted one, supersede it.
 | [ADR-008](0008-template-rendered-legal-notices.md) | Template-rendered legal notices | Accepted |
 | [ADR-009](0009-gemini-adk-with-recorded-outputs.md) | Gemini through ADK, with recorded outputs for tests and the demo | Accepted |
 | [ADR-010](0010-permissive-pdf-libraries.md) | Permissive PDF libraries (pdfplumber and pypdfium2 instead of PyMuPDF) | Accepted |
+| [ADR-011](0011-google-genai-for-single-call-agents.md) | Gemini through the google-genai SDK for single-call agents | Accepted |

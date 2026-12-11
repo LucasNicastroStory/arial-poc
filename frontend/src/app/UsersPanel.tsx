@@ -11,7 +11,7 @@ export function UsersPanel({ users, failed }: { users: User[] | undefined; faile
         </p>
       </div>
       {users && users.length > 0 ? (
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="users-title">
           <table>
             <thead>
               <tr>

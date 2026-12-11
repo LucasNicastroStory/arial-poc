@@ -4,7 +4,20 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 
-from arial.api.routes import health, system, users
+from arial.api import problems
+from arial.api.routes import (
+    alerts,
+    audit,
+    default_cases,
+    documents,
+    health,
+    intake_queue,
+    intakes,
+    loans,
+    outreach,
+    system,
+    users,
+)
 from arial.config import get_settings
 
 API_PREFIX = "/api/v1"
@@ -19,7 +32,20 @@ def create_app() -> FastAPI:
         docs_url=f"{API_PREFIX}/docs",
         redoc_url=None,
     )
-    for module in (health, system, users):
+    problems.install(app)
+    for module in (
+        health,
+        system,
+        users,
+        intake_queue,
+        intakes,
+        documents,
+        loans,
+        alerts,
+        outreach,
+        default_cases,
+        audit,
+    ):
         app.include_router(module.router, prefix=API_PREFIX)
     return app
 
